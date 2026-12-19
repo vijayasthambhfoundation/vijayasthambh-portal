@@ -94,9 +94,6 @@
     .pill-err { background:var(--err-bg); color:var(--err); }
     table { width:100%; border-collapse:collapse; font-size:.83rem; }
     th,td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
-    .ys-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-    .ys-tab { background:#e6f4f5; color:var(--teal); border:1px solid #b7dfe2; padding:7px 13px; border-radius:999px; font-weight:700; font-size:.81rem; }
-    .ys-tab.active { background:var(--teal); color:#fff; }
     .ys-badge { display:inline-block; background:#e6f4f5; color:var(--teal); font-size:.72rem; font-weight:800; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
     footer { background:var(--navy); color:#cbd5e1; padding:36px 20px 20px; margin-top:50px; border-top:4px solid var(--gold); }
     .footer-inner { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
@@ -323,7 +320,7 @@
     <!-- ADMIN LOGIN -->
     <section id="page-admin-login" class="card hidden" style="max-width:480px;margin:20px auto;">
       <h2 style="margin-top:0;">Super Admin Login</h2>
-      <label>Email</label><input id="aEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
+      <label>Email</label><input id="aEmail" type="email" placeholder="Enter registered authority email" />
       <label>Password</label><div class="pwd-wrap"><input id="aPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('aPass',this)">👁</button></div>
       <div class="captcha-box"><canvas id="capALogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('aLogin')">↻</button><input id="capInALogin" placeholder="6 digits" /></div>
       <div style="margin-top:12px;display:flex;gap:8px;"><button class="btn-navy" onclick="officialLogin('ADMIN')">Sign In</button><button class="btn-ghost" onclick="openSetPwd('ADMIN')">Set Password</button></div>
@@ -361,10 +358,10 @@
       <div style="overflow-x:auto;margin-top:12px;"><table><thead><tr><th>Ack</th><th>Applicant / Location</th><th>Status &amp; ID</th><th>Actions</th></tr></thead><tbody id="youthBody"></tbody></table></div>
     </section>
 
-    <!-- DIRECTOR COMMAND DASHBOARD (FULL OPERATIONAL CONTROL EXCEPT SUPER-ADMIN-ONLY KEYS) -->
+    <!-- DIRECTOR COMMAND DASHBOARD (NO AUDIT TRAIL, NO SUPER ADMIN EXPOSURE) -->
     <section id="page-director-dashboard" class="card hidden" style="border-top:4px solid var(--gold);">
       <h2 style="margin:0;">Director Command Center</h2>
-      <p style="color:var(--muted);margin:4px 0 16px;">Top executive authority: approvals, statewide/district/block circulars, campaigns, office-bearer directory &amp; audit logs.</p>
+      <p style="color:var(--muted);margin:4px 0 16px;">Top executive authority: approvals, statewide/district/block circulars, campaigns &amp; committee office-bearer directory.</p>
       <div class="grid-4">
         <div class="card"><p class="stat-num" id="dirTotalApps">0</p><p class="stat-lbl">Total Applications</p></div>
         <div class="card"><p class="stat-num" id="dirPendingApps">0</p><p class="stat-lbl">Pending Approvals</p></div>
@@ -401,12 +398,9 @@
 
       <h3 style="margin-top:24px;">Committee Office-Bearers Directory</h3>
       <div style="overflow-x:auto;"><table><thead><tr><th>Name / Email</th><th>Level &amp; Scope</th><th>Office Bearer</th><th>Status</th></tr></thead><tbody id="dirOfficialsBody"></tbody></table></div>
-
-      <h3 style="margin-top:24px;">Recent Audit Trail</h3>
-      <div style="overflow-x:auto;"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead><tbody id="dirAuditBody"></tbody></table></div>
     </section>
 
-    <!-- SUPER ADMIN CONTROL PANEL (CREDENTIAL CREATOR FOR ALL LEVELS + SIGNATURE) -->
+    <!-- SUPER ADMIN CONTROL PANEL -->
     <section id="page-admin" class="card hidden">
       <h2 style="margin-top:0;">Super Admin Control Panel</h2>
       <div id="superAdminBox" class="card hidden" style="background:#f8fafc;margin-bottom:18px;">
@@ -414,7 +408,7 @@
         <div class="grid-4">
           <input id="offName" placeholder="Full Name *" />
           <input id="offEmail" type="email" placeholder="Official Email *" />
-          <select id="offRole" onchange="toggleAdminCredFields()">
+          <select id="offRole">
             <option value="DIRECTOR">DIRECTOR (Top Executive)</option>
             <option value="YOUTH_OFFICIAL" selected>YOUTH_OFFICIAL</option>
             <option value="FOUNDATION_OFFICIAL">FOUNDATION_OFFICIAL</option>
@@ -466,7 +460,6 @@
 
   <script>
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzstDa2h81E1JtSLR3-Dh7nKtgw4TCYrxMtPNWTQUND5-nsjxA3TQ0joMwyozjoe0-h/exec";
-    const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const PAGES = ["home","youth","verify","apply","member-login","official-login","director-login","admin-login","youth-member-login","youth-official-login","setpwd","member-dashboard","youth-dashboard","director-dashboard","admin"];
     const YOUTH_PAGES = new Set(["youth","youth-member-login","youth-official-login","youth-dashboard"]);
@@ -635,22 +628,21 @@
     function logout() { currentSession=null; updateProfileUI(); navYuvaDashBtn.classList.add("hidden"); superAdminBox.classList.add("hidden"); showPage("home"); }
 
     async function saveInvite() {
-      const res = await apiPost({ action:"saveOfficialInvite", actor:currentSession?.email, name:offName.value.trim(), email:offEmail.value.trim().toLowerCase(), role:offRole.value, level:offLevel.value, state:offState.value, district:offDistrict.value.trim(), block:offBlock.value.trim(), officeBearer:offBearer.value, position:offBearer.value || offRole.value, tempPassword:offTemp.value.trim() });
+      const res = await apiPost({ action:"saveOfficialInvite", actor:currentSession?.email, requesterRole:currentSession?.role, name:offName.value.trim(), email:offEmail.value.trim().toLowerCase(), role:offRole.value, level:offLevel.value, state:offState.value, district:offDistrict.value.trim(), block:offBlock.value.trim(), officeBearer:offBearer.value, position:offBearer.value || offRole.value, tempPassword:offTemp.value.trim() });
       toast(res.ok?"Credential saved!":res.error, res.ok?"ok":"err");
       if (res.ok) loadOfficialsAdmin();
     }
     async function loadOfficialsAdmin() {
-      const res = await apiPost({ action:"listOfficials" });
+      const res = await apiPost({ action:"listOfficials", requesterRole:currentSession?.role, actor:currentSession?.email });
       if (!res.ok) return;
-      allOfficials = res.officials || [];
-      adminCredsBody.innerHTML = allOfficials.map(o => `<tr><td><strong>${o.name}</strong><br/><small>${o.email}</small></td><td>${o.role} (${o.level||"-"} )</td><td>${o.state||"Assam"} ${o.district?"/ "+o.district:""} ${o.block?"/ "+o.block:""}<br/><small>${o.officeBearer||""}</small></td><td><button class="btn-err btn-sm" onclick="revokeOfficial('${o.email}')">Revoke</button></td></tr>`).join("");
+      allOfficials = (res.officials || []).filter(o => o.role !== "SUPER_ADMIN");
+      adminCredsBody.innerHTML = allOfficials.map(o => `<tr><td><strong>${o.name}</strong><br/><small>${o.email}</small></td><td>${o.role} (${o.level||"-"})</td><td>${o.state||"Assam"} ${o.district?"/ "+o.district:""} ${o.block?"/ "+o.block:""}<br/><small>${o.officeBearer||""}</small></td><td><button class="btn-err btn-sm" onclick="revokeOfficial('${o.email}')">Revoke</button></td></tr>`).join("");
     }
-    async function revokeOfficial(email) { const r = await apiPost({ action:"revokeOfficial", email, actor:currentSession?.email }); toast(r.ok?"Revoked":r.error, r.ok?"ok":"err"); loadOfficialsAdmin(); }
+    async function revokeOfficial(email) { const r = await apiPost({ action:"revokeOfficial", email, actor:currentSession?.email, requesterRole:currentSession?.role }); toast(r.ok?"Revoked":r.error, r.ok?"ok":"err"); loadOfficialsAdmin(); }
 
     async function loadDirectorData() {
-      const [offRes, audRes] = await Promise.all([apiPost({ action:"listOfficials" }), apiPost({ action:"getAuditLogs" })]);
-      const offs = offRes.officials || [];
-      const logs = audRes.logs || [];
+      const offRes = await apiPost({ action:"listOfficials", requesterRole:currentSession?.role, actor:currentSession?.email });
+      const offs = (offRes.officials || []).filter(o => o.role !== "SUPER_ADMIN");
       dirTotalApps.textContent = allApps.length;
       dirPendingApps.textContent = allApps.filter(x=>x.status==="PENDING_APPROVAL").length;
       dirApprovedApps.textContent = allApps.filter(x=>x.status==="APPROVED").length;
@@ -658,22 +650,21 @@
       const appRow = r => `<tr><td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td><td>${r.fullName}<br/><small>${r.district||""}, ${r.state||"Assam"}</small></td><td><span class="pill ${r.status==='APPROVED'?'pill-ok':(r.status==='REJECTED'?'pill-err':'pill-warn')}">${r.status}</span><br/>${r.memberId||""}</td><td><button class="btn-ok btn-sm" onclick="setStatus('${r.ackNo}','APPROVED')">Approve</button><button class="btn-err btn-sm" onclick="setStatus('${r.ackNo}','REJECTED')">Reject</button></td></tr>`;
       dirAppsBody.innerHTML = allApps.map(appRow).join("");
       dirOfficialsBody.innerHTML = offs.map(o => `<tr><td><strong>${o.name}</strong><br/><small>${o.email}</small></td><td>${o.role} • ${o.level||"-"}</td><td>${o.state||"Assam"} ${o.district?"/ "+o.district:""} ${o.block?"/ "+o.block:""} — ${o.officeBearer||""}</td><td><span class="pill pill-ok">${o.status}</span></td></tr>`).join("");
-      dirAuditBody.innerHTML = logs.slice(0,25).map(l => `<tr><td><small>${l.createdAt}</small></td><td>${l.actor}</td><td>${l.action}</td><td><small>${l.details}</small></td></tr>`).join("");
     }
 
     async function createCircular() {
-      const r = await apiPost({ action:"createCircular", actor:currentSession?.email, title:cirTitle.value.trim(), level:cirLevel.value, state:"Assam", district:cirDistrict.value.trim(), block:cirBlock.value.trim(), body:cirBody.value.trim() });
+      const r = await apiPost({ action:"createCircular", actor:currentSession?.email, requesterRole:currentSession?.role, title:cirTitle.value.trim(), level:cirLevel.value, state:"Assam", district:cirDistrict.value.trim(), block:cirBlock.value.trim(), body:cirBody.value.trim() });
       toast(r.ok?"Circular published!":r.error, r.ok?"ok":"err");
       cirTitle.value=""; cirBody.value="";
     }
     async function createDrive() {
-      const r = await apiPost({ action:"createDrive", actor:currentSession?.email, title:drvTitle.value.trim(), category:drvCat.value, level:"CENTRAL", state:"Assam", district:drvDistrict.value.trim(), dateText:drvDate.value.trim() });
+      const r = await apiPost({ action:"createDrive", actor:currentSession?.email, requesterRole:currentSession?.role, title:drvTitle.value.trim(), category:drvCat.value, level:"CENTRAL", state:"Assam", district:drvDistrict.value.trim(), dateText:drvDate.value.trim() });
       toast(r.ok?"Campaign launched!":r.error, r.ok?"ok":"err");
       drvTitle.value=""; drvDate.value="";
     }
 
-    async function uploadPermanentSig(ev) { const f=ev.target.files[0]; if(!f)return; const it=await readFile5MB(f); const up=await apiPost({ action:"uploadMedia", bucket:"signature", fileName:it.name, mimeType:it.type, base64Data:it.dataUrl.split(",")[1] }); if(up.ok){ await apiPost({ action:"saveSignature", actor:currentSession?.email, url:up.url, fileId:up.fileId }); sigPreview.src=up.url; sigPreview.style.display="block"; toast("Signature saved!","ok"); } }
-    async function deletePermanentSig() { await apiPost({ action:"deleteSignature", actor:currentSession?.email }); sigPreview.style.display="none"; toast("Deleted."); }
+    async function uploadPermanentSig(ev) { const f=ev.target.files[0]; if(!f)return; const it=await readFile5MB(f); const up=await apiPost({ action:"uploadMedia", bucket:"signature", fileName:it.name, mimeType:it.type, base64Data:it.dataUrl.split(",")[1] }); if(up.ok){ await apiPost({ action:"saveSignature", actor:currentSession?.email, requesterRole:currentSession?.role, url:up.url, fileId:up.fileId }); sigPreview.src=up.url; sigPreview.style.display="block"; toast("Signature saved!","ok"); } }
+    async function deletePermanentSig() { await apiPost({ action:"deleteSignature", actor:currentSession?.email, requesterRole:currentSession?.role }); sigPreview.style.display="none"; toast("Deleted."); }
 
     async function loadApps() {
       const res = await apiPost({ action:"listApplications", wing:"ALL" });
@@ -689,7 +680,7 @@
       youthBody.innerHTML = yList.map(row).join("");
     }
     async function setStatus(ackNo, status) {
-      const r = await apiPost({ action:"updateApplicationStatus", ackNo, status, actor:currentSession?.email });
+      const r = await apiPost({ action:"updateApplicationStatus", ackNo, status, actor:currentSession?.email, requesterRole:currentSession?.role });
       if (r.ok) { toast("Updated: "+status,"ok"); await loadApps(); if (currentSession?.role==="DIRECTOR") await loadDirectorData(); }
     }
     async function runVerify() { if (!checkCap("verify","capInVerify")) return; const r = await apiPost({ action:"verifyId", query:verifyInput.value.trim() }); verifyResult.innerHTML = r.ok ? `<span class="pill pill-ok">VERIFIED</span> ${r.record.fullName} (${r.record.memberId||r.record.ackNo})` : `<span class="pill pill-err">NOT FOUND</span>`; }
