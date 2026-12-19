@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijayasthambh Foundation — Admin & Member Portal</title>
+  <style>
+    :root {
+      --navy: #0f1b33;
+      --maroon: #5a1324;
+      --gold: #c99a2e;
+      --bg: #f5f6fa;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #5f6b7d;
+      --border: #dce2ec;
+      --ok: #157347;
+      --warn: #9a6700;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--maroon));
+      color: #fff; padding: 16px 24px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.4px; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: #f3df9e; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      background: var(--gold); color: #111; border: 0; border-radius: 8px;
+      padding: 9px 14px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    button.secondary { background: #e8ecf3; color: var(--navy); }
+    button.danger { background: #b42318; color: #fff; }
+    button.success { background: var(--ok); color: #fff; }
+    .container { max-width: 1140px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,27,51,0.05);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.92rem; background: #fff;
+    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .pending { background: #fff4ce; color: var(--warn); }
+    .approved { background: #d1fadf; color: var(--ok); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+    .hidden { display: none !important; }
+    .doc-preview { border: 2px solid var(--navy); padding: 18px; border-radius: 10px; background: #fff; margin-top: 12px; }
+    .sig-row { display: flex; justify-content: space-between; margin-top: 24px; gap: 16px; }
+    .sig-box { text-align: center; min-width: 180px; border-top: 1px solid #333; padding-top: 6px; font-size: 0.82rem; }
+    img.thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #fff; }
+      .doc-preview { border: 2px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>VIJAYASTHAMBH FOUNDATION</h1>
+      <p>Youth Wing: Vijayasthambh Yuva Sangh • Anthaibari, Kokrajhar, Assam - 783370</p>
+    </div>
+    <nav class="no-print">
+      <button class="secondary" onclick="showTab('public')">Home & Apply</button>
+      <button class="secondary" onclick="showTab('auth')">Login / Sign Up</button>
+      <button id="navMember" class="secondary hidden" onclick="showTab('member')">My Dashboard</button>
+      <button id="navAdmin" class="hidden" onclick="showTab('admin')">Admin / Official Panel</button>
+      <button id="btnLogout" class="danger hidden" onclick="logoutUser()">Logout</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div id="statusBanner" class="card no-print">
+      <strong>Status:</strong> <span id="statusText">Ready • Contact: vijayasthambhfoundation@gmail.com | +91 8638773876</span>
+    </div>
+
+    <!-- PUBLIC APPLY SECTION -->
+    <section id="tab-public" class="card">
+      <h2>Membership & Volunteer Application</h2>
+      <p>Education, Health, Environment, Women Empowerment & Community Development. Apply karte hi Acknowledgment Receipt milegi.</p>
+      <form id="applyForm">
+        <div class="grid-3">
+          <div>
+            <label>Application Type</label>
+            <select id="appType" required>
+              <option value="MEMBER">Membership</option>
+              <option value="VOLUNTEER">Volunteer (Vijayasthambh Yuva Sangh)</option>
+            </select>
+          </div>
+          <div>
+            <label>Full Name</label>
+            <input id="fullName" required placeholder="Enter full name" />
+          </div>
+          <div>
+            <label>Email ID (Account / OTP)</label>
+            <input id="appEmail" type="email" required placeholder="applicant@example.com" />
+          </div>
+          <div>
+            <label>Phone Number</label>
+            <input id="appPhone" required placeholder="+91 XXXXX XXXXX" />
+          </div>
+          <div>
+            <label>Address</label>
+            <input id="appAddress" required placeholder="Village / District / State" />
+          </div>
+          <div>
+            <label>Account Password (for Member Portal)</label>
+            <input id="appPassword" type="password" minlength="6" required placeholder="Min 6 characters" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>Passport Size Photo</label>
+            <input id="photoFile" type="file" accept="image/*" required />
+          </div>
+          <div>
+            <label>Signature Image</label>
+            <input id="signFile" type="file" accept="image/*" required />
+          </div>
+          <div>
+            <label>Aadhaar Card — Front Photo</label>
+            <input id="aadhaarFrontFile" type="file" accept="image/*" required />
+          </div>
+          <div>
+            <label>Aadhaar Card — Back Photo</label>
+            <input id="aadhaarBackFile" type="file" accept="image/*" required />
+          </div>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="secondary" onclick="sendOtpCode()">Send Email Verification OTP</button>
+          <input id="otpInput" placeholder="Enter 6-digit OTP" style="max-width:180px;" />
+          <button type="submit" class="success">Submit Application & Get Receipt</button>
+        </div>
+      </form>
+
+      <div id="receiptBox" class="doc-preview hidden"></div>
+    </section>
+
+    <!-- AUTH SECTION -->
+    <section id="tab-auth" class="card hidden">
+      <div class="grid-2">
+        <div>
+          <h3>Login (Super Admin / Official / Member / Volunteer)</h3>
+          <p style="font-size:0.85rem;color:var(--muted);">Officials ke liye koi public Sign Up nahi hai; ID/Password sirf Super Admin banata hai.</p>
+          <label>Email</label>
+          <input id="loginEmail" type="email" />
+          <label>Password</label>
+          <input id="loginPassword" type="password" />
+          <div style="margin-top:12px;">
+            <button onclick="loginUser()">Login</button>
+          </div>
+        </div>
+        <div>
+          <h3>Member / Volunteer Quick Sign Up</h3>
+          <label>Email</label>
+          <input id="regEmail" type="email" />
+          <label>Password</label>
+          <input id="regPassword" type="password" minlength="6" />
+          <div style="margin-top:12px;">
+            <button class="secondary" onclick="registerMember()">Create Account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBER / VOLUNTEER DASHBOARD -->
+    <section id="tab-member" class="card hidden">
+      <h2>My Application & Documents Dashboard</h2>
+      <div id="memberInfo"></div>
+      <div id="memberDocs" class="no-print" style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button onclick="renderDoc('receipt')">Acknowledgment Receipt (PDF/Print)</button>
+        <button id="btnCert" class="success hidden" onclick="renderDoc('certificate')">Certificate (PDF/Print)</button>
+        <button id="btnIdCard" class="hidden" onclick="renderDoc('idcard')">ID Card (PDF/Print)</button>
+      </div>
+      <div id="docViewer" class="doc-preview hidden"></div>
+    </section>
+
+    <!-- ADMIN / OFFICIAL DASHBOARD -->
+    <section id="tab-admin" class="card hidden">
+      <h2>Admin & Official Control Panel</h2>
+      <div id="officialCreateBox" class="card hidden" style="background:#fafbfd;">
+        <h3>Create Official Account (Super Admin Only)</h3>
+        <div class="grid-3">
+          <input id="offName" placeholder="Official Name" />
+          <input id="offEmail" type="email" placeholder="Official Email" />
+          <input id="offPassword" type="password" placeholder="Temporary Password (min 6)" />
+        </div>
+        <div style="margin-top:10px;">
+          <button onclick="createOfficial()">Add Official</button>
+        </div>
+        <div style="margin-top:12px;">
+          <label>Authorized Signatory Signature (for Certificates & ID Cards)</label>
+          <input id="authSigFile" type="file" accept="image/*" onchange="saveAuthSig(event)" />
+        </div>
+      </div>
+
+      <h3>Applications Queue</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Ack No / Type</th>
+              <th>Applicant</th>
+              <th>Docs (Photo/Sign/Aadhaar)</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="appsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, getDoc, getDocs,
+      updateDoc, query, where
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDgpCRwk7p_HkKgOlrZ7w9k-ipeYao1ITY",
+      authDomain: "vijayasthambh-foundation.firebaseapp.com",
+      projectId: "vijayasthambh-foundation",
+      storageBucket: "vijayasthambh-foundation.firebasestorage.app",
+      messagingSenderId: "152054643642",
+      appId: "1:152054643642:web:0fdb83cda9174e7e587b83"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentRole = "GUEST";
+    let generatedOtp = null;
+    let currentAppRecord = null;
+    let authorizedSigData = localStorage.getItem("vf_auth_sig") || "";
+
+    window.showTab = (tab) => {
+      ["public", "auth", "member", "admin"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+    };
+
+    function setStatus(msg) {
+      document.getElementById("statusText").textContent = msg;
+    }
+
+    function fileToCompressedDataUrl(file, maxW = 600, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.sendOtpCode = () => {
+      const email = document.getElementById("appEmail").value.trim();
+      if (!email) return alert("Pehle Email ID dalein.");
+      generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+      sessionStorage.setItem("vf_otp_" + email, generatedOtp);
+      alert("Verification OTP generated: " + generatedOtp + " (Live email inbox delivery ke liye EmailJS free key baad mein joda jayega).");
+    };
+
+    document.getElementById("applyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("appEmail").value.trim().toLowerCase();
+      const password = document.getElementById("appPassword").value;
+      const enteredOtp = document.getElementById("otpInput").value.trim();
+      const expectedOtp = sessionStorage.getItem("vf_otp_" + email);
+      if (!expectedOtp || enteredOtp !== expectedOtp) {
+        return alert("Valid Email OTP enter karein.");
+      }
+      try {
+        setStatus("Uploading application...");
+        const [photo, sign, aadhaarFront, aadhaarBack] = await Promise.all([
+          fileToCompressedDataUrl(document.getElementById("photoFile").files[0], 360, 0.7),
+          fileToCompressedDataUrl(document.getElementById("signFile").files[0], 360, 0.7),
+          fileToCompressedDataUrl(document.getElementById("aadhaarFrontFile").files[0], 640, 0.65),
+          fileToCompressedDataUrl(document.getElementById("aadhaarBackFile").files[0], 640, 0.65)
+        ]);
+
+        let cred;
+        try {
+          cred = await createUserWithEmailAndPassword(auth, email, password);
+        } catch (err) {
+          cred = await signInWithEmailAndPassword(auth, email, password);
+        }
+
+        const ackNo = "VF-ACK-" + Date.now().toString().slice(-8);
+        const appType = document.getElementById("appType").value;
+        const record = {
+          uid: cred.user.uid,
+          ackNo,
+          appType,
+          fullName: document.getElementById("fullName").value.trim(),
+          email,
+          phone: document.getElementById("appPhone").value.trim(),
+          address: document.getElementById("appAddress").value.trim(),
+          photo, sign, aadhaarFront, aadhaarBack,
+          status: "PENDING_APPROVAL",
+          memberId: "",
+          createdAt: new Date().toISOString()
+        };
+
+        await setDoc(doc(db, "users", cred.user.uid), { role: appType, email, ackNo });
+        await setDoc(doc(db, "applications", cred.user.uid), record);
+
+        const box = document.getElementById("receiptBox");
+        box.classList.remove("hidden");
+        box.innerHTML = buildReceiptHtml(record) + `<div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Download / Print Receipt PDF</button></div>`;
+        setStatus("Application submitted! Ack No: " + ackNo);
+      } catch (err) {
+        alert("Error: " + err.message);
+      }
+    });
+
+    function buildReceiptHtml(r) {
+      return `
+        <h3>ACKNOWLEDGMENT RECEIPT — VIJAYASTHAMBH FOUNDATION</h3>
+        <p><strong>Ack No:</strong> ${r.ackNo} | <strong>Type:</strong> ${r.appType} | <strong>Status:</strong> ${r.status}</p>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+          <img class="thumb" src="${r.photo}" alt="Photo" />
+          <div>
+            <div><strong>Name:</strong> ${r.fullName}</div>
+            <div><strong>Email:</strong> ${r.email} | <strong>Phone:</strong> ${r.phone}</div>
+            <div><strong>Address:</strong> ${r.address}</div>
+          </div>
+        </div>
+        <div class="sig-row">
+          <div class="sig-box"><img src="${r.sign}" style="height:36px;" /><br/>Applicant Signature</div>
+          <div class="sig-box">System Generated Receipt</div>
+        </div>
+      `;
+    }
+
+    window.loginUser = async () => {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        alert("Login failed: " + e.message);
+      }
+    };
+
+    window.registerMember = async () => {
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("regPassword").value;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await setDoc(doc(db, "users", cred.user.uid), { role: "MEMBER", email });
+        alert("Account created. Ab Application form bhar kar documents upload karein.");
+        showTab("public");
+      } catch (e) {
+        alert("Sign up failed: " + e.message);
+      }
+    };
+
+    window.logoutUser = () => signOut(auth);
+
+    window.createOfficial = async () => {
+      if (currentRole !== "SUPER_ADMIN") return alert("Sirf Super Admin Official bana sakta hai.");
+      const name = document.getElementById("offName").value.trim();
+      const email = document.getElementById("offEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("offPassword").value;
+      if (!name || !email || pass.length < 6) return alert("Name, email aur min 6-char password dalein.");
+      await setDoc(doc(db, "official_invites", email), { name, email, role: "OFFICIAL", createdAt: new Date().toISOString() });
+      alert("Official record saved for " + email + ". Unka Auth user Firebase Console -> Authentication -> Users mein ya Admin SDK se create karein (taaki aapka Super Admin session logout na ho).");
+    };
+
+    window.saveAuthSig = async (ev) => {
+      if (currentRole !== "SUPER_ADMIN") return;
+      const dataUrl = await fileToCompressedDataUrl(ev.target.files[0], 300, 0.8);
+      authorizedSigData = dataUrl;
+      localStorage.setItem("vf_auth_sig", dataUrl);
+      await setDoc(doc(db, "settings", "signatory"), { signature: dataUrl, updatedAt: new Date().toISOString() });
+      alert("Authorized Signatory signature saved.");
+    };
+
+    async function loadAdminQueue() {
+      const snap = await getDocs(collection(db, "applications"));
+      const tbody = document.getElementById("appsTableBody");
+      tbody.innerHTML = "";
+      snap.forEach(d => {
+        const r = d.data();
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${r.ackNo}</strong><br/>${r.appType}</td>
+          <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}</td>
+          <td>
+            <img class="thumb" src="${r.photo}" />
+            <img class="thumb" src="${r.sign}" />
+            <img class="thumb" src="${r.aadhaarFront}" />
+            <img class="thumb" src="${r.aadhaarBack}" />
+          </td>
+          <td><span class="badge ${r.status === 'APPROVED' ? 'approved' : 'pending'}">${r.status}</span><br/>${r.memberId || ''}</td>
+          <td>
+            ${r.status !== "APPROVED" ? `<button class="success" onclick="approveApp('${d.id}','${r.appType}')">Approve & Issue ID</button>` : "Approved"}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.approveApp = async (docId, appType) => {
+      const prefix = appType === "VOLUNTEER" ? "VYS-VOL-" : "VF-MEM-";
+      const memberId = prefix + Math.floor(100000 + Math.random() * 900000);
+      await updateDoc(doc(db, "applications", docId), {
+        status: "APPROVED",
+        memberId,
+        approvedBy: currentUser.email,
+        approvedAt: new Date().toISOString()
+      });
+      loadAdminQueue();
+    };
+
+    window.renderDoc = (kind) => {
+      const r = currentAppRecord;
+      if (!r) return;
+      const viewer = document.getElementById("docViewer");
+      viewer.classList.remove("hidden");
+      const sigImg = authorizedSigData ? `<img src="${authorizedSigData}" style="height:40px;" />` : `<em>Authorized Signatory</em>`;
+
+      if (kind === "receipt") {
+        viewer.innerHTML = buildReceiptHtml(r) + `<div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print / Save PDF</button></div>`;
+      } else if (kind === "certificate") {
+        viewer.innerHTML = `
+          <h3 style="text-align:center;">CERTIFICATE OF ${r.appType}</h3>
+          <p style="text-align:center;">This certifies that <strong>${r.fullName}</strong> (ID: <strong>${r.memberId}</strong>) is an approved ${r.appType} of <strong>Vijayasthambh Foundation</strong> (Youth Wing: Vijayasthambh Yuva Sangh).</p>
+          <div style="text-align:center;"><img class="thumb" src="${r.photo}" /></div>
+          <div class="sig-row">
+            <div class="sig-box"><img src="${r.sign}" style="height:36px;" /><br/>Holder Signature</div>
+            <div class="sig-box">${sigImg}<br/>Authorized Signatory</div>
+          </div>
+          <div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print / Save Certificate PDF</button></div>
+        `;
+      } else {
+        viewer.innerHTML = `
+          <h3>OFFICIAL ID CARD — VIJAYASTHAMBH FOUNDATION</h3>
+          <div style="display:flex;gap:14px;align-items:center;">
+            <img class="thumb" src="${r.photo}" />
+            <div>
+              <div><strong>Name:</strong> ${r.fullName}</div>
+              <div><strong>ID No:</strong> ${r.memberId}</div>
+              <div><strong>Role:</strong> ${r.appType}</div>
+              <div><strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</div>
+            </div>
+          </div>
+          <div class="sig-row">
+            <div class="sig-box"><img src="${r.sign}" style="height:32px;" /><br/>Member Sign</div>
+            <div class="sig-box">${sigImg}<br/>Authorized Sign</div>
+          </div>
+          <div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print / Save ID Card PDF</button></div>
+        `;
+      }
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const navMember = document.getElementById("navMember");
+      const navAdmin = document.getElementById("navAdmin");
+      const btnLogout = document.getElementById("btnLogout");
+      const offBox = document.getElementById("officialCreateBox");
+
+      if (!user) {
+        currentRole = "GUEST";
+        navMember.classList.add("hidden");
+        navAdmin.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        offBox.classList.add("hidden");
+        setStatus("Logged out • Public Portal Active");
+        return;
+      }
+
+      btnLogout.classList.remove("hidden");
+      const email = (user.email || "").toLowerCase();
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      const sigDoc = await getDoc(doc(db, "settings", "signatory"));
+      if (sigDoc.exists()) authorizedSigData = sigDoc.data().signature;
+
+      if (email === SUPER_ADMIN_EMAIL) {
+        currentRole = "SUPER_ADMIN";
+        navAdmin.classList.remove("hidden");
+        offBox.classList.remove("hidden");
+        setStatus("Signed in as SUPER ADMIN (" + email + ")");
+        showTab("admin");
+        loadAdminQueue();
+      } else if (userDoc.exists() && userDoc.data().role === "OFFICIAL") {
+        currentRole = "OFFICIAL";
+        navAdmin.classList.remove("hidden");
+        offBox.classList.add("hidden");
+        setStatus("Signed in as OFFICIAL (" + email + ")");
+        showTab("admin");
+        loadAdminQueue();
+      } else {
+        currentRole = "MEMBER";
+        navMember.classList.remove("hidden");
+        setStatus("Signed in as Applicant (" + email + ")");
+        const appSnap = await getDoc(doc(db, "applications", user.uid));
+        if (appSnap.exists()) {
+          currentAppRecord = appSnap.data();
+          document.getElementById("memberInfo").innerHTML = `
+            <p><strong>Name:</strong> ${currentAppRecord.fullName} | <strong>Ack No:</strong> ${currentAppRecord.ackNo}</p>
+            <p><strong>Status:</strong> <span class="badge ${currentAppRecord.status === 'APPROVED' ? 'approved' : 'pending'}">${currentAppRecord.status}</span> ${currentAppRecord.memberId ? "| <strong>ID:</strong> " + currentAppRecord.memberId : ""}</p>
+          `;
+          if (currentAppRecord.status === "APPROVED") {
+            document.getElementById("btnCert").classList.remove("hidden");
+            document.getElementById("btnIdCard").classList.remove("hidden");
+          }
+        }
+        showTab("member");
+      }
+    });
+  </script>
+</body>
+</html>
