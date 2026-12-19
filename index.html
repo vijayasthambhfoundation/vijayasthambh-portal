@@ -20,7 +20,6 @@
     h1,h2,h3,h4,.serif { font-family:'Cinzel',Georgia,serif; letter-spacing:.02em; }
     .hidden { display:none!important; }
 
-    #scrollProgress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--gold),#f3cf7a,var(--maroon)); z-index:9999; }
     #actionOverlay { position:fixed; inset:0; z-index:9998; background:rgba(12,25,44,.6); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:.2s; }
     #actionOverlay.show { opacity:1; visibility:visible; }
     .overlay-card { background:#fff; color:var(--navy); padding:22px 30px; border-radius:14px; border:2px solid var(--gold); display:flex; flex-direction:column; align-items:center; gap:10px; font-weight:700; }
@@ -35,15 +34,16 @@
     .topbar { background:var(--navy); color:#dbe4f0; font-size:.8rem; padding:7px 20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-bottom:1px solid rgba(200,150,46,.35); }
     .topbar a { color:var(--gold-soft); text-decoration:none; font-weight:600; }
     header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.97); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); box-shadow:0 2px 12px rgba(12,25,44,.04); }
-    .header-inner { max-width:1240px; margin:0 auto; padding:11px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .header-inner { max-width:1280px; margin:0 auto; padding:11px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
     .brand { display:flex; align-items:center; gap:12px; cursor:pointer; }
     .brand img { width:48px; height:48px; border-radius:50%; border:2px solid var(--gold); object-fit:cover; background:#fff; padding:2px; }
-    .brand-title { font-size:1.08rem; font-weight:800; color:var(--navy); margin:0; }
-    .brand-sub { font-size:.74rem; color:var(--muted); margin:0; }
+    .brand-title { font-size:1.06rem; font-weight:800; color:var(--navy); margin:0; }
+    .brand-sub { font-size:.73rem; color:var(--muted); margin:0; }
     nav { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
-    .nav-btn { background:transparent; color:var(--ink); border-radius:8px; padding:8px 11px; font-weight:600; font-size:.84rem; cursor:pointer; border:0; }
+    .nav-btn { background:transparent; color:var(--ink); border-radius:8px; padding:7px 10px; font-weight:600; font-size:.82rem; cursor:pointer; border:0; }
     .nav-btn:hover { background:#eef2f7; }
     .nav-btn.active { background:var(--navy); color:#fff; }
+    .nav-btn.director { background:#fef3c7; color:#78350f; border:1px solid #f59e0b; }
     .nav-btn.youth { background:#e6f4f5; color:var(--teal); border:1px solid #b7dfe2; }
     .nav-btn.youth.active { background:var(--teal); color:#fff; }
 
@@ -57,71 +57,59 @@
     .pm-item:hover { background:#f1f5f9; }
     .pm-item.danger { color:var(--err); }
 
-    .wrap { max-width:1240px; margin:0 auto; padding:24px 20px 60px; }
-    .hero { border-radius:20px; background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 55%,var(--maroon) 100%); color:#fff; padding:48px 36px; box-shadow:var(--shadow); border:1px solid rgba(200,150,46,.45); overflow:hidden; }
+    .wrap { max-width:1280px; margin:0 auto; padding:24px 20px 60px; }
+    .hero { border-radius:20px; background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 55%,var(--maroon) 100%); color:#fff; padding:44px 34px; box-shadow:var(--shadow); border:1px solid rgba(200,150,46,.45); overflow:hidden; }
     .hero.youth { background:linear-gradient(125deg,#0b2239 0%,#114357 55%,var(--teal) 100%); }
     .hero-grid { display:grid; grid-template-columns:1.35fr .85fr; gap:28px; align-items:center; }
-    @media(max-width:900px){ .hero-grid { grid-template-columns:1fr; } .hero { padding:32px 22px; } }
+    @media(max-width:900px){ .hero-grid { grid-template-columns:1fr; } }
     .eyebrow { display:inline-block; background:rgba(200,150,46,.18); border:1px solid rgba(200,150,46,.55); color:var(--gold-soft); padding:4px 12px; border-radius:999px; font-size:.74rem; font-weight:700; text-transform:uppercase; }
-    .hero-card { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:24px; text-align:center; overflow:hidden; }
+    .hero-card { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:22px; text-align:center; overflow:hidden; }
     .hero-card img { width:112px; height:112px; max-width:100%; border-radius:50%; background:#fff; padding:4px; border:3px solid var(--gold); object-fit:cover; display:block; margin:0 auto 10px; }
 
     .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:0 2px 10px rgba(12,25,44,.03); }
-    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; }
-    .stat-num { font-family:'Cinzel',serif; font-size:1.85rem; font-weight:800; color:var(--navy); margin:0; }
-    .stat-lbl { color:var(--muted); font-size:.83rem; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .stat-num { font-family:'Cinzel',serif; font-size:1.8rem; font-weight:800; color:var(--navy); margin:0; }
+    .stat-lbl { color:var(--muted); font-size:.82rem; }
 
-    button { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--gold); color:#111; border:0; border-radius:9px; padding:10px 15px; font-weight:700; font-size:.85rem; cursor:pointer; }
+    button { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--gold); color:#111; border:0; border-radius:9px; padding:10px 14px; font-weight:700; font-size:.84rem; cursor:pointer; }
     .btn-sm { padding:5px 10px; font-size:.76rem; border-radius:7px; }
     .btn-navy { background:var(--navy); color:#fff; }
     .btn-teal { background:var(--teal); color:#fff; }
     .btn-ok { background:var(--ok); color:#fff; }
     .btn-err { background:var(--err); color:#fff; }
     .btn-ghost { background:#eef2f7; color:var(--navy); }
-    label { display:block; font-size:.83rem; font-weight:600; color:var(--navy); margin:10px 0 4px; }
-    input,select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:.9rem; font-family:inherit; }
+    label { display:block; font-size:.82rem; font-weight:600; color:var(--navy); margin:10px 0 4px; }
+    input,select,textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:.9rem; font-family:inherit; }
     .pwd-wrap { position:relative; }
     .pwd-wrap input { padding-right:40px; }
     .pwd-toggle { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:transparent; padding:4px; }
     .captcha-box { display:flex; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:10px; }
     .captcha-box canvas { border:1px solid #cbd5e1; border-radius:6px; background:#fff; height:40px; width:138px; }
     .captcha-box input { max-width:160px; }
-    .gallery-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
-    .gallery-item { position:relative; width:72px; height:72px; border-radius:8px; overflow:hidden; border:1.5px solid var(--gold); }
-    .gallery-item img { width:100%; height:100%; object-fit:cover; }
-    .gallery-del { position:absolute; top:2px; right:2px; background:rgba(180,35,24,.92); color:#fff; border-radius:50%; width:20px; height:20px; padding:0; font-size:.7rem; }
-
-    .ys-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 14px; }
-    .ys-tab { background:#e6f4f5; color:var(--teal); border:1px solid #b7dfe2; padding:8px 14px; border-radius:999px; font-weight:700; font-size:.82rem; }
-    .ys-tab.active { background:var(--teal); color:#fff; border-color:var(--teal); }
-    .ys-badge { display:inline-block; background:#e6f4f5; color:var(--teal); font-size:.72rem; font-weight:800; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
-    .ys-gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
-    .ys-shot { border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#fff; cursor:pointer; }
-    .ys-shot img { width:100%; height:145px; object-fit:cover; display:block; }
-    .ys-shot-cap { padding:8px 10px; font-size:.78rem; font-weight:600; color:var(--navy); }
-    .ys-notice { border-left:4px solid var(--teal); padding:12px 14px; background:#f8fafc; border-radius:8px; margin-bottom:10px; }
-
-    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.74rem; font-weight:700; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.73rem; font-weight:700; }
     .pill-ok { background:var(--ok-bg); color:var(--ok); }
     .pill-warn { background:var(--warn-bg); color:var(--warn); }
     .pill-err { background:var(--err-bg); color:var(--err); }
-    table { width:100%; border-collapse:collapse; font-size:.85rem; }
-    th,td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; }
-    footer { background:var(--navy); color:#cbd5e1; padding:38px 20px 22px; margin-top:52px; border-top:4px solid var(--gold); }
-    .footer-inner { max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; }
-    footer a { color:#cbd5e1; text-decoration:none; display:block; margin:4px 0; font-size:.86rem; }
+    table { width:100%; border-collapse:collapse; font-size:.83rem; }
+    th,td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
+    .ys-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .ys-tab { background:#e6f4f5; color:var(--teal); border:1px solid #b7dfe2; padding:7px 13px; border-radius:999px; font-weight:700; font-size:.81rem; }
+    .ys-tab.active { background:var(--teal); color:#fff; }
+    .ys-badge { display:inline-block; background:#e6f4f5; color:var(--teal); font-size:.72rem; font-weight:800; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
+    footer { background:var(--navy); color:#cbd5e1; padding:36px 20px 20px; margin-top:50px; border-top:4px solid var(--gold); }
+    .footer-inner { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
+    footer a { color:#cbd5e1; text-decoration:none; display:block; margin:4px 0; font-size:.85rem; }
   </style>
 </head>
 <body>
-  <div id="scrollProgress"></div>
   <div id="actionOverlay"><div class="overlay-card"><div class="spinner-sm"></div><div id="actionOverlayText">Processing...</div></div></div>
   <div id="toastBox"></div>
 
   <div class="topbar">
     <div><strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370 | <a href="mailto:vijayasthambhfoundation@gmail.com">vijayasthambhfoundation@gmail.com</a> | +91 8638773876</div>
-    <div id="liveNotice">Section 8 Public Welfare &amp; Education Organization</div>
+    <div id="liveNotice">Active Operations: Assam (Future-Ready Multi-State Architecture)</div>
   </div>
 
   <header>
@@ -135,20 +123,21 @@
       </div>
 
       <nav id="navFoundation">
-        <button class="nav-btn active" data-nav="home" onclick="showPage('home')">Home</button>
-        <button class="nav-btn" data-nav="verify" onclick="showPage('verify')">Verify ID</button>
-        <button class="nav-btn" data-nav="member-login" onclick="showPage('member-login')">Member Login</button>
-        <button class="nav-btn" data-nav="official-login" onclick="showPage('official-login')">Official Login</button>
-        <button class="nav-btn" data-nav="admin-login" onclick="showPage('admin-login')">Admin Login</button>
-        <button class="nav-btn youth" data-nav="youth" onclick="showPage('youth')">Yuva Sangh</button>
+        <button class="nav-btn active" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" onclick="showPage('verify')">Verify ID</button>
+        <button class="nav-btn" onclick="showPage('member-login')">Member Login</button>
+        <button class="nav-btn" onclick="showPage('official-login')">Official Login</button>
+        <button class="nav-btn director" onclick="showPage('director-login')">Director Login</button>
+        <button class="nav-btn" onclick="showPage('admin-login')">Admin Login</button>
+        <button class="nav-btn youth" onclick="showPage('youth')">Yuva Sangh</button>
       </nav>
 
       <nav id="navYouth" class="hidden">
-        <button class="nav-btn youth active" data-nav="youth" onclick="showPage('youth')">Yuva Home</button>
+        <button class="nav-btn youth active" onclick="showPage('youth')">Yuva Home</button>
         <button class="nav-btn youth" onclick="openApply('YUVA_MEMBER')">Apply Yuva</button>
-        <button class="nav-btn youth" data-nav="youth-member-login" onclick="showPage('youth-member-login')">Member Login</button>
-        <button class="nav-btn youth" data-nav="youth-official-login" onclick="showPage('youth-official-login')">Official Login</button>
-        <button id="navYuvaDashBtn" class="nav-btn youth hidden" data-nav="youth-dashboard" onclick="showPage('youth-dashboard')">Yuva Dashboard</button>
+        <button class="nav-btn youth" onclick="showPage('youth-member-login')">Member Login</button>
+        <button class="nav-btn youth" onclick="showPage('youth-official-login')">Official Login</button>
+        <button id="navYuvaDashBtn" class="nav-btn youth hidden" onclick="showPage('youth-dashboard')">Yuva Dashboard</button>
         <button class="nav-btn" onclick="showPage('home')">← Foundation</button>
       </nav>
 
@@ -159,7 +148,7 @@
             <div id="pmAvatar"></div>
             <div>
               <div id="pmName" style="font-weight:800;font-size:.88rem;color:var(--navy);"></div>
-              <div id="pmRole" style="font-size:.74rem;color:var(--muted);"></div>
+              <div id="pmRole" style="font-size:.73rem;color:var(--muted);"></div>
             </div>
           </div>
           <button class="pm-item" onclick="goMyDashboard()">📊 My Dashboard</button>
@@ -176,192 +165,65 @@
   </header>
 
   <main class="wrap">
-    <!-- FOUNDATION HOME -->
+    <!-- HOME -->
     <section id="page-home">
       <div class="hero">
         <div class="hero-grid">
           <div>
-            <span class="eyebrow">Section 8 Organization • Kokrajhar, Assam</span>
+            <span class="eyebrow">Section 8 Organization • Assam HQ</span>
             <h1 style="margin:12px 0;">Dignity, Education &amp; Grassroots Transformation</h1>
-            <p style="color:#e2e8f0;margin:0;">Central institutional portal for Vijayasthambh Foundation membership, volunteering, verification, and administration.</p>
+            <p style="color:#e2e8f0;margin:0;">Central institutional portal with multi-level committee logins, Director Command, and Vijayasthambh Yuva Sangh.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
               <button class="btn-ok" onclick="openApply('FOUNDATION_MEMBER')">Apply Membership</button>
               <button onclick="openApply('FOUNDATION_VOLUNTEER')">Apply Volunteer</button>
               <button class="btn-ghost" onclick="showPage('verify')">Verify ID</button>
             </div>
           </div>
-          <div class="hero-card">
-            <img src="./foundation-logo.png" alt="Logo" />
-            <h3 style="margin:8px 0 4px;">Core Pillars</h3>
-            <p style="color:#e2e8f0;font-size:.86rem;margin:0;">Education • Healthcare • Environment • Women Empowerment • Relief &amp; Welfare</p>
-          </div>
+          <div class="hero-card"><img src="./foundation-logo.png" alt="Logo" /><h3 style="margin:8px 0 4px;">Core Pillars</h3><p style="color:#e2e8f0;font-size:.86rem;margin:0;">Education • Healthcare • Environment • Relief</p></div>
         </div>
-      </div>
-      <div class="grid-3" style="margin-top:22px;">
-        <div class="card"><h3 style="margin-top:0;">Education &amp; Literacy</h3><p style="color:var(--muted);margin:0;">Learning access, bridge classes, and mentorship for underserved communities.</p></div>
-        <div class="card"><h3 style="margin-top:0;">Health &amp; Wellness</h3><p style="color:var(--muted);margin:0;">Preventive health camps, sanitation awareness, and community outreach.</p></div>
-        <div class="card"><h3 style="margin-top:0;">Environment &amp; Relief</h3><p style="color:var(--muted);margin:0;">Plantation drives, sustainability, and rapid emergency community support.</p></div>
       </div>
     </section>
 
-    <!-- YUVA SANGH PORTAL -->
+    <!-- YUVA SANGH HOME -->
     <section id="page-youth" class="hidden">
       <div class="hero youth">
         <div class="hero-grid">
           <div>
-            <span class="eyebrow">Independent Youth Wing • Kokrajhar &amp; Assam</span>
+            <span class="eyebrow">Independent Youth Wing • Central (Assam) • District • Block</span>
             <h1 style="margin:12px 0;">Vijayasthambh Yuva Sangh</h1>
-            <p style="color:#e2e8f0;margin:0;max-width:650px;">
-              Empowering young citizens through civic leadership, skill development, sports, cultural forums,
-              and rapid grassroots relief under the <code>VYS-</code> membership registry.
-            </p>
+            <p style="color:#e2e8f0;margin:0;">Complete Youth Sangh portal with Central (State), District &amp; Block committee office-bearer logins and <code>VYS-</code> registry.</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
-              <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Yuva Membership</button>
-              <button onclick="showPage('youth-member-login')">Yuva Member Login</button>
-              <button class="btn-ghost" onclick="showPage('youth-official-login')">Yuva Official Login</button>
-              <button class="btn-navy" onclick="jumpYouthSec('ysDrives')">Upcoming Drives</button>
+              <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Yuva</button>
+              <button onclick="showPage('youth-member-login')">Member Login</button>
+              <button class="btn-ghost" onclick="showPage('youth-official-login')">Official Login (Central/District/Block)</button>
             </div>
           </div>
-          <div class="hero-card">
-            <img src="./yuva-logo.png" alt="Vijayasthambh Yuva Sangh Emblem" />
-            <h3 style="margin:6px 0 4px;">Youth Wing Command</h3>
-            <p style="margin:0;color:#e2e8f0;font-size:.84rem;">Separate Member Login, Official Login, Yuva Dashboard &amp; PDFs.</p>
-          </div>
+          <div class="hero-card"><img src="./yuva-logo.png" alt="Yuva" /><h3 style="margin:8px 0 4px;">3-Tier Youth Command</h3><p style="color:#e2e8f0;font-size:.84rem;margin:0;">Central (Assam) → District → Block</p></div>
         </div>
       </div>
-
-      <div class="grid-4" style="margin-top:20px;">
-        <div class="card"><p class="stat-num" id="ysStatMembers">1,250+</p><p class="stat-lbl">Enrolled Youth Cadre</p></div>
-        <div class="card"><p class="stat-num">18</p><p class="stat-lbl">District &amp; Block Units</p></div>
-        <div class="card"><p class="stat-num">64</p><p class="stat-lbl">Camps, Drives &amp; Tournaments</p></div>
-        <div class="card"><p class="stat-num">24/7</p><p class="stat-lbl">Flood &amp; Civic Response Desk</p></div>
-      </div>
-
       <div class="grid-3" style="margin-top:20px;">
-        <div class="card">
-          <span class="ys-badge">Vision</span>
-          <h3 style="margin:8px 0 6px;">Youth-Led Nation Building</h3>
-          <p style="margin:0;color:var(--muted);font-size:.9rem;">Build disciplined, socially conscious youth leaders who turn local challenges into community solutions.</p>
-        </div>
-        <div class="card">
-          <span class="ys-badge">Mission</span>
-          <h3 style="margin:8px 0 6px;">Action Over Apathy</h3>
-          <p style="margin:0;color:var(--muted);font-size:.9rem;">Mobilize students and young professionals into verified relief squads, skill bootcamps, and civic campaigns.</p>
-        </div>
-        <div class="card">
-          <span class="ys-badge">Governance</span>
-          <h3 style="margin:8px 0 6px;">Transparent ID Registry</h3>
-          <p style="margin:0;color:var(--muted);font-size:.9rem;">Every approved youth member receives a verifiable <code>VYS-</code> ID, digital certificate, and ID card PDF.</p>
-        </div>
+        <div class="card"><span class="ys-badge">Tier 1</span><h3 style="margin:8px 0 4px;">Central Committee (Assam)</h3><p style="color:var(--muted);margin:0;">State-level youth command; multi-state expansion ready.</p></div>
+        <div class="card"><span class="ys-badge">Tier 2</span><h3 style="margin:8px 0 4px;">District Committees</h3><p style="color:var(--muted);margin:0;">District office bearers, camps, and volunteer verification.</p></div>
+        <div class="card"><span class="ys-badge">Tier 3</span><h3 style="margin:8px 0 4px;">Block Committees</h3><p style="color:var(--muted);margin:0;">Grassroots block/college chapters and relief squads.</p></div>
       </div>
-
-      <div style="margin-top:34px;">
-        <h2 style="margin:0 0 4px;color:var(--navy);">Core Youth Pillars &amp; Wings</h2>
-        <p style="margin:0 0 14px;color:var(--muted);font-size:.9rem;">Specialized cells designed for campus, rural, and district-level participation.</p>
-        <div class="grid-3">
-          <div class="card"><strong>🏛️ Civic &amp; Leadership Academy</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Mock parliaments, constitutional literacy, voter awareness, and public policy fellowships.</p></div>
-          <div class="card"><strong>💻 Skill, Career &amp; Startup Cell</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Digital literacy, resume labs, vocational bootcamps, and mentorship for first-gen graduates.</p></div>
-          <div class="card"><strong>⚽ Sports &amp; Fitness League</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Inter-block football, athletics, yoga marathons, and anti-substance wellness drives.</p></div>
-          <div class="card"><strong>🚨 Disaster &amp; Relief Squad</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">First-aid readiness, flood rescue coordination, blood donation camps, and ration distribution.</p></div>
-          <div class="card"><strong>🌿 Green Brigade &amp; Climate</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Riverbank plantation, plastic-free campus audits, and solar/water conservation projects.</p></div>
-          <div class="card"><strong>🎭 Arts, Culture &amp; Media</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Debates, documentary storytelling, folk heritage preservation, and campus journalism.</p></div>
-        </div>
-      </div>
-
-      <div id="ysDrives" style="margin-top:34px;">
-        <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;">
-          <div>
-            <h2 style="margin:0;color:var(--navy);">Active Campaigns, Drives &amp; Fellowships</h2>
-            <p style="margin:2px 0 0;color:var(--muted);font-size:.9rem;">Filter by track and register your interest as a volunteer or participant.</p>
-          </div>
-          <div class="ys-tabs" style="margin:0;">
-            <button class="ys-tab active" onclick="filterYouthDrives('ALL',this)">All</button>
-            <button class="ys-tab" onclick="filterYouthDrives('RELIEF',this)">Relief</button>
-            <button class="ys-tab" onclick="filterYouthDrives('SKILLS',this)">Skills</button>
-            <button class="ys-tab" onclick="filterYouthDrives('SPORTS',this)">Sports</button>
-            <button class="ys-tab" onclick="filterYouthDrives('GREEN',this)">Green</button>
-          </div>
-        </div>
-        <div id="ysDriveGrid" class="grid-2" style="margin-top:14px;"></div>
-      </div>
-
-      <div class="grid-2" style="margin-top:34px;">
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--teal);">📢 Official Circulars &amp; Bulletins</h3>
-          <div class="ys-notice"><strong>Jan 2027 Cohort Open:</strong> District Youth Coordinator applications open for Kokrajhar, Chirang, Baksa &amp; Udalguri.</div>
-          <div class="ys-notice"><strong>Blood Donation Drive:</strong> Voluntary donor registration active for all <code>VYS-</code> card holders.</div>
-          <div class="ys-notice" style="margin-bottom:0;"><strong>Code of Conduct:</strong> Non-partisan, inclusive, and strictly verified service across all campus &amp; block chapters.</div>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--teal);">🗺️ Organizational Wing Hierarchy</h3>
-          <p style="margin:4px 0;font-size:.9rem;"><strong>State / Regional Youth Council:</strong> Policy, inter-district camps &amp; partnerships.</p>
-          <p style="margin:4px 0;font-size:.9rem;"><strong>District Yuva Samiti:</strong> Volunteer verification, tournaments &amp; relief dispatch.</p>
-          <p style="margin:4px 0;font-size:.9rem;"><strong>Block &amp; College Chapters:</strong> Weekly study circles, plantation &amp; awareness desks.</p>
-          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-teal btn-sm" onclick="openApply('YUVA_MEMBER')">Join a Local Chapter</button>
-            <button class="btn-ghost btn-sm" onclick="showPage('verify')">Verify VYS ID</button>
-          </div>
-        </div>
-      </div>
-
-      <div style="margin-top:34px;">
-        <h2 style="margin:0 0 12px;color:var(--navy);">Field Dispatch &amp; Youth Gallery</h2>
-        <div class="ys-gallery-grid">
-          <div class="ys-shot" onclick="openYouthDriveModal('Career & Digital Bootcamp','240+ students trained in basic computing, interview prep, and scholarship filing.')">
-            <img src="./yuva-logo.png" alt="Skill Bootcamp" />
-            <div class="ys-shot-cap">Skill &amp; Career Bootcamps</div>
-          </div>
-          <div class="ys-shot" onclick="openYouthDriveModal('Inter-Block Youth Cup','Football & athletics qualifiers uniting 16 block teams with health screening booths.')">
-            <img src="./yuva-logo.png" alt="Sports League" />
-            <div class="ys-shot-cap">District Sports &amp; Fitness</div>
-          </div>
-          <div class="ys-shot" onclick="openYouthDriveModal('Monsoon Relief Readiness','Emergency kit assembly, first-aid drills, and community helpline coordination.')">
-            <img src="./yuva-logo.png" alt="Relief Squad" />
-            <div class="ys-shot-cap">Relief &amp; First-Aid Squad</div>
-          </div>
-          <div class="ys-shot" onclick="openYouthDriveModal('Campus Green Audit','Sapling drives, clean-water mapping, and student sustainability fellowships.')">
-            <img src="./yuva-logo.png" alt="Green Brigade" />
-            <div class="ys-shot-cap">Green Brigade Drives</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:34px;">
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--navy);">Frequently Asked Questions</h3>
-          <details open style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;">Who can join Vijayasthambh Yuva Sangh?</summary><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Students, young professionals, and community volunteers committed to peaceful, non-partisan public service.</p></details>
-          <details style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;">How do I get my VYS ID Card &amp; Certificate?</summary><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">After applying and getting approved by a Yuva Official, log in via <strong>Yuva Member Login</strong> and open the top-right profile menu to download PDFs.</p></details>
-          <details><summary style="cursor:pointer;font-weight:700;">Is Yuva Sangh separate from Foundation Admin?</summary><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Yes. Its member login, official login, and Yuva Dashboard are isolated inside this portal.</p></details>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--navy);">Youth Wing Desk &amp; Support</h3>
-          <p style="margin:4px 0;font-size:.9rem;"><strong>Chapter HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</p>
-          <p style="margin:4px 0;font-size:.9rem;"><strong>Email:</strong> vijayasthambhfoundation@gmail.com</p>
-          <p style="margin:4px 0;font-size:.9rem;"><strong>Helpline:</strong> +91 8638773876</p>
-          <div style="margin-top:12px;"><button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Now</button></div>
-        </div>
-      </div>
+      <div id="ysPublicNotices" class="card" style="margin-top:20px;"><h3 style="margin-top:0;color:var(--teal);">Latest Official Circulars</h3><div id="ysCircularList">Loading...</div></div>
     </section>
 
-    <!-- VERIFY ID -->
-    <section id="page-verify" class="card hidden" style="max-width:620px;margin:16px auto;">
-      <h2 style="margin-top:0;">Verify ID / Acknowledgment</h2>
-      <label>Member ID or Ack No.</label><input id="verifyInput" placeholder="VF-MEM-..., VYS-..., or ACK No." />
-      <label>Security Captcha *</label>
+    <!-- VERIFY -->
+    <section id="page-verify" class="card hidden" style="max-width:600px;margin:16px auto;">
+      <h2 style="margin-top:0;">Verify ID</h2>
+      <input id="verifyInput" placeholder="VF-MEM-..., VYS-..., or ACK No." />
       <div class="captcha-box"><canvas id="capVerify" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('verify')">↻</button><input id="capInVerify" placeholder="6 digits" /></div>
-      <div style="margin-top:12px;"><button class="btn-navy" onclick="runVerify()">Verify Record</button></div>
-      <div id="verifyResult" style="margin-top:14px;"></div>
+      <div style="margin-top:12px;"><button class="btn-navy" onclick="runVerify()">Verify</button></div>
+      <div id="verifyResult" style="margin-top:12px;"></div>
     </section>
 
-    <!-- APPLICATION FORM -->
+    <!-- APPLY -->
     <section id="page-apply" class="card hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h2 id="applyTitle" style="margin:0;">Application Form</h2>
-        <button class="btn-ghost" onclick="showPage(lockedWing.value==='YUVA_MEMBER'?'youth':'home')">← Back</button>
-      </div>
+      <h2 id="applyTitle" style="margin-top:0;">Application Form</h2>
       <form id="applyForm">
         <input type="hidden" id="lockedWing" value="FOUNDATION_MEMBER" />
-        <div class="grid-3" style="margin-top:10px;">
+        <div class="grid-3">
           <div><label>Full Name *</label><input id="fullName" required /></div>
           <div><label>Guardian Name *</label><input id="guardianName" required /></div>
           <div><label>DOB *</label><input id="dob" type="date" required /></div>
@@ -369,143 +231,235 @@
           <div><label>Blood Group</label><select id="bloodGroup"><option value="">-- Select --</option><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select></div>
           <div><label>Phone *</label><input id="appPhone" required /></div>
           <div><label>Email *</label><input id="appEmail" type="email" required /></div>
-          <div><label>Create Login Password (min 6) *</label><div class="pwd-wrap"><input id="appPassword" type="password" minlength="6" required /><button type="button" class="pwd-toggle" onclick="togglePwd('appPassword',this)">👁</button></div></div>
-          <div><label>State *</label><input id="appState" value="Assam" required /></div>
+          <div><label>Password (min 6) *</label><div class="pwd-wrap"><input id="appPassword" type="password" minlength="6" required /><button type="button" class="pwd-toggle" onclick="togglePwd('appPassword',this)">👁</button></div></div>
+          <div><label>State *</label><select id="appState"><option value="Assam" selected>Assam</option><option value="West Bengal">West Bengal</option><option value="Meghalaya">Meghalaya</option><option value="Arunachal Pradesh">Arunachal Pradesh</option><option value="Other">Other</option></select></div>
           <div><label>District *</label><input id="appDistrict" placeholder="Kokrajhar" required /></div>
           <div><label>PIN *</label><input id="appPin" maxlength="6" required /></div>
           <div><label>Address *</label><input id="appAddress" required /></div>
           <div><label>ID Document No. (12 digits) *</label><input id="appIdNo" maxlength="12" required /></div>
         </div>
-        <h3 style="margin:20px 0 6px;">Multi-Photo &amp; Document Uploads (Max 5 MB each)</h3>
-        <div class="grid-2">
-          <div><label>Passport Photos (Profile Picture) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'photos')" /><div id="galPhotos" class="gallery-strip"></div></div>
-          <div><label>Signatures *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'signs')" /><div id="galSigns" class="gallery-strip"></div></div>
-          <div><label>ID Front/Back Scans *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'aadhaars')" /><div id="galAadhaars" class="gallery-strip"></div></div>
-          <div><label>Extra Photos (Optional)</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'extras')" /><div id="galExtras" class="gallery-strip"></div></div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div><label>Photos *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'photos')" /><div id="galPhotos"></div></div>
+          <div><label>Signatures *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'signs')" /><div id="galSigns"></div></div>
+          <div><label>ID Scans *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'aadhaars')" /><div id="galAadhaars"></div></div>
+          <div><label>Extra Photos</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'extras')" /><div id="galExtras"></div></div>
         </div>
-        <label style="margin-top:14px;">Security Captcha *</label>
         <div class="captcha-box"><canvas id="capApply" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('apply')">↻</button><input id="capInApply" placeholder="6 digits" required /></div>
-        <div style="margin-top:18px;"><button type="submit" class="btn-ok">Submit Application</button></div>
+        <div style="margin-top:16px;"><button type="submit" class="btn-ok">Submit Application</button></div>
       </form>
-      <div id="applyOutput" style="margin-top:14px;"></div>
+      <div id="applyOutput" style="margin-top:12px;"></div>
     </section>
 
-    <!-- 1. FOUNDATION MEMBER LOGIN -->
-    <section id="page-member-login" class="card hidden" style="max-width:500px;margin:20px auto;">
+    <!-- MEMBER LOGINS -->
+    <section id="page-member-login" class="card hidden" style="max-width:480px;margin:20px auto;">
       <h2 style="margin-top:0;">Foundation Member Login</h2>
-      <label>Registered Member Email</label><input id="mEmail" type="email" />
+      <label>Email</label><input id="mEmail" type="email" />
       <label>Password</label><div class="pwd-wrap"><input id="mPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('mPass',this)">👁</button></div>
       <div class="captcha-box"><canvas id="capMLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('mLogin')">↻</button><input id="capInMLogin" placeholder="6 digits" /></div>
-      <div style="margin-top:14px;"><button class="btn-navy" onclick="memberLogin('FOUNDATION')">Sign In as Member</button></div>
+      <div style="margin-top:12px;"><button class="btn-navy" onclick="memberLogin('FOUNDATION')">Sign In</button></div>
     </section>
 
-    <!-- 2. FOUNDATION OFFICIAL LOGIN -->
-    <section id="page-official-login" class="card hidden" style="max-width:500px;margin:20px auto;">
-      <h2 style="margin-top:0;">Foundation Official Login</h2>
-      <label>Official Email</label><input id="oEmail" type="email" />
-      <label>Password</label><div class="pwd-wrap"><input id="oPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('oPass',this)">👁</button></div>
-      <div class="captcha-box"><canvas id="capOLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('oLogin')">↻</button><input id="capInOLogin" placeholder="6 digits" /></div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-navy" onclick="officialLogin('FOUNDATION')">Sign In</button>
-        <button class="btn-ghost" onclick="openSetPwd('FOUNDATION')">Set New Password</button>
-      </div>
-    </section>
-
-    <!-- 3. SUPER ADMIN LOGIN -->
-    <section id="page-admin-login" class="card hidden" style="max-width:500px;margin:20px auto;">
-      <h2 style="margin-top:0;">Super Admin Login</h2>
-      <p style="color:var(--muted);font-size:.85rem;">First time? Click <strong>Set New Password</strong> — no temporary password required.</p>
-      <label>Super Admin Email</label><input id="aEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
-      <label>Password</label><div class="pwd-wrap"><input id="aPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('aPass',this)">👁</button></div>
-      <div class="captcha-box"><canvas id="capALogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('aLogin')">↻</button><input id="capInALogin" placeholder="6 digits" /></div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-navy" onclick="officialLogin('ADMIN')">Sign In as Super Admin</button>
-        <button class="btn-ghost" onclick="openSetPwd('ADMIN')">Set New Password</button>
-      </div>
-    </section>
-
-    <!-- YUVA MEMBER LOGIN -->
-    <section id="page-youth-member-login" class="card hidden" style="max-width:500px;margin:20px auto;">
+    <section id="page-youth-member-login" class="card hidden" style="max-width:480px;margin:20px auto;">
       <h2 style="margin-top:0;color:var(--teal);">Yuva Sangh Member Login</h2>
-      <label>Registered Email</label><input id="ymEmail" type="email" />
+      <label>Email</label><input id="ymEmail" type="email" />
       <label>Password</label><div class="pwd-wrap"><input id="ymPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('ymPass',this)">👁</button></div>
       <div class="captcha-box"><canvas id="capYMLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('ymLogin')">↻</button><input id="capInYMLogin" placeholder="6 digits" /></div>
-      <div style="margin-top:14px;"><button class="btn-teal" onclick="memberLogin('YOUTH')">Sign In as Youth Member</button></div>
+      <div style="margin-top:12px;"><button class="btn-teal" onclick="memberLogin('YOUTH')">Sign In</button></div>
     </section>
 
-    <!-- YUVA OFFICIAL LOGIN -->
-    <section id="page-youth-official-login" class="card hidden" style="max-width:500px;margin:20px auto;">
+    <!-- FOUNDATION OFFICIAL LOGIN -->
+    <section id="page-official-login" class="card hidden" style="max-width:480px;margin:20px auto;">
+      <h2 style="margin-top:0;">Foundation Official Login</h2>
+      <label>Email</label><input id="oEmail" type="email" />
+      <label>Password</label><div class="pwd-wrap"><input id="oPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('oPass',this)">👁</button></div>
+      <div class="captcha-box"><canvas id="capOLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('oLogin')">↻</button><input id="capInOLogin" placeholder="6 digits" /></div>
+      <div style="margin-top:12px;display:flex;gap:8px;"><button class="btn-navy" onclick="officialLogin('FOUNDATION')">Sign In</button><button class="btn-ghost" onclick="openSetPwd('FOUNDATION')">Set Password</button></div>
+    </section>
+
+    <!-- YUVA SANGH MULTI-LEVEL OFFICIAL LOGIN -->
+    <section id="page-youth-official-login" class="card hidden" style="max-width:560px;margin:20px auto;">
       <h2 style="margin-top:0;color:var(--teal);">Yuva Sangh Official Login</h2>
-      <label>Youth Official Email</label><input id="yoEmail" type="email" />
-      <label>Password</label><div class="pwd-wrap"><input id="yoPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('yoPass',this)">👁</button></div>
-      <div class="captcha-box"><canvas id="capYOLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('yoLogin')">↻</button><input id="capInYOLogin" placeholder="6 digits" /></div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-teal" onclick="officialLogin('YOUTH')">Sign In</button>
-        <button class="btn-ghost" onclick="openSetPwd('YOUTH')">Set New Password</button>
+      <div class="grid-2">
+        <div>
+          <label>Committee Level *</label>
+          <select id="yoLevel" onchange="toggleYoScope()">
+            <option value="CENTRAL">Central Committee (Assam State)</option>
+            <option value="DISTRICT">District Committee</option>
+            <option value="BLOCK">Block Committee</option>
+          </select>
+        </div>
+        <div>
+          <label>State (Future-Ready)</label>
+          <select id="yoState"><option value="Assam" selected>Assam</option><option value="West Bengal">West Bengal</option><option value="Meghalaya">Meghalaya</option><option value="Other">Other</option></select>
+        </div>
+        <div id="yoDistWrap" class="hidden"><label>District *</label><input id="yoDistrict" placeholder="e.g. Kokrajhar" /></div>
+        <div id="yoBlockWrap" class="hidden"><label>Block *</label><input id="yoBlock" placeholder="e.g. Dotma" /></div>
+        <div style="grid-column:1/-1;">
+          <label>Office Bearer Post *</label>
+          <select id="yoBearer">
+            <option value="">-- Any Assigned Post --</option>
+            <option>President</option><option>Working President</option><option>Vice President</option>
+            <option>General Secretary</option><option>Joint Secretary</option><option>Treasurer</option>
+            <option>Organizing Secretary</option><option>Media &amp; IT Convener</option><option>Coordinator</option>
+          </select>
+        </div>
       </div>
+      <label>Official Email *</label><input id="yoEmail" type="email" />
+      <label>Password *</label><div class="pwd-wrap"><input id="yoPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('yoPass',this)">👁</button></div>
+      <div class="captcha-box"><canvas id="capYOLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('yoLogin')">↻</button><input id="capInYOLogin" placeholder="6 digits" /></div>
+      <div style="margin-top:12px;display:flex;gap:8px;"><button class="btn-teal" onclick="officialLogin('YOUTH')">Sign In to Committee</button><button class="btn-ghost" onclick="openSetPwd('YOUTH')">Set Password</button></div>
     </section>
 
-    <!-- SET NEW PASSWORD (OTP) -->
-    <section id="page-setpwd" class="card hidden" style="max-width:500px;margin:20px auto;">
+    <!-- DIRECTOR LOGIN -->
+    <section id="page-director-login" class="card hidden" style="max-width:500px;margin:20px auto;border-top:4px solid var(--gold);">
+      <h2 style="margin-top:0;">Director Login (Top Executive Authority)</h2>
+      <p style="color:var(--muted);font-size:.85rem;">Full operational command across Central, District &amp; Block wings (excludes Super Admin system-security keys).</p>
+      <label>Director Email</label><input id="dEmail" type="email" />
+      <label>Password</label><div class="pwd-wrap"><input id="dPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('dPass',this)">👁</button></div>
+      <div class="captcha-box"><canvas id="capDLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('dLogin')">↻</button><input id="capInDLogin" placeholder="6 digits" /></div>
+      <div style="margin-top:12px;display:flex;gap:8px;"><button class="btn-navy" onclick="officialLogin('DIRECTOR')">Sign In as Director</button><button class="btn-ghost" onclick="openSetPwd('DIRECTOR')">Set Password</button></div>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+    <section id="page-admin-login" class="card hidden" style="max-width:480px;margin:20px auto;">
+      <h2 style="margin-top:0;">Super Admin Login</h2>
+      <label>Email</label><input id="aEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
+      <label>Password</label><div class="pwd-wrap"><input id="aPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('aPass',this)">👁</button></div>
+      <div class="captcha-box"><canvas id="capALogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('aLogin')">↻</button><input id="capInALogin" placeholder="6 digits" /></div>
+      <div style="margin-top:12px;display:flex;gap:8px;"><button class="btn-navy" onclick="officialLogin('ADMIN')">Sign In</button><button class="btn-ghost" onclick="openSetPwd('ADMIN')">Set Password</button></div>
+    </section>
+
+    <!-- SET PWD (OTP) -->
+    <section id="page-setpwd" class="card hidden" style="max-width:480px;margin:20px auto;">
       <h2 id="setPwdTitle" style="margin-top:0;">Set New Password</h2>
       <input type="hidden" id="setPwdPortal" value="ADMIN" />
-      <label>Registered Email *</label><input id="setEmail" type="email" oninput="toggleTempWrap()" />
-      <div id="tempPwdWrap">
-        <label>Temporary Password (Officials only)</label>
-        <div class="pwd-wrap"><input id="setTemp" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('setTemp',this)">👁</button></div>
-      </div>
+      <label>Email *</label><input id="setEmail" type="email" />
       <div class="captcha-box"><canvas id="capSetPwd" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('setPwd')">↻</button><input id="capInSetPwd" placeholder="6 digits" /></div>
-      <label>Email OTP *</label>
-      <div style="display:flex;gap:8px;"><button type="button" class="btn-navy" onclick="sendSetOtp()">Send OTP</button><input id="setOtp" placeholder="6-digit OTP" /></div>
-      <label>New Password (min 6) *</label><div class="pwd-wrap"><input id="setNew" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setNew',this)">👁</button></div>
+      <label>OTP *</label><div style="display:flex;gap:8px;"><button type="button" class="btn-navy" onclick="sendSetOtp()">Send OTP</button><input id="setOtp" placeholder="6-digit OTP" /></div>
+      <label>New Password *</label><div class="pwd-wrap"><input id="setNew" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setNew',this)">👁</button></div>
       <label>Confirm Password *</label><div class="pwd-wrap"><input id="setConfirm" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setConfirm',this)">👁</button></div>
-      <div style="margin-top:14px;display:flex;gap:8px;"><button class="btn-ok" onclick="submitSetPwd()">Save New Password</button><button class="btn-ghost" onclick="showPage('home')">Cancel</button></div>
+      <div style="margin-top:12px;"><button class="btn-ok" onclick="submitSetPwd()">Save Password</button></div>
     </section>
 
     <!-- MEMBER DASHBOARD -->
     <section id="page-member-dashboard" class="card hidden">
       <h2 style="margin-top:0;">My Member Dashboard</h2>
       <div id="memberInfoBox"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-        <button class="btn-navy" onclick="downloadPdf('receipt')">📄 Download Acknowledgment Receipt</button>
-        <button id="dashCertBtn" class="btn-ok hidden" onclick="downloadPdf('certificate')">🎓 Download Membership Certificate</button>
-        <button id="dashIdBtn" class="hidden" onclick="downloadPdf('idcard')">🪪 Download Membership ID Card</button>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <button class="btn-navy" onclick="downloadPdf('receipt')">📄 Receipt PDF</button>
+        <button id="dashCertBtn" class="btn-ok hidden" onclick="downloadPdf('certificate')">🎓 Certificate PDF</button>
+        <button id="dashIdBtn" class="hidden" onclick="downloadPdf('idcard')">🪪 ID Card PDF</button>
       </div>
     </section>
 
     <!-- YUVA DASHBOARD -->
     <section id="page-youth-dashboard" class="card hidden">
-      <h2 style="margin-top:0;color:var(--teal);">Yuva Sangh Dashboard</h2>
-      <div style="overflow-x:auto;"><table><thead><tr><th>Ack</th><th>Applicant</th><th>Status &amp; ID</th><th>Actions</th></tr></thead><tbody id="youthBody"></tbody></table></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div><h2 style="margin:0;color:var(--teal);">Yuva Sangh Dashboard</h2><small id="yoScopeLabel" style="color:var(--muted);"></small></div>
+        <button class="btn-ghost btn-sm" onclick="loadApps()">↻ Refresh</button>
+      </div>
+      <div style="overflow-x:auto;margin-top:12px;"><table><thead><tr><th>Ack</th><th>Applicant / Location</th><th>Status &amp; ID</th><th>Actions</th></tr></thead><tbody id="youthBody"></tbody></table></div>
     </section>
 
-    <!-- FOUNDATION / SUPER ADMIN CONTROL PANEL -->
-    <section id="page-admin" class="card hidden">
-      <h2 style="margin-top:0;">Foundation Administration Panel</h2>
-      <div id="superAdminBox" class="card hidden" style="background:#f8fafc;margin-bottom:16px;">
-        <h3 style="margin-top:0;">Invite Official</h3>
-        <div class="grid-4">
-          <input id="offName" placeholder="Name" />
-          <input id="offPos" placeholder="Position" />
-          <input id="offEmail" type="email" placeholder="Official Email" />
-          <select id="offRole"><option value="FOUNDATION_OFFICIAL">FOUNDATION_OFFICIAL</option><option value="YOUTH_OFFICIAL">YOUTH_OFFICIAL</option></select>
+    <!-- DIRECTOR COMMAND DASHBOARD (FULL OPERATIONAL CONTROL EXCEPT SUPER-ADMIN-ONLY KEYS) -->
+    <section id="page-director-dashboard" class="card hidden" style="border-top:4px solid var(--gold);">
+      <h2 style="margin:0;">Director Command Center</h2>
+      <p style="color:var(--muted);margin:4px 0 16px;">Top executive authority: approvals, statewide/district/block circulars, campaigns, office-bearer directory &amp; audit logs.</p>
+      <div class="grid-4">
+        <div class="card"><p class="stat-num" id="dirTotalApps">0</p><p class="stat-lbl">Total Applications</p></div>
+        <div class="card"><p class="stat-num" id="dirPendingApps">0</p><p class="stat-lbl">Pending Approvals</p></div>
+        <div class="card"><p class="stat-num" id="dirApprovedApps">0</p><p class="stat-lbl">Approved IDs</p></div>
+        <div class="card"><p class="stat-num" id="dirTotalOfficials">0</p><p class="stat-lbl">Active Committee Accounts</p></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card" style="background:#f8fafc;">
+          <h3 style="margin-top:0;">Issue Official Circular / Directive</h3>
+          <input id="cirTitle" placeholder="Circular Title" style="margin-bottom:8px;" />
+          <div class="grid-3">
+            <select id="cirLevel"><option value="CENTRAL">Central (Assam)</option><option value="DISTRICT">District</option><option value="BLOCK">Block</option></select>
+            <input id="cirDistrict" placeholder="District (optional)" />
+            <input id="cirBlock" placeholder="Block (optional)" />
+          </div>
+          <textarea id="cirBody" rows="3" placeholder="Directive / instructions..." style="margin-top:8px;"></textarea>
+          <div style="margin-top:8px;"><button class="btn-navy" onclick="createCircular()">Publish Circular</button></div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;"><input id="offTemp" placeholder="Temp Password (min 6)" style="max-width:260px;" /><button class="btn-navy" onclick="saveInvite()">Save Invite</button></div>
-        <h3 style="margin-top:18px;">Permanent Authorized Signatory Signature</h3>
+        <div class="card" style="background:#f8fafc;">
+          <h3 style="margin-top:0;">Launch Yuva Campaign / Drive</h3>
+          <input id="drvTitle" placeholder="Campaign / Drive Title" style="margin-bottom:8px;" />
+          <div class="grid-3">
+            <select id="drvCat"><option>SKILLS</option><option>RELIEF</option><option>SPORTS</option><option>GREEN</option></select>
+            <input id="drvDate" placeholder="Date / Schedule" />
+            <input id="drvDistrict" placeholder="District / All" />
+          </div>
+          <div style="margin-top:12px;"><button class="btn-teal" onclick="createDrive()">Launch Campaign</button></div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">All Applications (Foundation &amp; Yuva Sangh)</h3>
+      <div style="overflow-x:auto;"><table><thead><tr><th>Ack / Wing</th><th>Applicant / Scope</th><th>Status &amp; ID</th><th>Actions</th></tr></thead><tbody id="dirAppsBody"></tbody></table></div>
+
+      <h3 style="margin-top:24px;">Committee Office-Bearers Directory</h3>
+      <div style="overflow-x:auto;"><table><thead><tr><th>Name / Email</th><th>Level &amp; Scope</th><th>Office Bearer</th><th>Status</th></tr></thead><tbody id="dirOfficialsBody"></tbody></table></div>
+
+      <h3 style="margin-top:24px;">Recent Audit Trail</h3>
+      <div style="overflow-x:auto;"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead><tbody id="dirAuditBody"></tbody></table></div>
+    </section>
+
+    <!-- SUPER ADMIN CONTROL PANEL (CREDENTIAL CREATOR FOR ALL LEVELS + SIGNATURE) -->
+    <section id="page-admin" class="card hidden">
+      <h2 style="margin-top:0;">Super Admin Control Panel</h2>
+      <div id="superAdminBox" class="card hidden" style="background:#f8fafc;margin-bottom:18px;">
+        <h3 style="margin-top:0;">Create / Update Official &amp; Director Credentials (All Levels)</h3>
+        <div class="grid-4">
+          <input id="offName" placeholder="Full Name *" />
+          <input id="offEmail" type="email" placeholder="Official Email *" />
+          <select id="offRole" onchange="toggleAdminCredFields()">
+            <option value="DIRECTOR">DIRECTOR (Top Executive)</option>
+            <option value="YOUTH_OFFICIAL" selected>YOUTH_OFFICIAL</option>
+            <option value="FOUNDATION_OFFICIAL">FOUNDATION_OFFICIAL</option>
+          </select>
+          <select id="offLevel">
+            <option value="CENTRAL">CENTRAL (Assam State)</option>
+            <option value="DISTRICT">DISTRICT</option>
+            <option value="BLOCK">BLOCK</option>
+            <option value="DIRECTOR">DIRECTOR</option>
+          </select>
+          <select id="offState"><option value="Assam" selected>Assam</option><option value="West Bengal">West Bengal</option><option value="Meghalaya">Meghalaya</option><option value="Other">Other</option></select>
+          <input id="offDistrict" placeholder="District (for District/Block)" />
+          <input id="offBlock" placeholder="Block (for Block)" />
+          <select id="offBearer">
+            <option value="">-- Office Bearer Post --</option>
+            <option>Director</option><option>President</option><option>Working President</option><option>Vice President</option>
+            <option>General Secretary</option><option>Joint Secretary</option><option>Treasurer</option>
+            <option>Organizing Secretary</option><option>Media &amp; IT Convener</option><option>Coordinator</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <input id="offTemp" placeholder="Initial Password (min 6) *" style="max-width:260px;" />
+          <button class="btn-navy" onclick="saveInvite()">Create / Save Credential</button>
+        </div>
+
+        <h3 style="margin-top:20px;">Created Credentials Directory</h3>
+        <div style="overflow-x:auto;"><table><thead><tr><th>Email / Name</th><th>Role &amp; Level</th><th>Scope &amp; Post</th><th>Actions</th></tr></thead><tbody id="adminCredsBody"></tbody></table></div>
+
+        <h3 style="margin-top:20px;">Permanent Authorized Signatory Signature</h3>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           <input type="file" accept="image/*" onchange="uploadPermanentSig(event)" style="max-width:280px;" />
           <img id="sigPreview" style="height:44px;display:none;border:1px solid var(--gold);border-radius:6px;padding:3px;background:#fff;" />
           <button class="btn-err btn-sm" onclick="deletePermanentSig()">Delete</button>
         </div>
       </div>
+
+      <h3>Applications Queue</h3>
       <div style="overflow-x:auto;"><table><thead><tr><th>Ack / Wing</th><th>Applicant</th><th>Status &amp; ID</th><th>Actions</th></tr></thead><tbody id="adminBody"></tbody></table></div>
     </section>
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div><h4 style="color:#fff;margin:0 0 8px;">Vijayasthambh Foundation</h4><p style="font-size:.85rem;margin:0;">Anthaibari, Kokrajhar, Assam - 783370<br/>vijayasthambhfoundation@gmail.com</p></div>
-      <div><h4 style="color:#fff;margin:0 0 8px;">Foundation Portals</h4><a href="#" onclick="showPage('member-login');return false;">Member Login</a><a href="#" onclick="showPage('official-login');return false;">Official Login</a><a href="#" onclick="showPage('admin-login');return false;">Admin Login</a></div>
+      <div><h4 style="color:#fff;margin:0 0 8px;">Vijayasthambh Foundation</h4><p style="font-size:.84rem;margin:0;">Anthaibari, Kokrajhar, Assam - 783370<br/>vijayasthambhfoundation@gmail.com</p></div>
+      <div><h4 style="color:#fff;margin:0 0 8px;">Authority Portals</h4><a href="#" onclick="showPage('director-login');return false;">Director Login</a><a href="#" onclick="showPage('admin-login');return false;">Admin Login</a><a href="#" onclick="showPage('official-login');return false;">Foundation Official Login</a></div>
       <div><h4 style="color:#fff;margin:0 0 8px;">Youth Wing</h4><a href="#" onclick="showPage('youth');return false;">Vijayasthambh Yuva Sangh →</a></div>
     </div>
   </footer>
@@ -514,25 +468,18 @@
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzstDa2h81E1JtSLR3-Dh7nKtgw4TCYrxMtPNWTQUND5-nsjxA3TQ0joMwyozjoe0-h/exec";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
-    const PAGES = ["home","youth","verify","apply","member-login","official-login","admin-login","youth-member-login","youth-official-login","setpwd","member-dashboard","youth-dashboard","admin"];
+    const PAGES = ["home","youth","verify","apply","member-login","official-login","director-login","admin-login","youth-member-login","youth-official-login","setpwd","member-dashboard","youth-dashboard","director-dashboard","admin"];
     const YOUTH_PAGES = new Set(["youth","youth-member-login","youth-official-login","youth-dashboard"]);
 
-    let currentSession = null, allApps = [];
+    let currentSession = null, allApps = [], allOfficials = [];
     const buckets = { photos:[], signs:[], aadhaars:[], extras:[] };
-
-    const YS_DRIVES = [
-      { cat:"SKILLS", title:"Youth Employability & Digital Lab", date:"Monthly Cohort", loc:"Kokrajhar & Blocks", desc:"Hands-on training in spreadsheets, civic portals, scholarship applications, and career readiness." },
-      { cat:"RELIEF", title:"Volunteer First-Aid & Flood Desk", date:"Active Roster", loc:"BTAD / Assam", desc:"Rapid community response teams, blood donor registry, and essential kit distribution." },
-      { cat:"SPORTS", title:"Yuva Khel & Wellness League", date:"Seasonal", loc:"Block Stadiums", desc:"Football, athletics, yoga camps, and youth mental-health awareness sessions." },
-      { cat:"GREEN", title:"10,000 Saplings & Clean River Drive", date:"Pre-Monsoon / Autumn", loc:"Rural & Campus Units", desc:"Geo-tagged plantation drives with 6-month survival tracking by local youth chapters." }
-    ];
 
     function setLoading(s, t="Processing...") { document.getElementById("actionOverlayText").textContent = t; document.getElementById("actionOverlay").classList.toggle("show", s); }
     function toast(m, t="") { const d = document.createElement("div"); d.className = "toast " + t; d.textContent = m; document.getElementById("toastBox").appendChild(d); setTimeout(() => d.remove(), 4200); }
     function togglePwd(id, b) { const i = document.getElementById(id); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁" : "🙈"; }
 
     const capStore = {};
-    const capMap = { verify:"capVerify", apply:"capApply", mLogin:"capMLogin", oLogin:"capOLogin", aLogin:"capALogin", ymLogin:"capYMLogin", yoLogin:"capYOLogin", setPwd:"capSetPwd" };
+    const capMap = { verify:"capVerify", apply:"capApply", mLogin:"capMLogin", oLogin:"capOLogin", dLogin:"capDLogin", aLogin:"capALogin", ymLogin:"capYMLogin", yoLogin:"capYOLogin", setPwd:"capSetPwd" };
     function refreshCaptcha(k) {
       const code = String(Math.floor(100000 + Math.random()*900000)); capStore[k] = code;
       const c = document.getElementById(capMap[k]); if (!c) return;
@@ -551,6 +498,12 @@
       return res.json();
     }
 
+    function toggleYoScope() {
+      const lv = yoLevel.value;
+      yoDistWrap.classList.toggle("hidden", lv === "CENTRAL");
+      yoBlockWrap.classList.toggle("hidden", lv !== "BLOCK");
+    }
+
     function showPage(p) {
       PAGES.forEach(x => document.getElementById("page-"+x).classList.toggle("hidden", x!==p));
       const inYouth = YOUTH_PAGES.has(p) || (p === "apply" && lockedWing.value === "YUVA_MEMBER");
@@ -558,38 +511,7 @@
       document.getElementById("navYouth").classList.toggle("hidden", !inYouth);
       document.getElementById("hdrLogo").src = inYouth ? "./yuva-logo.png" : "./foundation-logo.png";
       document.getElementById("hdrTitle").textContent = inYouth ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
-      document.getElementById("hdrSub").textContent = inYouth ? "Dedicated Youth Wing Portal" : "Empowering Communities • Building Futures";
       window.scrollTo({ top:0, behavior:"smooth" });
-    }
-
-    function jumpYouthSec(id) {
-      showPage("youth");
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }), 60);
-    }
-
-    function filterYouthDrives(cat, btn) {
-      document.querySelectorAll("#ysDrives .ys-tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const list = cat === "ALL" ? YS_DRIVES : YS_DRIVES.filter(d => d.cat === cat);
-      document.getElementById("ysDriveGrid").innerHTML = list.map(d => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <span class="ys-badge">${d.cat}</span>
-            <small style="color:var(--muted);font-weight:700;">${d.date}</small>
-          </div>
-          <h3 style="margin:10px 0 4px;">${d.title}</h3>
-          <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem;">${d.desc}</p>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <small style="color:var(--navy);font-weight:600;">📍 ${d.loc}</small>
-            <button class="btn-teal btn-sm" onclick="openYouthDriveModal('${d.title.replace(/'/g,"\\'")}','${d.desc.replace(/'/g,"\\'")}')">Join Drive</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openYouthDriveModal(title) {
-      toast(`${title}: Click "Apply Yuva Membership" to register for this track.`, "ok");
-      openApply("YUVA_MEMBER");
     }
 
     function updateProfileUI() {
@@ -597,11 +519,10 @@
       if (!currentSession) { wrap.classList.add("hidden"); return; }
       wrap.classList.remove("hidden");
       const init = (currentSession.name || "U").charAt(0).toUpperCase();
-      const pic = currentSession.photoUrl ? `<img src="${currentSession.photoUrl}" alt="Profile" />` : init;
-      document.getElementById("avatarBtn").innerHTML = pic;
+      document.getElementById("avatarBtn").innerHTML = currentSession.photoUrl ? `<img src="${currentSession.photoUrl}" />` : init;
       document.getElementById("pmAvatar").innerHTML = currentSession.photoUrl ? `<img src="${currentSession.photoUrl}" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);" />` : `<div class="pm-init">${init}</div>`;
       document.getElementById("pmName").textContent = currentSession.name || currentSession.email;
-      document.getElementById("pmRole").textContent = currentSession.role;
+      document.getElementById("pmRole").textContent = currentSession.role + (currentSession.level ? " • " + currentSession.level : "");
       const isMem = currentSession.role === "MEMBER";
       document.getElementById("pmPdfSection").classList.toggle("hidden", !isMem);
       if (isMem) {
@@ -617,183 +538,170 @@
       document.getElementById("profileMenu").classList.add("hidden");
       if (!currentSession) return;
       if (currentSession.role === "MEMBER") showPage("member-dashboard");
+      else if (currentSession.role === "DIRECTOR") showPage("director-dashboard");
       else if (currentSession.role === "YOUTH_OFFICIAL") showPage("youth-dashboard");
       else showPage("admin");
     }
 
-    function openApply(wing) {
-      lockedWing.value = wing;
-      applyTitle.textContent = wing==="YUVA_MEMBER" ? "Yuva Sangh Application" : (wing==="FOUNDATION_VOLUNTEER" ? "Volunteer Application" : "Foundation Membership Application");
-      refreshCaptcha("apply"); showPage("apply");
-    }
-
-    function readFile5MB(file) {
-      return new Promise((res, rej) => {
-        if (file.size > MAX_FILE_BYTES) return rej(new Error(`${file.name} exceeds 5 MB limit.`));
-        const r = new FileReader(); r.onload = () => res({ name:file.name, type:file.type||"image/jpeg", dataUrl:r.result }); r.onerror = rej; r.readAsDataURL(file);
-      });
-    }
-    async function queueFiles(ev, b) {
-      for (const f of Array.from(ev.target.files || [])) { try { buckets[b].push(await readFile5MB(f)); } catch (e) { toast(e.message, "err"); } }
-      ev.target.value = ""; renderBuckets();
-    }
-    function removeBucketItem(b, i) { buckets[b].splice(i, 1); renderBuckets(); }
-    function renderBuckets() {
-      const m = { photos:"galPhotos", signs:"galSigns", aadhaars:"galAadhaars", extras:"galExtras" };
-      Object.entries(m).forEach(([b, id]) => { document.getElementById(id).innerHTML = buckets[b].map((x,i) => `<div class="gallery-item"><img src="${x.dataUrl}" /><button type="button" class="gallery-del" onclick="removeBucketItem('${b}',${i})">✕</button></div>`).join(""); });
-    }
-    async function uploadBucket(b) {
-      const urls = [];
-      for (const it of buckets[b]) {
-        const up = await apiPost({ action:"uploadMedia", bucket:b, fileName:it.name, mimeType:it.type, base64Data:it.dataUrl.split(",")[1]||"" });
-        if (!up.ok) throw new Error(up.error || "Upload failed");
-        urls.push(up.url);
-      }
-      return urls;
-    }
+    function openApply(wing) { lockedWing.value = wing; applyTitle.textContent = wing==="YUVA_MEMBER" ? "Yuva Sangh Application" : "Foundation Application"; refreshCaptcha("apply"); showPage("apply"); }
+    function readFile5MB(file) { return new Promise((res, rej) => { if (file.size > MAX_FILE_BYTES) return rej(new Error("Max 5 MB")); const r = new FileReader(); r.onload = () => res({ name:file.name, type:file.type||"image/jpeg", dataUrl:r.result }); r.onerror = rej; r.readAsDataURL(file); }); }
+    async function queueFiles(ev, b) { for (const f of Array.from(ev.target.files||[])) { try { buckets[b].push(await readFile5MB(f)); } catch(e){ toast(e.message,"err"); } } ev.target.value=""; document.getElementById("gal"+b[0].toUpperCase()+b.slice(1)).innerHTML = buckets[b].map(x=>`<img src="${x.dataUrl}" style="width:54px;height:54px;object-fit:cover;border-radius:6px;margin-right:4px;" />`).join(""); }
+    async function uploadBucket(b) { const urls=[]; for (const it of buckets[b]) { const up = await apiPost({ action:"uploadMedia", bucket:b, fileName:it.name, mimeType:it.type, base64Data:it.dataUrl.split(",")[1]||"" }); if (!up.ok) throw new Error(up.error); urls.push(up.url); } return urls; }
 
     document.getElementById("applyForm").addEventListener("submit", async e => {
       e.preventDefault();
-      if (!checkCap("apply", "capInApply")) return;
-      if (!buckets.photos.length || !buckets.signs.length || !buckets.aadhaars.length) return toast("Upload Photo, Signature & ID scan.", "err");
-      setLoading(true, "Uploading files & submitting...");
+      if (!checkCap("apply","capInApply")) return;
+      if (!buckets.photos.length || !buckets.signs.length || !buckets.aadhaars.length) return toast("Upload Photos, Signature & ID scan.", "err");
+      setLoading(true, "Submitting...");
       try {
-        const [photos, signs, aadhaars, extras] = await Promise.all([uploadBucket("photos"), uploadBucket("signs"), uploadBucket("aadhaars"), uploadBucket("extras")]);
-        const record = {
-          ackNo:(lockedWing.value==="YUVA_MEMBER"?"VYS-ACK-":"VF-ACK-")+Date.now().toString().slice(-8),
-          wingType:lockedWing.value, fullName:fullName.value.trim(), guardianName:guardianName.value.trim(),
-          dob:dob.value, gender:gender.value, bloodGroup:bloodGroup.value, phone:appPhone.value.trim(),
-          email:appEmail.value.trim().toLowerCase(), password:appPassword.value,
-          state:appState.value.trim(), district:appDistrict.value.trim(), pin:appPin.value.trim(),
-          address:appAddress.value.trim(), idNo:appIdNo.value.trim(), photos, signs, aadhaars, extras
-        };
-        const res = await apiPost({ action:"registerMember", record });
-        if (!res.ok) return toast(res.error, "err");
-        applyOutput.innerHTML = `<div class="card" style="background:var(--ok-bg);border-color:var(--ok);"><strong>Submitted!</strong> Ack No: <strong>${res.ackNo}</strong><br/>You can now login from <strong>Member Login</strong> using your email &amp; password.</div>`;
-        toast("Application submitted!", "ok");
-      } catch (err) { toast(err.message, "err"); }
-      finally { setLoading(false); }
+        const [photos, signs, aadhaars, extras] = await Promise.all([uploadBucket("photos"),uploadBucket("signs"),uploadBucket("aadhaars"),uploadBucket("extras")]);
+        const res = await apiPost({ action:"registerMember", record:{ wingType:lockedWing.value, fullName:fullName.value.trim(), guardianName:guardianName.value.trim(), dob:dob.value, gender:gender.value, bloodGroup:bloodGroup.value, phone:appPhone.value.trim(), email:appEmail.value.trim().toLowerCase(), password:appPassword.value, state:appState.value, district:appDistrict.value.trim(), pin:appPin.value.trim(), address:appAddress.value.trim(), idNo:appIdNo.value.trim(), photos, signs, aadhaars, extras } });
+        if (!res.ok) return toast(res.error,"err");
+        applyOutput.innerHTML = `<div class="pill pill-ok">Submitted! Ack No: ${res.ackNo}</div>`;
+      } finally { setLoading(false); }
     });
 
     async function memberLogin(wingMode) {
       const isY = wingMode === "YOUTH";
       if (!checkCap(isY?"ymLogin":"mLogin", isY?"capInYMLogin":"capInMLogin")) return;
-      const email = (isY ? ymEmail.value : mEmail.value).trim().toLowerCase();
-      const password = isY ? ymPass.value : mPass.value;
       setLoading(true, "Signing in...");
       try {
-        const res = await apiPost({ action:"memberLogin", wingMode, email, password });
-        if (!res.ok) return toast(res.error, "err");
+        const res = await apiPost({ action:"memberLogin", wingMode, email:(isY?ymEmail.value:mEmail.value).trim().toLowerCase(), password:isY?ymPass.value:mPass.value });
+        if (!res.ok) return toast(res.error,"err");
         const m = res.member;
-        currentSession = { role:"MEMBER", name:m.fullName, email:m.email, photoUrl:m.photoUrl, ackNo:m.ackNo, status:m.status, memberId:m.memberId, wingType:m.wingType };
+        currentSession = { role:"MEMBER", name:m.fullName, email:m.email, photoUrl:m.photoUrl, ackNo:m.ackNo, status:m.status, memberId:m.memberId };
         updateProfileUI();
-        memberInfoBox.innerHTML = `<p><strong>Name:</strong> ${m.fullName} | <strong>Ack No:</strong> ${m.ackNo}</p><p><strong>Status:</strong> <span class="pill ${m.status==='APPROVED'?'pill-ok':'pill-warn'}">${m.status}</span> ${m.memberId ? '| <strong>ID:</strong> '+m.memberId : ''}</p>`;
-        dashCertBtn.classList.toggle("hidden", m.status !== "APPROVED");
-        dashIdBtn.classList.toggle("hidden", m.status !== "APPROVED");
+        memberInfoBox.innerHTML = `<p><strong>${m.fullName}</strong> | Ack: ${m.ackNo} | Status: <span class="pill ${m.status==='APPROVED'?'pill-ok':'pill-warn'}">${m.status}</span></p>`;
+        dashCertBtn.classList.toggle("hidden", m.status!=="APPROVED");
+        dashIdBtn.classList.toggle("hidden", m.status!=="APPROVED");
         showPage("member-dashboard");
-        toast("Welcome " + m.fullName + "!", "ok");
       } finally { setLoading(false); }
     }
 
     async function downloadPdf(docType) {
-      if (!currentSession || !currentSession.ackNo) return toast("No member record found.", "err");
       setLoading(true, "Generating PDF...");
       try {
         const res = await apiPost({ action:"generatePdf", ackNo:currentSession.ackNo, docType });
-        if (!res.ok) return toast(res.error, "err");
-        const a = document.createElement("a");
-        a.href = "data:application/pdf;base64," + res.base64;
-        a.download = res.fileName;
-        a.click();
-        toast("PDF downloaded!", "ok");
+        if (!res.ok) return toast(res.error,"err");
+        const a = document.createElement("a"); a.href = "data:application/pdf;base64," + res.base64; a.download = res.fileName; a.click();
       } finally { setLoading(false); }
     }
 
-    function openSetPwd(portal) {
-      setPwdPortal.value = portal;
-      setPwdTitle.textContent = "Set New Password (" + portal + ")";
-      setEmail.value = ""; setTemp.value = ""; setOtp.value = ""; setNew.value = ""; setConfirm.value = "";
-      toggleTempWrap(); refreshCaptcha("setPwd"); showPage("setpwd");
-    }
-    function toggleTempWrap() {
-      const isSuper = (setEmail.value.trim().toLowerCase() === SUPER_ADMIN_EMAIL && setPwdPortal.value !== "YOUTH") || setPwdPortal.value === "ADMIN";
-      document.getElementById("tempPwdWrap").classList.toggle("hidden", isSuper);
-    }
-    async function sendSetOtp() {
-      if (!checkCap("setPwd", "capInSetPwd")) return;
-      setLoading(true, "Sending OTP...");
-      try {
-        const res = await apiPost({ action:"sendOfficialOtp", email:setEmail.value.trim().toLowerCase(), portal:setPwdPortal.value });
-        toast(res.ok ? "OTP sent to email!" : res.error, res.ok ? "ok" : "err");
-      } finally { setLoading(false); }
-    }
-    async function submitSetPwd() {
-      if (!checkCap("setPwd", "capInSetPwd")) return;
-      if (setNew.value.length < 6 || setNew.value !== setConfirm.value) return toast("Passwords must match (min 6 chars).", "err");
-      setLoading(true, "Saving password...");
-      try {
-        const res = await apiPost({ action:"setOfficialPassword", portal:setPwdPortal.value, email:setEmail.value.trim().toLowerCase(), tempPassword:setTemp.value, otp:setOtp.value.trim(), newPassword:setNew.value });
-        if (!res.ok) return toast(res.error, "err");
-        toast("Password saved! Now sign in.", "ok");
-        showPage(setPwdPortal.value==="YOUTH"?"youth-official-login":(setPwdPortal.value==="ADMIN"?"admin-login":"official-login"));
-      } finally { setLoading(false); }
-    }
+    function openSetPwd(portal) { setPwdPortal.value=portal; setPwdTitle.textContent="Set New Password ("+portal+")"; refreshCaptcha("setPwd"); showPage("setpwd"); }
+    async function sendSetOtp() { if (!checkCap("setPwd","capInSetPwd")) return; setLoading(true,"Sending OTP..."); try { const r = await apiPost({ action:"sendOfficialOtp", email:setEmail.value.trim().toLowerCase(), portal:setPwdPortal.value }); toast(r.ok?"OTP sent!":r.error, r.ok?"ok":"err"); } finally { setLoading(false); } }
+    async function submitSetPwd() { if (!checkCap("setPwd","capInSetPwd")) return; if (setNew.value.length<6 || setNew.value!==setConfirm.value) return toast("Passwords mismatch.","err"); setLoading(true,"Saving..."); try { const r = await apiPost({ action:"setOfficialPassword", portal:setPwdPortal.value, email:setEmail.value.trim().toLowerCase(), otp:setOtp.value.trim(), newPassword:setNew.value }); if (!r.ok) return toast(r.error,"err"); toast("Password saved!","ok"); showPage("home"); } finally { setLoading(false); } }
 
     async function officialLogin(portal) {
-      const cfg = portal==="ADMIN" ? ["aLogin","capInALogin","aEmail","aPass"] : (portal==="YOUTH" ? ["yoLogin","capInYOLogin","yoEmail","yoPass"] : ["oLogin","capInOLogin","oEmail","oPass"]);
+      const cfg = portal==="ADMIN" ? ["aLogin","capInALogin","aEmail","aPass"]
+        : portal==="DIRECTOR" ? ["dLogin","capInDLogin","dEmail","dPass"]
+        : portal==="YOUTH" ? ["yoLogin","capInYOLogin","yoEmail","yoPass"]
+        : ["oLogin","capInOLogin","oEmail","oPass"];
       if (!checkCap(cfg[0], cfg[1])) return;
       setLoading(true, "Signing in...");
       try {
-        const res = await apiPost({ action:"officialLogin", portal, email:document.getElementById(cfg[2]).value.trim().toLowerCase(), password:document.getElementById(cfg[3]).value });
-        if (!res.ok) return toast(res.error, "err");
+        const payload = {
+          action:"officialLogin", portal,
+          email:document.getElementById(cfg[2]).value.trim().toLowerCase(),
+          password:document.getElementById(cfg[3]).value
+        };
+        if (portal === "YOUTH") {
+          payload.level = yoLevel.value;
+          payload.state = yoState.value;
+          payload.district = yoDistrict.value.trim();
+          payload.block = yoBlock.value.trim();
+          payload.officeBearer = yoBearer.value;
+        }
+        const res = await apiPost(payload);
+        if (!res.ok) return toast(res.error,"err");
         currentSession = res.official;
         updateProfileUI();
         await loadApps();
-        if (res.official.role === "YOUTH_OFFICIAL") {
+        if (res.official.role === "DIRECTOR") {
+          await loadDirectorData();
+          showPage("director-dashboard");
+        } else if (res.official.role === "YOUTH_OFFICIAL") {
           navYuvaDashBtn.classList.remove("hidden");
+          yoScopeLabel.textContent = `${res.official.level || "CENTRAL"} • ${res.official.state || "Assam"} ${res.official.district ? "• "+res.official.district : ""} ${res.official.block ? "• "+res.official.block : ""} ${res.official.officeBearer ? "• "+res.official.officeBearer : ""}`;
           showPage("youth-dashboard");
         } else {
           superAdminBox.classList.toggle("hidden", res.official.role !== "SUPER_ADMIN");
+          await loadOfficialsAdmin();
           showPage("admin");
         }
         toast("Signed in!", "ok");
       } finally { setLoading(false); }
     }
 
-    function logout() { currentSession = null; updateProfileUI(); navYuvaDashBtn.classList.add("hidden"); superAdminBox.classList.add("hidden"); showPage("home"); toast("Logged out."); }
+    function logout() { currentSession=null; updateProfileUI(); navYuvaDashBtn.classList.add("hidden"); superAdminBox.classList.add("hidden"); showPage("home"); }
 
     async function saveInvite() {
-      const res = await apiPost({ action:"saveOfficialInvite", actor:currentSession?.email, name:offName.value.trim(), position:offPos.value.trim(), email:offEmail.value.trim().toLowerCase(), role:offRole.value, tempPassword:offTemp.value.trim() });
-      toast(res.ok ? "Invite saved!" : res.error, res.ok ? "ok" : "err");
+      const res = await apiPost({ action:"saveOfficialInvite", actor:currentSession?.email, name:offName.value.trim(), email:offEmail.value.trim().toLowerCase(), role:offRole.value, level:offLevel.value, state:offState.value, district:offDistrict.value.trim(), block:offBlock.value.trim(), officeBearer:offBearer.value, position:offBearer.value || offRole.value, tempPassword:offTemp.value.trim() });
+      toast(res.ok?"Credential saved!":res.error, res.ok?"ok":"err");
+      if (res.ok) loadOfficialsAdmin();
     }
-    async function uploadPermanentSig(ev) {
-      const f = ev.target.files[0]; if (!f) return;
-      const it = await readFile5MB(f);
-      const up = await apiPost({ action:"uploadMedia", bucket:"signature", fileName:it.name, mimeType:it.type, base64Data:it.dataUrl.split(",")[1] });
-      if (up.ok) { await apiPost({ action:"saveSignature", actor:currentSession?.email, url:up.url, fileId:up.fileId }); sigPreview.src = up.url; sigPreview.style.display = "block"; toast("Permanent signature saved!", "ok"); }
+    async function loadOfficialsAdmin() {
+      const res = await apiPost({ action:"listOfficials" });
+      if (!res.ok) return;
+      allOfficials = res.officials || [];
+      adminCredsBody.innerHTML = allOfficials.map(o => `<tr><td><strong>${o.name}</strong><br/><small>${o.email}</small></td><td>${o.role} (${o.level||"-"} )</td><td>${o.state||"Assam"} ${o.district?"/ "+o.district:""} ${o.block?"/ "+o.block:""}<br/><small>${o.officeBearer||""}</small></td><td><button class="btn-err btn-sm" onclick="revokeOfficial('${o.email}')">Revoke</button></td></tr>`).join("");
     }
-    async function deletePermanentSig() { await apiPost({ action:"deleteSignature", actor:currentSession?.email }); sigPreview.style.display = "none"; toast("Signature deleted.", "ok"); }
+    async function revokeOfficial(email) { const r = await apiPost({ action:"revokeOfficial", email, actor:currentSession?.email }); toast(r.ok?"Revoked":r.error, r.ok?"ok":"err"); loadOfficialsAdmin(); }
+
+    async function loadDirectorData() {
+      const [offRes, audRes] = await Promise.all([apiPost({ action:"listOfficials" }), apiPost({ action:"getAuditLogs" })]);
+      const offs = offRes.officials || [];
+      const logs = audRes.logs || [];
+      dirTotalApps.textContent = allApps.length;
+      dirPendingApps.textContent = allApps.filter(x=>x.status==="PENDING_APPROVAL").length;
+      dirApprovedApps.textContent = allApps.filter(x=>x.status==="APPROVED").length;
+      dirTotalOfficials.textContent = offs.length;
+      const appRow = r => `<tr><td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td><td>${r.fullName}<br/><small>${r.district||""}, ${r.state||"Assam"}</small></td><td><span class="pill ${r.status==='APPROVED'?'pill-ok':(r.status==='REJECTED'?'pill-err':'pill-warn')}">${r.status}</span><br/>${r.memberId||""}</td><td><button class="btn-ok btn-sm" onclick="setStatus('${r.ackNo}','APPROVED')">Approve</button><button class="btn-err btn-sm" onclick="setStatus('${r.ackNo}','REJECTED')">Reject</button></td></tr>`;
+      dirAppsBody.innerHTML = allApps.map(appRow).join("");
+      dirOfficialsBody.innerHTML = offs.map(o => `<tr><td><strong>${o.name}</strong><br/><small>${o.email}</small></td><td>${o.role} • ${o.level||"-"}</td><td>${o.state||"Assam"} ${o.district?"/ "+o.district:""} ${o.block?"/ "+o.block:""} — ${o.officeBearer||""}</td><td><span class="pill pill-ok">${o.status}</span></td></tr>`).join("");
+      dirAuditBody.innerHTML = logs.slice(0,25).map(l => `<tr><td><small>${l.createdAt}</small></td><td>${l.actor}</td><td>${l.action}</td><td><small>${l.details}</small></td></tr>`).join("");
+    }
+
+    async function createCircular() {
+      const r = await apiPost({ action:"createCircular", actor:currentSession?.email, title:cirTitle.value.trim(), level:cirLevel.value, state:"Assam", district:cirDistrict.value.trim(), block:cirBlock.value.trim(), body:cirBody.value.trim() });
+      toast(r.ok?"Circular published!":r.error, r.ok?"ok":"err");
+      cirTitle.value=""; cirBody.value="";
+    }
+    async function createDrive() {
+      const r = await apiPost({ action:"createDrive", actor:currentSession?.email, title:drvTitle.value.trim(), category:drvCat.value, level:"CENTRAL", state:"Assam", district:drvDistrict.value.trim(), dateText:drvDate.value.trim() });
+      toast(r.ok?"Campaign launched!":r.error, r.ok?"ok":"err");
+      drvTitle.value=""; drvDate.value="";
+    }
+
+    async function uploadPermanentSig(ev) { const f=ev.target.files[0]; if(!f)return; const it=await readFile5MB(f); const up=await apiPost({ action:"uploadMedia", bucket:"signature", fileName:it.name, mimeType:it.type, base64Data:it.dataUrl.split(",")[1] }); if(up.ok){ await apiPost({ action:"saveSignature", actor:currentSession?.email, url:up.url, fileId:up.fileId }); sigPreview.src=up.url; sigPreview.style.display="block"; toast("Signature saved!","ok"); } }
+    async function deletePermanentSig() { await apiPost({ action:"deleteSignature", actor:currentSession?.email }); sigPreview.style.display="none"; toast("Deleted."); }
 
     async function loadApps() {
       const res = await apiPost({ action:"listApplications", wing:"ALL" });
       if (!res.ok) return;
       allApps = res.applications || [];
-      const row = r => `<tr><td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td><td>${r.fullName}<br/><small>${r.email}</small></td><td><span class="pill ${r.status==='APPROVED'?'pill-ok':(r.status==='REJECTED'?'pill-err':'pill-warn')}">${r.status}</span><br/>${r.memberId||""}</td><td><button class="btn-ok btn-sm" onclick="setStatus('${r.ackNo}','APPROVED')">Approve</button><button class="btn-err btn-sm" onclick="setStatus('${r.ackNo}','REJECTED')">Reject</button></td></tr>`;
+      let yList = allApps.filter(x=>x.wingType==="YUVA_MEMBER");
+      if (currentSession?.role === "YOUTH_OFFICIAL") {
+        if (currentSession.level === "DISTRICT" && currentSession.district) yList = yList.filter(x=>String(x.district).toLowerCase()===currentSession.district.toLowerCase());
+        if (currentSession.level === "BLOCK" && currentSession.district) yList = yList.filter(x=>String(x.district).toLowerCase()===currentSession.district.toLowerCase());
+      }
+      const row = r => `<tr><td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td><td>${r.fullName}<br/><small>${r.district||""}, ${r.state||"Assam"}</small></td><td><span class="pill ${r.status==='APPROVED'?'pill-ok':(r.status==='REJECTED'?'pill-err':'pill-warn')}">${r.status}</span><br/>${r.memberId||""}</td><td><button class="btn-ok btn-sm" onclick="setStatus('${r.ackNo}','APPROVED')">Approve</button><button class="btn-err btn-sm" onclick="setStatus('${r.ackNo}','REJECTED')">Reject</button></td></tr>`;
       adminBody.innerHTML = allApps.filter(x=>x.wingType!=="YUVA_MEMBER").map(row).join("");
-      youthBody.innerHTML = allApps.filter(x=>x.wingType==="YUVA_MEMBER").map(row).join("");
+      youthBody.innerHTML = yList.map(row).join("");
     }
     async function setStatus(ackNo, status) {
-      const res = await apiPost({ action:"updateApplicationStatus", ackNo, status, actor:currentSession?.email });
-      if (res.ok) { toast("Updated to " + status, "ok"); loadApps(); }
+      const r = await apiPost({ action:"updateApplicationStatus", ackNo, status, actor:currentSession?.email });
+      if (r.ok) { toast("Updated: "+status,"ok"); await loadApps(); if (currentSession?.role==="DIRECTOR") await loadDirectorData(); }
     }
-    async function runVerify() {
-      if (!checkCap("verify", "capInVerify")) return;
-      const res = await apiPost({ action:"verifyId", query:verifyInput.value.trim() });
-      verifyResult.innerHTML = res.ok ? `<div class="pill pill-ok">VERIFIED</div> ${res.record.fullName} — ${res.record.status} (${res.record.memberId||res.record.ackNo})` : `<span class="pill pill-err">NOT FOUND</span>`;
-    }
-    filterYouthDrives("ALL");
+    async function runVerify() { if (!checkCap("verify","capInVerify")) return; const r = await apiPost({ action:"verifyId", query:verifyInput.value.trim() }); verifyResult.innerHTML = r.ok ? `<span class="pill pill-ok">VERIFIED</span> ${r.record.fullName} (${r.record.memberId||r.record.ackNo})` : `<span class="pill pill-err">NOT FOUND</span>`; }
+
     (async function init() {
-      try { const s = await apiPost({ action:"getSettings" }); if (s.signature?.url) { sigPreview.src = s.signature.url; sigPreview.style.display = "block"; } if (s.notice?.text) liveNotice.textContent = s.notice.text; } catch {}
+      try {
+        const s = await apiPost({ action:"getSettings" });
+        if (s.signature?.url) { sigPreview.src = s.signature.url; sigPreview.style.display = "block"; }
+        if (s.notice?.text) liveNotice.textContent = s.notice.text;
+        const cirs = s.circulars || [];
+        ysCircularList.innerHTML = cirs.length ? cirs.slice(0,5).map(c=>`<div style="padding:8px 0;border-bottom:1px solid var(--line);"><strong>${c.title}</strong> <span class="ys-badge">${c.level}</span><br/><small>${c.body}</small></div>`).join("") : "No circulars yet.";
+      } catch {}
     })();
   </script>
 </body>
