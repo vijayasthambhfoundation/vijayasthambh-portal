@@ -20,7 +20,6 @@
     h1,h2,h3,h4,.serif { font-family:'Cinzel',Georgia,serif; letter-spacing:.02em; }
     .hidden { display:none!important; }
 
-    /* UX Polish: Scroll Bar, Preloader, Action Overlay, Toast, Back to Top */
     #scrollProgress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--gold),#f3cf7a,var(--maroon)); z-index:9999; }
     #pagePreloader { position:fixed; inset:0; z-index:10000; background:radial-gradient(circle at center,#162b49,#0c192c); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; transition:opacity .4s,visibility .4s; }
     #pagePreloader.fade-out { opacity:0; visibility:hidden; pointer-events:none; }
@@ -41,7 +40,6 @@
     #backToTop { position:fixed; bottom:22px; right:22px; z-index:90; width:42px; height:42px; border-radius:50%; background:var(--navy); color:var(--gold-soft); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; visibility:hidden; transition:.2s; padding:0; }
     #backToTop.show { opacity:1; visibility:visible; }
 
-    /* Header & Topbar */
     .topbar { background:var(--navy); color:#dbe4f0; font-size:.8rem; padding:7px 20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-bottom:1px solid rgba(200,150,46,.35); }
     .topbar a { color:var(--gold-soft); text-decoration:none; font-weight:600; }
     header { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.97); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); box-shadow:0 2px 12px rgba(12,25,44,.04); }
@@ -59,7 +57,6 @@
     .nav-btn.primary { background:var(--gold); color:#111; }
     .nav-btn.danger { background:var(--err); color:#fff; }
 
-    /* Layout */
     .wrap { max-width:1240px; margin:0 auto; padding:24px 20px 60px; }
     .hero { border-radius:20px; background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 55%,var(--maroon) 100%); color:#fff; padding:52px 38px; box-shadow:var(--shadow); border:1px solid rgba(200,150,46,.45); }
     .hero.youth { background:linear-gradient(125deg,#0b2239 0%,#114357 55%,var(--teal) 100%); }
@@ -84,7 +81,6 @@
     .pillar-icon { width:44px; height:44px; border-radius:10px; background:var(--gold-soft); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:12px; }
     .youth-banner { border-radius:16px; background:linear-gradient(120deg,#0b2239,#0e5d63); color:#fff; padding:34px 30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; margin-top:38px; border:1px solid rgba(255,255,255,.15); }
 
-    /* Buttons & Inputs */
     button { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--gold); color:#111; border:0; border-radius:9px; padding:10px 16px; font-weight:700; font-size:.86rem; cursor:pointer; transition:.15s; }
     button:hover { filter:brightness(.95); transform:translateY(-1px); }
     .btn-sm { padding:5px 10px; font-size:.76rem; border-radius:7px; }
@@ -99,6 +95,10 @@
     .pwd-wrap { position:relative; }
     .pwd-wrap input { padding-right:40px; }
     .pwd-toggle { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:transparent; padding:4px; }
+
+    .captcha-box { display:flex; align-items:center; flex-wrap:wrap; gap:10px; background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:10px; }
+    .captcha-box canvas { border:1px solid #cbd5e1; border-radius:6px; background:#fff; height:40px; width:138px; }
+    .captcha-box input { max-width:170px; }
 
     .gallery-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
     .gallery-item { position:relative; width:76px; height:76px; border-radius:8px; overflow:hidden; border:1.5px solid var(--gold); }
@@ -179,7 +179,7 @@
   </header>
 
   <main class="wrap">
-    <!-- FULL PROFESSIONAL NGO HOME PAGE -->
+    <!-- HOME -->
     <section id="page-home">
       <div class="hero">
         <div class="hero-grid">
@@ -202,7 +202,6 @@
         </div>
       </div>
 
-      <!-- Impact Strip -->
       <div class="grid-4" style="margin-top:22px;">
         <div class="card"><p class="stat-num">5+</p><p class="stat-lbl">Core Welfare Pillars</p></div>
         <div class="card"><p class="stat-num">2</p><p class="stat-lbl">Dedicated Wings (Foundation &amp; Yuva Sangh)</p></div>
@@ -210,25 +209,13 @@
         <div class="card"><p class="stat-num">Assam</p><p class="stat-lbl">Headquartered in Kokrajhar</p></div>
       </div>
 
-      <!-- About Section -->
-      <div id="aboutSection" class="sec-head">
-        <div><h2>About Vijayasthambh Foundation</h2><p>Rooted in service, transparency, and community-led development.</p></div>
-      </div>
+      <div id="aboutSection" class="sec-head"><div><h2>About Vijayasthambh Foundation</h2><p>Rooted in service, transparency, and community-led development.</p></div></div>
       <div class="grid-2">
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--navy);">Our Vision</h3>
-          <p style="color:var(--muted);margin:0;">To foster an equitable society where every child has access to quality education, every family enjoys dignity and preventive healthcare, and youth lead constructive social change.</p>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;color:var(--navy);">Our Mission</h3>
-          <p style="color:var(--muted);margin:0;">To execute transparent grassroots programs, build a verified volunteer and membership network, and maintain strict institutional accountability through centralized digital administration.</p>
-        </div>
+        <div class="card"><h3 style="margin-top:0;color:var(--navy);">Our Vision</h3><p style="color:var(--muted);margin:0;">To foster an equitable society where every child has access to quality education, every family enjoys dignity and preventive healthcare, and youth lead constructive social change.</p></div>
+        <div class="card"><h3 style="margin-top:0;color:var(--navy);">Our Mission</h3><p style="color:var(--muted);margin:0;">To execute transparent grassroots programs, build a verified volunteer and membership network, and maintain strict institutional accountability through centralized digital administration.</p></div>
       </div>
 
-      <!-- Core Programs -->
-      <div id="programsSection" class="sec-head">
-        <div><h2>Our Core Programs &amp; Pillars</h2><p>Focused interventions creating measurable impact at the block and district level.</p></div>
-      </div>
+      <div id="programsSection" class="sec-head"><div><h2>Our Core Programs &amp; Pillars</h2><p>Focused interventions creating measurable impact at the block and district level.</p></div></div>
       <div class="grid-3">
         <div class="card"><div class="pillar-icon">📚</div><h3 style="margin:0 0 6px;">Education &amp; Literacy</h3><p style="color:var(--muted);margin:0;font-size:.92rem;">Bridge classes, learning materials, mentorship, and scholarship guidance for underserved students.</p></div>
         <div class="card"><div class="pillar-icon">🏥</div><h3 style="margin:0 0 6px;">Health &amp; Sanitation</h3><p style="color:var(--muted);margin:0;font-size:.92rem;">Preventive health camps, awareness drives, and maternal-child wellness outreach.</p></div>
@@ -238,7 +225,6 @@
         <div class="card"><div class="pillar-icon">⚖️</div><h3 style="margin:0 0 6px;">Relief &amp; Welfare</h3><p style="color:var(--muted);margin:0;font-size:.92rem;">Rapid community assistance during floods, emergencies, and vulnerable-family drives.</p></div>
       </div>
 
-      <!-- Youth Wing Highlight -->
       <div class="youth-banner">
         <div>
           <span class="eyebrow" style="margin-bottom:8px;">Dedicated Youth Wing</span>
@@ -251,12 +237,11 @@
         </div>
       </div>
 
-      <!-- Governance & FAQ -->
       <div class="sec-head"><div><h2>Governance &amp; Frequently Asked Questions</h2><p>Built for transparency across members, donors, and administrative officials.</p></div></div>
       <div class="grid-2">
         <div>
-          <details open><summary>How do I verify a Member or Volunteer ID?</summary><p style="color:var(--muted);font-size:.9rem;">Click <strong>Verify ID</strong> in the top menu and enter the issued ID (e.g., <code>VF-MEM-...</code> or <code>VYS-...</code>) or Acknowledgment Number.</p></details>
-          <details><summary>How do Officials log in for the first time?</summary><p style="color:var(--muted);font-size:.9rem;">Super Admin creates your official invite with a temporary password. Go to your wing login page, click <strong>Set New Password</strong>, verify via email OTP, and set your permanent password.</p></details>
+          <details open><summary>How do I verify a Member or Volunteer ID?</summary><p style="color:var(--muted);font-size:.9rem;">Click <strong>Verify ID</strong> in the top menu, enter the issued ID or Ack No., complete the captcha, and verify.</p></details>
+          <details><summary>How does Super Admin set or reset password?</summary><p style="color:var(--muted);font-size:.9rem;">Click <strong>Admin / Official → Set New Password</strong>, enter the Super Admin email, fill the Captcha, click <strong>Send OTP</strong>, then enter OTP, New Password, and Confirm Password — no temporary password required.</p></details>
           <details><summary>What documents are required for membership?</summary><p style="color:var(--muted);font-size:.9rem;">Passport photo, signature scan, and valid ID proof scan (front &amp; back). Multiple files up to 5 MB each are supported.</p></details>
         </div>
         <div class="card">
@@ -264,12 +249,11 @@
           <p style="margin:6px 0;"><strong>Registered Office:</strong> Anthaibari, Kokrajhar, Assam - 783370</p>
           <p style="margin:6px 0;"><strong>Email:</strong> vijayasthambhfoundation@gmail.com</p>
           <p style="margin:6px 0;"><strong>Helpline:</strong> +91 8638773876</p>
-          <p style="color:var(--muted);font-size:.86rem;margin-top:12px;">All membership approvals, signatory records, and official notices are managed through this centralized portal.</p>
         </div>
       </div>
     </section>
 
-    <!-- YUVA SANGH LANDING -->
+    <!-- YUVA SANGH -->
     <section id="page-youth" class="hidden">
       <div class="hero youth">
         <div class="hero-grid">
@@ -283,23 +267,23 @@
               <button class="btn-ghost" onclick="showPage('home')">← Back to Foundation</button>
             </div>
           </div>
-          <div class="hero-card"><img src="./yuva-logo.png" alt="Yuva Sangh" /><h3 style="margin:0 0 6px;">Youth Wing Desk</h3><p style="margin:0;color:#e2e8f0;font-size:.88rem;">Separate `VYS-` membership IDs and dedicated Youth Official Dashboard.</p></div>
+          <div class="hero-card"><img src="./yuva-logo.png" alt="Yuva Sangh" /><h3 style="margin:0 0 6px;">Youth Wing Desk</h3><p style="margin:0;color:#e2e8f0;font-size:.88rem;">Separate VYS- membership IDs and dedicated Youth Official Dashboard.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- VERIFY ID -->
-    <section id="page-verify" class="card hidden" style="max-width:680px;">
+    <!-- VERIFY ID (WITH CAPTCHA) -->
+    <section id="page-verify" class="card hidden" style="max-width:680px;margin:20px auto;">
       <h2 style="margin-top:0;">Public ID &amp; Certificate Verification</h2>
-      <p style="color:var(--muted);">Enter an official Member ID (<code>VF-MEM-...</code> / <code>VYS-...</code>) or Acknowledgment Number.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="verifyInput" placeholder="Enter ID or Ack No." style="flex:1;min-width:220px;" />
-        <button class="btn-navy" onclick="runVerify()">Verify Record</button>
-      </div>
+      <label>Member ID or Acknowledgment Number</label>
+      <input id="verifyInput" placeholder="e.g. VF-MEM-..., VYS-..., or VF-ACK-..." />
+      <label>Security Captcha *</label>
+      <div class="captcha-box"><canvas id="capVerify" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('verify')">↻</button><input id="capInVerify" placeholder="Enter 6 digits" /></div>
+      <div style="margin-top:14px;"><button class="btn-navy" onclick="runVerify()">Verify Record</button></div>
       <div id="verifyResult" style="margin-top:16px;"></div>
     </section>
 
-    <!-- APPLICATION FORM -->
+    <!-- APPLY FORM (WITH CAPTCHA) -->
     <section id="page-apply" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div><h2 id="applyTitle" style="margin:0;">Application Form</h2><p style="margin:2px 0 0;color:var(--muted);font-size:.9rem;">Complete all mandatory fields and upload clear document scans (up to 5 MB per file).</p></div>
@@ -328,48 +312,63 @@
           <div><label>ID Front &amp; Back Scans *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'aadhaars')" /><div id="galAadhaars" class="gallery-strip"></div></div>
           <div><label>Additional Supporting Photos (Optional)</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'extras')" /><div id="galExtras" class="gallery-strip"></div></div>
         </div>
+        <label style="margin-top:16px;">Security Captcha *</label>
+        <div class="captcha-box"><canvas id="capApply" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('apply')">↻</button><input id="capInApply" placeholder="Enter 6 digits" required /></div>
         <div style="margin-top:20px;"><button type="submit" class="btn-ok">Submit Application</button></div>
       </form>
       <div id="applyOutput" style="margin-top:16px;"></div>
     </section>
 
-    <!-- FOUNDATION / SUPER ADMIN LOGIN -->
+    <!-- FOUNDATION / SUPER ADMIN LOGIN (WITH CAPTCHA) -->
     <section id="page-foundation-login" class="card hidden" style="max-width:520px;margin:20px auto;">
       <h2 style="margin-top:0;">Foundation Official &amp; Super Admin Login</h2>
-      <p style="color:var(--muted);font-size:.88rem;">Central administrative access for Vijayasthambh Foundation.</p>
-      <label>Official Email</label><input id="fEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
+      <p style="color:var(--muted);font-size:.88rem;">First time as Super Admin? Click <strong>Set New Password</strong> to create your password via Email OTP.</p>
+      <label>Official / Super Admin Email</label><input id="fEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
       <label>Password</label><div class="pwd-wrap"><input id="fPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('fPass',this)">👁</button></div>
+      <label>Security Captcha *</label>
+      <div class="captcha-box"><canvas id="capFLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('fLogin')">↻</button><input id="capInFLogin" placeholder="Enter 6 digits" /></div>
       <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-navy" onclick="officialLogin('FOUNDATION')">Sign In</button>
         <button class="btn-ghost" onclick="openSetPwd('FOUNDATION')">Set New Password</button>
       </div>
     </section>
 
-    <!-- YOUTH LOGIN -->
+    <!-- YOUTH LOGIN (WITH CAPTCHA) -->
     <section id="page-youth-login" class="card hidden" style="max-width:520px;margin:20px auto;">
       <h2 style="margin-top:0;color:var(--teal);">Yuva Sangh Official Login</h2>
       <p style="color:var(--muted);font-size:.88rem;">Restricted to authorized Youth Wing Officials.</p>
       <label>Youth Official Email</label><input id="yEmail" type="email" />
       <label>Password</label><div class="pwd-wrap"><input id="yPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('yPass',this)">👁</button></div>
+      <label>Security Captcha *</label>
+      <div class="captcha-box"><canvas id="capYLogin" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('yLogin')">↻</button><input id="capInYLogin" placeholder="Enter 6 digits" /></div>
       <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-teal" onclick="officialLogin('YOUTH')">Sign In to Youth Dashboard</button>
         <button class="btn-ghost" onclick="openSetPwd('YOUTH')">Set New Password</button>
       </div>
     </section>
 
-    <!-- SET NEW PASSWORD (OTP) -->
+    <!-- SET NEW PASSWORD (SUPER ADMIN = NO TEMP PASSWORD, WITH CAPTCHA + CONFIRM PASSWORD) -->
     <section id="page-setpwd" class="card hidden" style="max-width:520px;margin:20px auto;">
       <h2 id="setPwdTitle" style="margin-top:0;">Set New Password</h2>
-      <p style="color:var(--muted);font-size:.86rem;">Use only the registered official email assigned by the Super Admin.</p>
+      <p id="setPwdHint" style="color:var(--muted);font-size:.86rem;">Enter your email, complete the captcha, and click Send OTP. For Super Admin, no temporary password is needed.</p>
       <input type="hidden" id="setPwdPortal" value="FOUNDATION" />
-      <label>Registered Official Email</label><input id="setEmail" type="email" />
-      <label>Temporary Password</label><div class="pwd-wrap"><input id="setTemp" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('setTemp',this)">👁</button></div>
-      <label>Email OTP Verification</label><div style="display:flex;gap:8px;"><button type="button" class="btn-navy" onclick="sendSetOtp()">Send OTP</button><input id="setOtp" placeholder="6-digit OTP" /></div>
-      <label>New Password (min 6)</label><div class="pwd-wrap"><input id="setNew" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setNew',this)">👁</button></div>
+      <label>Registered Email *</label><input id="setEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" oninput="toggleTempPwdField()" />
+      <div id="tempPwdWrap">
+        <label>Temporary Password (Officials only)</label>
+        <div class="pwd-wrap"><input id="setTemp" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('setTemp',this)">👁</button></div>
+      </div>
+      <label>Security Captcha *</label>
+      <div class="captcha-box"><canvas id="capSetPwd" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('setPwd')">↻</button><input id="capInSetPwd" placeholder="Enter 6 digits" /></div>
+      <label>Email OTP Verification *</label>
+      <div style="display:flex;gap:8px;"><button type="button" class="btn-navy" onclick="sendSetOtp()">Send OTP</button><input id="setOtp" placeholder="6-digit OTP" /></div>
+      <label>New Password (min 6) *</label>
+      <div class="pwd-wrap"><input id="setNew" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setNew',this)">👁</button></div>
+      <label>Confirm Password *</label>
+      <div class="pwd-wrap"><input id="setConfirm" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setConfirm',this)">👁</button></div>
       <div style="margin-top:16px;display:flex;gap:8px;"><button class="btn-ok" onclick="submitSetPwd()">Save New Password</button><button class="btn-ghost" onclick="showPage('home')">Cancel</button></div>
     </section>
 
-    <!-- YUVA SANGH DASHBOARD -->
+    <!-- YUVA DASHBOARD -->
     <section id="page-youth-dashboard" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--teal);padding-bottom:12px;margin-bottom:16px;">
         <div><h2 style="margin:0;color:var(--teal);">Yuva Sangh Official Dashboard</h2><small style="color:var(--muted);">Youth Membership Queue (VYS- ID Series)</small></div>
@@ -384,7 +383,7 @@
       <div style="overflow-x:auto;"><table><thead><tr><th>Ack</th><th>Applicant</th><th>Documents</th><th>Status &amp; ID</th><th>Actions</th></tr></thead><tbody id="youthBody"></tbody></table></div>
     </section>
 
-    <!-- SUPER ADMIN / FOUNDATION CONTROL PANEL -->
+    <!-- SUPER ADMIN PANEL -->
     <section id="page-admin" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:12px;margin-bottom:16px;">
         <div><h2 style="margin:0;">Administration Control Panel</h2><small style="color:var(--muted);">Central Management Pillar — Vijayasthambh Foundation</small></div>
@@ -474,6 +473,47 @@
     function openModal(t, h) { document.getElementById("modalTitle").textContent = t; document.getElementById("modalBody").innerHTML = h; document.getElementById("detailModal").classList.remove("hidden"); }
     function closeModal() { document.getElementById("detailModal").classList.add("hidden"); }
 
+    // 6-Digit Number Captcha Engine
+    const capStore = {};
+    const capMap = { verify:"capVerify", apply:"capApply", fLogin:"capFLogin", yLogin:"capYLogin", setPwd:"capSetPwd" };
+    function refreshCaptcha(key) {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      capStore[key] = code;
+      const c = document.getElementById(capMap[key]);
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, c.width, c.height);
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = i % 2 ? "#cbd5e1" : "#e2c786";
+        ctx.beginPath(); ctx.moveTo(Math.random()*138, Math.random()*40); ctx.lineTo(Math.random()*138, Math.random()*40); ctx.stroke();
+      }
+      ctx.font = "bold 22px Cinzel, monospace";
+      ctx.fillStyle = "#0c192c";
+      ctx.fillText(code, 18, 28);
+    }
+    function checkCaptcha(key, inputId) {
+      const val = (document.getElementById(inputId)?.value || "").trim();
+      if (!val || val !== capStore[key]) {
+        toast("Invalid Captcha! Please enter the 6-digit number shown.", "err");
+        refreshCaptcha(key);
+        return false;
+      }
+      return true;
+    }
+    Object.keys(capMap).forEach(refreshCaptcha);
+
+    function toggleTempPwdField() {
+      const email = (document.getElementById("setEmail").value || "").trim().toLowerCase();
+      const portal = document.getElementById("setPwdPortal").value;
+      const isSuper = (email === SUPER_ADMIN_EMAIL && portal === "FOUNDATION");
+      document.getElementById("tempPwdWrap").classList.toggle("hidden", isSuper);
+      document.getElementById("setPwdHint").textContent = isSuper
+        ? "Super Admin detected: No temporary password required. Fill Captcha, click Send OTP, then set & confirm your new password."
+        : "Enter your registered email, temporary password (if official), fill Captcha, click Send OTP, then set your new password.";
+    }
+
     async function apiPost(payload) {
       const res = await fetch(GAS_WEB_APP_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(payload) });
       return res.json();
@@ -499,6 +539,7 @@
       document.getElementById("lockedWing").value = wing;
       document.getElementById("applyTitle").textContent = wing==="YUVA_MEMBER" ? "Yuva Sangh Membership Application" : (wing==="FOUNDATION_VOLUNTEER" ? "Volunteer Application" : "Foundation Membership Application");
       document.getElementById("applyOutput").innerHTML = "";
+      refreshCaptcha("apply");
       showPage("apply");
     }
 
@@ -529,6 +570,7 @@
 
     document.getElementById("applyForm").addEventListener("submit", async e => {
       e.preventDefault();
+      if (!checkCaptcha("apply", "capInApply")) return;
       if (!buckets.photos.length || !buckets.signs.length || !buckets.aadhaars.length) return toast("Upload at least 1 Photo, Signature & ID scan.", "err");
       setLoading(true, "Uploading documents & submitting application...");
       try {
@@ -545,37 +587,64 @@
         if (!res.ok) return toast(res.error, "err");
         applyOutput.innerHTML = `<div class="card" style="background:var(--ok-bg);border-color:var(--ok);"><strong>Application Submitted!</strong><br/>Acknowledgment Number: <strong>${res.ackNo}</strong></div>`;
         toast("Application submitted!", "ok");
+        refreshCaptcha("apply");
       } catch (err) { toast(err.message, "err"); }
       finally { setLoading(false); }
     });
 
-    function openSetPwd(portal) { setPwdPortal.value = portal; setPwdTitle.textContent = "Set New Password (" + portal + ")"; showPage("setpwd"); }
+    function openSetPwd(portal) {
+      setPwdPortal.value = portal;
+      setPwdTitle.textContent = portal === "FOUNDATION" ? "Set New Password (Super Admin / Foundation)" : "Set New Password (Youth Wing)";
+      setEmail.value = "";
+      setTemp.value = "";
+      setOtp.value = "";
+      setNew.value = "";
+      setConfirm.value = "";
+      capInSetPwd.value = "";
+      toggleTempPwdField();
+      refreshCaptcha("setPwd");
+      showPage("setpwd");
+    }
+
     async function sendSetOtp() {
+      if (!checkCaptcha("setPwd", "capInSetPwd")) return;
+      const email = setEmail.value.trim().toLowerCase();
+      if (!email) return toast("Please enter your registered email.", "err");
       setLoading(true, "Sending OTP...");
       try {
-        const res = await apiPost({ action:"sendOfficialOtp", email:setEmail.value.trim().toLowerCase(), wing:setPwdPortal.value==="YOUTH"?"Y":"F" });
-        toast(res.ok ? "OTP sent to registered official email." : res.error, res.ok ? "ok" : "err");
+        const res = await apiPost({ action:"sendOfficialOtp", email, wing:setPwdPortal.value==="YOUTH"?"Y":"F" });
+        toast(res.ok ? "6-digit OTP sent to your email!" : res.error, res.ok ? "ok" : "err");
       } finally { setLoading(false); }
     }
+
     async function submitSetPwd() {
-      setLoading(true, "Updating password...");
+      if (!checkCaptcha("setPwd", "capInSetPwd")) return;
+      const email = setEmail.value.trim().toLowerCase();
+      const nw = setNew.value;
+      const cf = setConfirm.value;
+      if (nw.length < 6) return toast("New password must be at least 6 characters.", "err");
+      if (nw !== cf) return toast("New Password and Confirm Password do not match.", "err");
+      setLoading(true, "Saving new password...");
       try {
-        const res = await apiPost({ action:"setOfficialPassword", portal:setPwdPortal.value, email:setEmail.value.trim().toLowerCase(), tempPassword:setTemp.value, otp:setOtp.value.trim(), newPassword:setNew.value });
+        const res = await apiPost({
+          action:"setOfficialPassword", portal:setPwdPortal.value, email,
+          tempPassword:setTemp.value, otp:setOtp.value.trim(), newPassword:nw
+        });
         if (!res.ok) return toast(res.error, "err");
-        toast("Password updated! Sign in now.", "ok");
+        toast("Password saved! Now sign in with your email and new password.", "ok");
         showPage(setPwdPortal.value==="YOUTH"?"youth-login":"foundation-login");
       } finally { setLoading(false); }
     }
 
     async function officialLogin(portal) {
+      const capKey = portal === "YOUTH" ? "yLogin" : "fLogin";
+      const capInputId = portal === "YOUTH" ? "capInYLogin" : "capInFLogin";
+      if (!checkCaptcha(capKey, capInputId)) return;
+
       const email = (portal==="YOUTH" ? yEmail.value : fEmail.value).trim().toLowerCase();
       const password = portal==="YOUTH" ? yPass.value : fPass.value;
-      if (email === SUPER_ADMIN_EMAIL && portal === "FOUNDATION") {
-        currentActor = { email, role:"SUPER_ADMIN" };
-        superAdminBox.classList.remove("hidden"); navAdmin.classList.remove("hidden"); navYouthDash.classList.remove("hidden"); btnLogout.classList.remove("hidden");
-        homeSessionLbl.textContent = "Super Admin (" + email + ")";
-        await loadApps(); showPage("admin"); return toast("Super Admin logged in.", "ok");
-      }
+      if (!email || !password) return toast("Enter both email and password.", "err");
+
       setLoading(true, "Signing in...");
       try {
         const res = await apiPost({ action:"officialLogin", portal, email, password });
@@ -583,9 +652,20 @@
         currentActor = res.official; btnLogout.classList.remove("hidden");
         homeSessionLbl.textContent = res.official.name + " (" + res.official.role + ")";
         await loadApps();
-        if (res.official.role === "YOUTH_OFFICIAL") { navYouthDash.classList.remove("hidden"); showPage("youth-dashboard"); }
-        else { navAdmin.classList.remove("hidden"); showPage("admin"); }
-        toast("Signed in!", "ok");
+        if (res.official.role === "SUPER_ADMIN") {
+          superAdminBox.classList.remove("hidden");
+          navAdmin.classList.remove("hidden");
+          navYouthDash.classList.remove("hidden");
+          showPage("admin");
+        } else if (res.official.role === "YOUTH_OFFICIAL") {
+          navYouthDash.classList.remove("hidden");
+          showPage("youth-dashboard");
+        } else {
+          navAdmin.classList.remove("hidden");
+          showPage("admin");
+        }
+        toast("Signed in successfully!", "ok");
+        refreshCaptcha(capKey);
       } finally { setLoading(false); }
     }
 
@@ -667,10 +747,12 @@
     }
 
     async function runVerify() {
+      if (!checkCaptcha("verify", "capInVerify")) return;
       setLoading(true, "Verifying ID...");
       try {
         const res = await apiPost({ action:"verifyId", query:verifyInput.value.trim() });
         verifyResult.innerHTML = res.ok ? `<div class="card" style="background:var(--ok-bg);border-color:var(--ok);"><strong>VERIFIED RECORD</strong><br/>${res.record.fullName} — ${res.record.status} (${res.record.memberId||res.record.ackNo})</div>` : `<span class="pill pill-err">NOT FOUND</span> No matching record found.`;
+        refreshCaptcha("verify");
       } finally { setLoading(false); }
     }
 
