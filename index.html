@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
       --navy: #0c192c;
@@ -413,7 +414,7 @@
       <div id="verifyResult" style="margin-top:16px;"></div>
     </section>
 
-    <!-- COMPLETE APPLICATION FORM (SEPARATE FIELDS FOR MEMBERSHIP & VOLUNTEER) -->
+    <!-- COMPLETE APPLICATION FORM -->
     <section id="page-apply" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
@@ -701,6 +702,11 @@
     const YUVA_LOGO = "./yuva-logo.png";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
 
+    const EMAILJS_PUBLIC_KEY = "ln_grR0cMc5x8hZ5-";
+    const EMAILJS_SERVICE_ID = "service_6wgda5g";
+    const EMAILJS_TEMPLATE_ID = "p3tk041";
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
     const INDIA_STATES_DISTRICTS = {
       "Assam": [
         "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang",
@@ -894,12 +900,23 @@
       });
     }
 
-    window.sendOtp = () => {
+    window.sendOtp = async () => {
       const email = document.getElementById("appEmail").value.trim().toLowerCase();
-      if (!email) return alert("Enter email address first.");
+      if (!email) return alert("Pehle Email ID dalein.");
       const code = String(Math.floor(100000 + Math.random() * 900000));
       sessionStorage.setItem("otp_" + email, code);
-      alert("Verification OTP (demo): " + code);
+      const expiryTime = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: email,
+          otp_code: code,
+          passcode: code,
+          time: expiryTime
+        });
+        alert("6-digit OTP aapke email (" + email + ") par bhej diya gaya hai. Spam folder bhi check kar lein.");
+      } catch (err) {
+        alert("OTP bhejne mein error aaya: " + (err.text || err.message));
+      }
     };
 
     document.getElementById("applyForm").addEventListener("submit", async (e) => {
