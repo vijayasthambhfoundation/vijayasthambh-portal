@@ -96,7 +96,6 @@
     th,td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
     .ys-badge { display:inline-block; background:#e6f4f5; color:var(--teal); font-size:.72rem; font-weight:800; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
 
-    /* MY Bharat Engagement Hub Styles */
     .hub-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
     .hub-tab { background:#eef2f7; color:var(--navy); padding:8px 14px; border-radius:999px; font-size:.82rem; font-weight:700; }
     .hub-tab.active { background:var(--navy); color:#fff; }
@@ -132,7 +131,6 @@
         </div>
       </div>
 
-      <!-- PUBLIC / GUEST NAV (HIDDEN IMMEDIATELY AFTER ANY LOGIN) -->
       <nav id="navFoundation">
         <button class="nav-btn active" onclick="showPage('home')">Home</button>
         <button class="nav-btn" onclick="showPage('verify')">Verify ID</button>
@@ -152,7 +150,6 @@
         <button id="navBackFoundationBtn" class="nav-btn" onclick="showPage('home')">← Foundation</button>
       </nav>
 
-      <!-- LOCKED SESSION NAV (SHOWN ONLY WHEN LOGGED IN) -->
       <nav id="navLocked" class="hidden">
         <span id="lockedSessionBadge" class="pill pill-ok">Active Session</span>
         <button class="nav-btn active" onclick="goMyDashboard()">Dashboard</button>
@@ -191,7 +188,7 @@
           <div>
             <span class="eyebrow">Section 8 Organization • Assam HQ</span>
             <h1 style="margin:12px 0;">Dignity, Education &amp; Grassroots Transformation</h1>
-            <p style="color:#e2e8f0;margin:0;">MY Bharat-inspired youth engagement, quizzes, pledges, volunteering points, leaderboards &amp; certificates.</p>
+            <p style="color:#e2e8f0;margin:0;">MY Bharat-inspired youth engagement, quizzes, pledges, volunteering points, leaderboards &amp; verified certificates.</p>
             <div class="auth-only-guest" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
               <button class="btn-ok" onclick="openApply('FOUNDATION_MEMBER')">Apply Membership</button>
               <button onclick="openApply('FOUNDATION_VOLUNTEER')">Apply Volunteer</button>
@@ -223,10 +220,10 @@
       <div class="card" style="margin-top:20px;"><h3 style="margin-top:0;color:var(--teal);">Latest Official Circulars</h3><div id="ysCircularList">Loading...</div></div>
     </section>
 
-    <!-- VERIFY -->
+    <!-- VERIFY (ID & CERTIFICATE) -->
     <section id="page-verify" class="card hidden" style="max-width:600px;margin:16px auto;">
-      <h2 style="margin-top:0;">Verify ID</h2>
-      <input id="verifyInput" placeholder="VF-MEM-..., VYS-..., or ACK No." />
+      <h2 style="margin-top:0;">Verify ID or Certificate</h2>
+      <input id="verifyInput" placeholder="VF-MEM-..., VYS-..., ACK No., or VY-CERT-2026-..." />
       <div class="captcha-box"><canvas id="capVerify" width="138" height="40"></canvas><button type="button" class="btn-ghost btn-sm" onclick="refreshCaptcha('verify')">↻</button><input id="capInVerify" placeholder="6 digits" /></div>
       <div style="margin-top:12px;"><button class="btn-navy" onclick="runVerify()">Verify</button></div>
       <div id="verifyResult" style="margin-top:12px;"></div>
@@ -346,7 +343,6 @@
         </div>
       </div>
 
-      <!-- Gamification Summary -->
       <div class="grid-4" style="margin-top:16px;">
         <div class="card" style="background:#f8fafc;"><p class="stat-num" id="hubPoints">0</p><p class="stat-lbl">Impact Points</p></div>
         <div class="card" style="background:#f8fafc;"><p class="stat-num" id="hubLevel">Starter</p><p class="stat-lbl">Tier Level</p></div>
@@ -354,28 +350,38 @@
         <div class="card" style="background:#f8fafc;"><p class="stat-num" id="hubRank">#--</p><p class="stat-lbl">Leaderboard Rank</p></div>
       </div>
       <div style="margin-top:10px;">
-        <small id="hubNextTierText" style="font-weight:700;color:var(--navy);">Progress to Bronze (100 pts)</small>
+        <small id="hubNextTierText" style="font-weight:700;color:var(--navy);">Progress to next milestone</small>
         <div class="prog-bar"><div id="hubProgFill" class="prog-fill" style="width:0%;"></div></div>
       </div>
       <div id="hubBadgesRow" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"></div>
 
-      <!-- Hub Tabs -->
       <div class="hub-tabs">
-        <button class="hub-tab active" onclick="switchHubTab('missions',this)">🎯 Missions &amp; Logs</button>
+        <button class="hub-tab active" onclick="switchHubTab('missions',this)">🎯 Missions &amp; Proofs</button>
         <button class="hub-tab" onclick="switchHubTab('quizzes',this)">🧠 Knowledge Quizzes</button>
         <button class="hub-tab" onclick="switchHubTab('pledges',this)">✋ Pledges</button>
         <button class="hub-tab" onclick="switchHubTab('leaderboard',this)">🏆 Leaderboard</button>
-        <button class="hub-tab" onclick="switchHubTab('certs',this)">🏅 Activity Certificates</button>
+        <button class="hub-tab" onclick="switchHubTab('certs',this)">🏅 Verified Certificates</button>
       </div>
 
       <div id="hub-missions" class="hub-panel">
         <div class="grid-2" id="missionsGrid"></div>
+        <div class="card" style="margin-top:14px;background:#fffdf7;border-color:var(--gold);">
+          <h3 style="margin-top:0;">Submit Event Proof for Official Verification</h3>
+          <div class="grid-3">
+            <input id="proofMission" placeholder="Drive / Mission Name" />
+            <input id="proofHours" type="number" min="1" value="3" placeholder="Hours" />
+            <input id="proofFile" type="file" accept="image/*" />
+          </div>
+          <input id="proofNote" placeholder="Short summary / location note..." style="margin-top:8px;" />
+          <div style="margin-top:8px;"><button class="btn-navy btn-sm" onclick="submitEventProof()">Upload &amp; Submit Proof</button></div>
+          <div id="proofStatusList" style="margin-top:10px;font-size:.84rem;"></div>
+        </div>
         <div class="card" style="margin-top:14px;background:#f8fafc;">
-          <h3 style="margin-top:0;">Log Field Activity (+40 pts)</h3>
+          <h3 style="margin-top:0;">Quick Field Activity Log</h3>
           <div class="grid-3">
             <input id="actTitle" placeholder="Activity (e.g. Tree Plantation)" />
             <input id="actHours" type="number" min="1" value="2" placeholder="Hours" />
-            <button class="btn-teal" onclick="logCustomActivity()">Submit &amp; Claim Points</button>
+            <button class="btn-teal" onclick="logCustomActivity()">Log Activity</button>
           </div>
           <div id="activityHistory" style="margin-top:12px;font-size:.86rem;"></div>
         </div>
@@ -390,6 +396,10 @@
       </div>
 
       <div id="hub-leaderboard" class="hub-panel hidden">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <input id="lbDistrictFilter" placeholder="Filter by District (e.g. Kokrajhar)" style="max-width:260px;" />
+          <button class="btn-navy btn-sm" onclick="syncEngagementHub()">Filter Leaderboard</button>
+        </div>
         <div style="overflow-x:auto;"><table><thead><tr><th>Rank</th><th>Volunteer</th><th>District</th><th>Points</th><th>Tier</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div>
       </div>
 
@@ -411,7 +421,7 @@
     <!-- DIRECTOR COMMAND DASHBOARD (NO AUDIT TRAIL, NO SUPER ADMIN EXPOSURE) -->
     <section id="page-director-dashboard" class="card hidden" style="border-top:4px solid var(--gold);">
       <h2 style="margin:0;">Director Command Center</h2>
-      <p style="color:var(--muted);margin:4px 0 16px;">Top executive authority: approvals, statewide/district/block circulars, campaigns &amp; committee office-bearer directory.</p>
+      <p style="color:var(--muted);margin:4px 0 16px;">Top executive authority: approvals, circulars, campaigns &amp; committee office-bearer directory.</p>
       <div class="grid-4">
         <div class="card"><p class="stat-num" id="dirTotalApps">0</p><p class="stat-lbl">Total Applications</p></div>
         <div class="card"><p class="stat-num" id="dirPendingApps">0</p><p class="stat-lbl">Pending Approvals</p></div>
@@ -547,24 +557,12 @@
         document.getElementById("lockedSessionBadge").textContent = `${currentSession.role} • Locked`;
       }
     }
-
-    function handleBrandClick() {
-      if (currentSession) goMyDashboard();
-      else showPage("home");
-    }
-
-    function toggleYoScope() {
-      const lv = yoLevel.value;
-      yoDistWrap.classList.toggle("hidden", lv === "CENTRAL");
-      yoBlockWrap.classList.toggle("hidden", lv !== "BLOCK");
-    }
+    function handleBrandClick() { if (currentSession) goMyDashboard(); else showPage("home"); }
+    function toggleYoScope() { const lv = yoLevel.value; yoDistWrap.classList.toggle("hidden", lv === "CENTRAL"); yoBlockWrap.classList.toggle("hidden", lv !== "BLOCK"); }
 
     function showPage(p) {
       const authPages = new Set(["member-login","official-login","director-login","admin-login","youth-member-login","youth-official-login","apply"]);
-      if (currentSession && authPages.has(p)) {
-        goMyDashboard();
-        return;
-      }
+      if (currentSession && authPages.has(p)) { goMyDashboard(); return; }
       PAGES.forEach(x => document.getElementById("page-"+x).classList.toggle("hidden", x!==p));
       if (!currentSession) {
         const inYouth = YOUTH_PAGES.has(p);
@@ -600,7 +598,7 @@
     function goMyDashboard() {
       document.getElementById("profileMenu").classList.add("hidden");
       if (!currentSession) return;
-      if (currentSession.role === "MEMBER") { renderMemberHub(); showPage("member-dashboard"); }
+      if (currentSession.role === "MEMBER") { renderMemberHub(); syncEngagementHub(); showPage("member-dashboard"); }
       else if (currentSession.role === "DIRECTOR") showPage("director-dashboard");
       else if (currentSession.role === "YOUTH_OFFICIAL") showPage("youth-dashboard");
       else showPage("admin");
@@ -624,7 +622,6 @@
       } finally { setLoading(false); }
     });
 
-    /* --- MY BHARAT-STYLE MEMBER HUB STATE --- */
     function hubKey() { return "VF_HUB_" + (currentSession?.email || "guest"); }
     function getHubState() {
       const def = { points:50, streak:1, completedMissions:[], pledges:[], quizzesPassed:[], logs:[], certs:[] };
@@ -645,8 +642,7 @@
       hubPoints.textContent = st.points;
       hubLevel.textContent = tier;
       hubStreak.textContent = st.streak + "d";
-      const pct = Math.min(100, Math.round((st.points / nextCap) * 100));
-      hubProgFill.style.width = pct + "%";
+      hubProgFill.style.width = Math.min(100, Math.round((st.points / nextCap) * 100)) + "%";
       hubNextTierText.textContent = `Progress to next milestone (${st.points}/${nextCap} pts)`;
 
       const badges = [
@@ -686,8 +682,8 @@
       const st = getHubState();
       if (st.completedMissions.includes(id)) return;
       st.completedMissions.push(id); st.points += m.pts;
-      st.certs.push({ title: m.title + " — Volunteer Certificate", pts: m.pts, date: new Date().toLocaleDateString("en-IN") });
-      saveHubState(st); toast(`+${m.pts} pts & Certificate unlocked!`, "ok"); renderMemberHub();
+      st.certs.unshift({ certId:"LOCAL-"+m.id.toUpperCase(), title: m.title + " — Volunteer Certificate", pts: m.pts, date: new Date().toLocaleDateString("en-IN") });
+      saveHubState(st); toast(`+${m.pts} pts! Upload proof for verified VY-CERT.`, "ok"); renderMemberHub();
     }
 
     function takePledge(id) {
@@ -703,7 +699,6 @@
       if (!title) return toast("Enter activity name.", "err");
       const st = getHubState();
       st.logs.push({ title, hours, pts:40 }); st.points += 40;
-      st.certs.push({ title: title + " — Field Participation Certificate", pts:40, date:new Date().toLocaleDateString("en-IN") });
       actTitle.value = ""; saveHubState(st); toast("Activity logged (+40 pts)!", "ok"); renderMemberHub();
     }
 
@@ -721,21 +716,69 @@
         </div>
         <h3 style="margin:12px 0 8px;">${q.q}</h3>
         ${q.opts.map((o,i) => `<button class="quiz-opt ${quizAnswers[quizIdx]===i?'selected':''}" onclick="quizAnswers[${quizIdx}]=${i};renderQuiz()">${o}</button>`).join("")}
-        <div style="margin-top:10px;"><button class="btn-ok" onclick="submitQuiz()">${done?'Re-attempt Quiz':'Submit Quiz & Earn Certificate'}</button></div>
+        <div style="margin-top:10px;"><button class="btn-ok" onclick="submitQuiz()">${done?'Re-attempt Quiz':'Submit Quiz & Earn Verified Certificate'}</button></div>
       `;
     }
 
-    function submitQuiz() {
+    async function submitQuiz() {
       const q = QUIZ_BANK[quizIdx];
       if (quizAnswers[quizIdx] !== q.ans) return toast("Not quite right — try another option!", "err");
       const st = getHubState();
       if (!st.quizzesPassed.includes(quizIdx)) {
-        st.quizzesPassed.push(quizIdx); st.points += q.pts;
-        st.certs.push({ title: q.cert, pts: q.pts, date: new Date().toLocaleDateString("en-IN") });
+        st.quizzesPassed.push(quizIdx);
+        setLoading(true, "Issuing verified certificate...");
+        try {
+          const claim = await apiPost({ action:"claimQuizCertificate", email:currentSession.email, name:currentSession.name, district:currentSession.district||"Assam", title:q.cert, points:q.pts });
+          if (claim.ok) {
+            st.certs.unshift({ certId:claim.certId, title:q.cert, pts:q.pts, date:new Date().toLocaleDateString("en-IN") });
+            st.points = claim.totalPoints;
+          } else {
+            st.points += q.pts;
+          }
+        } finally { setLoading(false); }
         saveHubState(st);
       }
-      toast(`Quiz passed! +${q.pts} pts & Certificate ready.`, "ok");
+      toast(`Quiz passed! Verified certificate issued.`, "ok");
       renderMemberHub();
+    }
+
+    async function submitEventProof() {
+      const f = proofFile.files?.[0];
+      if (!proofMission.value.trim() || !f) return toast("Mission name & proof photo required.", "err");
+      setLoading(true, "Uploading proof...");
+      try {
+        const it = await readFile5MB(f);
+        const up = await apiPost({ action:"uploadMedia", bucket:"extras", fileName:it.name, mimeType:it.type, base64Data:it.dataUrl.split(",")[1] });
+        if (!up.ok) return toast(up.error, "err");
+        const res = await apiPost({ action:"submitEventProof", email:currentSession.email, name:currentSession.name, district:currentSession.district||"Assam", missionTitle:proofMission.value.trim(), hours:Number(proofHours.value||1), proofUrl:up.url, note:proofNote.value.trim() });
+        if (!res.ok) return toast(res.error, "err");
+        proofMission.value=""; proofNote.value=""; proofFile.value="";
+        toast("Proof submitted! ID: " + res.proofId, "ok");
+        await syncEngagementHub();
+      } finally { setLoading(false); }
+    }
+
+    async function syncEngagementHub() {
+      if (!currentSession || currentSession.role !== "MEMBER") return;
+      const distFilter = document.getElementById("lbDistrictFilter")?.value || "";
+      try {
+        const res = await apiPost({ action:"getEngagementHub", email:currentSession.email, district:distFilter });
+        if (!res.ok) return;
+        const st = getHubState();
+        st.points = Math.max(st.points, Number(res.me?.points || 0));
+        st.streak = Math.max(st.streak, Number(res.me?.streak || 1));
+        if (Array.isArray(res.certificates) && res.certificates.length) {
+          st.certs = res.certificates.map(c => ({ certId:c.certId, title:c.title, pts:c.points, date:new Date(c.createdAt).toLocaleDateString("en-IN") }));
+        }
+        saveHubState(st);
+        renderMemberHub();
+        if (res.leaderboard?.length) {
+          const myIdx = res.leaderboard.findIndex(r => r.email === currentSession.email);
+          if (myIdx >= 0) hubRank.textContent = "#" + (myIdx + 1);
+          leaderboardBody.innerHTML = res.leaderboard.map((r,i) => `<tr style="${r.email===currentSession.email?'background:#fef9e7;font-weight:700;':''}"><td>#${i+1}</td><td>${r.name}</td><td>${r.district}</td><td>${r.points}</td><td>${tierFromPts(r.points)[0]}</td></tr>`).join("");
+        }
+        proofStatusList.innerHTML = (res.proofs||[]).map(p => `<div>• <strong>${p.missionTitle}</strong> (${p.hours}h) — <span class="pill ${p.status==='APPROVED'?'pill-ok':'pill-warn'}">${p.status}</span></div>`).join("");
+      } catch {}
     }
 
     function renderLeaderboard(myPts) {
@@ -752,13 +795,13 @@
     }
 
     function renderCerts(certs) {
-      certListBox.innerHTML = certs.length ? certs.map((c,i) => `<div class="card"><strong>${c.title}</strong><br/><small>Earned ${c.date} • +${c.pts} pts</small><div style="margin-top:10px;"><button class="btn-navy btn-sm" onclick="previewCert(${i})">View / Print Certificate</button></div></div>`).join("") : "<div class='card'>Complete a Quiz or Mission to earn your first certificate.</div>";
+      certListBox.innerHTML = certs.length ? certs.map((c,i) => `<div class="card"><strong>${c.title}</strong><br/><small>ID: <code>${c.certId||"PENDING"}</code> • ${c.date} • +${c.pts} pts</small><div style="margin-top:10px;"><button class="btn-navy btn-sm" onclick="previewCert(${i})">View / Print Certificate</button></div></div>`).join("") : "<div class='card'>Complete a Quiz or Mission to earn your first certificate.</div>";
     }
 
     function previewCert(i) {
       const c = getHubState().certs[i]; if (!c) return;
       certPrintArea.classList.remove("hidden");
-      certPrintArea.innerHTML = `<h3 style="margin:0;color:var(--navy);">VIJAYASTHAMBH YUVA SANGH &amp; FOUNDATION</h3><p style="color:var(--gold);font-weight:800;letter-spacing:2px;margin:4px 0 14px;">CERTIFICATE OF MERIT &amp; PARTICIPATION</p><p>Awarded to</p><h2 style="margin:4px 0;color:var(--teal);">${currentSession?.name || "Member"}</h2><p>for <strong>${c.title}</strong></p><p style="font-size:.85rem;color:var(--muted);">Date: ${c.date} • Impact Points: ${c.pts}</p><button class="btn-navy btn-sm" onclick="window.print()">🖨 Print / Save as PDF</button>`;
+      certPrintArea.innerHTML = `<h3 style="margin:0;color:var(--navy);">VIJAYASTHAMBH YUVA SANGH &amp; FOUNDATION</h3><p style="color:var(--gold);font-weight:800;letter-spacing:2px;margin:4px 0 14px;">CERTIFICATE OF MERIT &amp; PARTICIPATION</p><p>Awarded to</p><h2 style="margin:4px 0;color:var(--teal);">${currentSession?.name || "Member"}</h2><p>for <strong>${c.title}</strong></p><p style="font-size:.85rem;color:var(--muted);">Verify ID: <strong>${c.certId||"-"}</strong> • Date: ${c.date} • Points: ${c.pts}</p><button class="btn-navy btn-sm" onclick="window.print()">🖨 Print / Save as PDF</button>`;
     }
 
     async function memberLogin(wingMode) {
@@ -776,6 +819,7 @@
         dashCertBtn.classList.toggle("hidden", m.status!=="APPROVED");
         dashIdBtn.classList.toggle("hidden", m.status!=="APPROVED");
         renderMemberHub();
+        await syncEngagementHub();
         showPage("member-dashboard");
       } finally { setLoading(false); }
     }
@@ -816,14 +860,7 @@
       } finally { setLoading(false); }
     }
 
-    function logout() {
-      currentSession = null;
-      sessionStorage.removeItem(SESSION_KEY);
-      updateProfileUI();
-      superAdminBox.classList.add("hidden");
-      showPage("home");
-      toast("Logged out.");
-    }
+    function logout() { currentSession = null; sessionStorage.removeItem(SESSION_KEY); updateProfileUI(); superAdminBox.classList.add("hidden"); showPage("home"); toast("Logged out."); }
 
     async function saveInvite() {
       const res = await apiPost({ action:"saveOfficialInvite", actor:currentSession?.email, requesterRole:currentSession?.role, name:offName.value.trim(), email:offEmail.value.trim().toLowerCase(), role:offRole.value, level:offLevel.value, state:offState.value, district:offDistrict.value.trim(), block:offBlock.value.trim(), officeBearer:offBearer.value, position:offBearer.value||offRole.value, tempPassword:offTemp.value.trim() });
@@ -864,16 +901,22 @@
       youthBody.innerHTML = allApps.filter(x=>x.wingType==="YUVA_MEMBER").map(row).join("");
     }
     async function setStatus(ackNo, status) { const r = await apiPost({ action:"updateApplicationStatus", ackNo, status, actor:currentSession?.email, requesterRole:currentSession?.role }); if (r.ok) { toast("Updated: "+status,"ok"); await loadApps(); if (currentSession?.role==="DIRECTOR") await loadDirectorData(); } }
-    async function runVerify() { if (!checkCap("verify","capInVerify")) return; const r = await apiPost({ action:"verifyId", query:verifyInput.value.trim() }); verifyResult.innerHTML = r.ok ? `<span class="pill pill-ok">VERIFIED</span> ${r.record.fullName} (${r.record.memberId||r.record.ackNo})` : `<span class="pill pill-err">NOT FOUND</span>`; }
+    async function runVerify() {
+      if (!checkCap("verify","capInVerify")) return;
+      const q = verifyInput.value.trim();
+      if (/^VY-CERT-/i.test(q)) {
+        const c = await apiPost({ action:"verifyCertificate", certId:q });
+        verifyResult.innerHTML = c.ok ? `<span class="pill pill-ok">CERT VERIFIED</span> <strong>${c.certificate.holderName}</strong> — ${c.certificate.title} (${c.certificate.certId})` : `<span class="pill pill-err">CERT NOT FOUND</span>`;
+        return;
+      }
+      const r = await apiPost({ action:"verifyId", query:q });
+      verifyResult.innerHTML = r.ok ? `<span class="pill pill-ok">VERIFIED</span> ${r.record.fullName} (${r.record.memberId||r.record.ackNo})` : `<span class="pill pill-err">NOT FOUND</span>`;
+    }
 
     (async function init() {
       try {
         const saved = sessionStorage.getItem(SESSION_KEY);
-        if (saved) {
-          currentSession = JSON.parse(saved);
-          updateProfileUI();
-          goMyDashboard();
-        }
+        if (saved) { currentSession = JSON.parse(saved); updateProfileUI(); goMyDashboard(); }
         const s = await apiPost({ action:"getSettings" });
         if (s.signature?.url) { sigPreview.src = s.signature.url; sigPreview.style.display = "block"; }
         if (s.notice?.text) liveNotice.textContent = s.notice.text;
