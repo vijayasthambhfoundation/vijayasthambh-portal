@@ -37,8 +37,153 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
+      overflow-x: hidden;
     }
     h1, h2, h3, .serif { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.02em; }
+
+    /* Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--gold), #f3cf7a, var(--maroon));
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    /* Full-Screen Branded Preloader */
+    #pagePreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(circle at center, #162b49 0%, #0c192c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #pagePreloader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-ring-wrap {
+      position: relative;
+      width: 112px; height: 112px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(200, 150, 46, 0.22);
+      border-top-color: var(--gold);
+      animation: spin 1s linear infinite;
+    }
+    .loader-logo {
+      width: 78px; height: 78px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 0 24px rgba(200,150,46,0.35);
+    }
+    .loader-title { font-family: 'Cinzel', serif; font-size: 1.25rem; letter-spacing: 0.08em; color: var(--gold-soft); margin: 0; }
+    .loader-sub { font-size: 0.85rem; color: #cbd5e1; margin-top: 6px; }
+
+    /* Action Loading Overlay */
+    #actionOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(12, 25, 44, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.2s ease;
+    }
+    #actionOverlay.show { opacity: 1; visibility: visible; }
+    .overlay-card {
+      background: #fff;
+      color: var(--navy);
+      padding: 24px 32px;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      text-align: center;
+    }
+    .spinner-sm {
+      width: 34px; height: 34px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Toast Notifications */
+    #toastContainer {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10001;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+    .toast {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border-left: 5px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: slideIn 0.28s ease;
+    }
+    .toast.success { border-left-color: #22c55e; }
+    .toast.error { border-left-color: #ef4444; }
+    .toast.info { border-left-color: var(--gold); }
+    @keyframes slideIn {
+      from { transform: translateX(110%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* Back to Top Button */
+    #backToTop {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-soft);
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(12,25,44,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0; visibility: hidden;
+      transform: translateY(12px);
+      transition: 0.25s ease;
+      padding: 0;
+    }
+    #backToTop.show { opacity: 1; visibility: visible; transform: translateY(0); }
 
     /* Top Strip */
     .topbar {
@@ -78,7 +223,9 @@
     .brand img {
       width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
       border: 2px solid var(--gold); background: #fff; padding: 2px;
+      transition: transform 0.2s ease;
     }
+    .brand:hover img { transform: scale(1.05); }
     .brand-title { font-size: 1.12rem; font-weight: 800; color: var(--navy); margin: 0; }
     .brand-sub { font-size: 0.77rem; color: var(--muted); margin: 1px 0 0; }
 
@@ -103,6 +250,11 @@
 
     .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 20px 56px; }
     .hidden { display: none !important; }
+    section { animation: fadeUp 0.28s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Hero */
     .hero {
@@ -118,14 +270,14 @@
       background: linear-gradient(125deg, #0b2239 0%, #114357 55%, var(--teal) 100%);
     }
     .hero-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 32px 22px; } }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(200,150,46,0.18); border: 1px solid rgba(200,150,46,0.5);
       color: var(--gold-soft); padding: 5px 12px; border-radius: 999px;
       font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
     }
-    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin: 14px 0 12px; line-height: 1.2; }
+    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); margin: 14px 0 12px; line-height: 1.2; }
     .hero p { color: #e2e8f0; max-width: 640px; margin: 0; font-size: 0.99rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
@@ -155,7 +307,9 @@
       border-radius: 14px;
       padding: 22px;
       box-shadow: 0 2px 10px rgba(12,25,44,0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .card:hover { box-shadow: 0 8px 24px rgba(12,25,44,0.06); }
     .stat-num { font-family: 'Cinzel', serif; font-size: 1.85rem; font-weight: 800; color: var(--navy); margin: 0; }
     .stat-lbl { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 
@@ -174,7 +328,9 @@
       padding: 10px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
       transition: 0.15s ease;
     }
-    button:hover { filter: brightness(0.96); }
+    button:hover { filter: brightness(0.95); transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-teal { background: var(--teal); color: #fff; }
     .btn-ok { background: var(--ok); color: #fff; }
@@ -185,8 +341,29 @@
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
       font-size: 0.92rem; font-family: inherit; background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(200,150,46,0.35); border-color: var(--gold); }
+    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(200,150,46,0.28); border-color: var(--gold); }
+
+    /* Password wrapper with eye toggle */
+    .pwd-wrap { position: relative; }
+    .pwd-wrap input { padding-right: 42px; }
+    .pwd-toggle {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: 0; padding: 6px; cursor: pointer;
+      color: var(--muted); font-size: 0.95rem;
+    }
+    .pwd-toggle:hover { color: var(--navy); transform: translateY(-50%); filter: none; }
+
+    /* File Upload Preview */
+    .upload-preview {
+      margin-top: 8px;
+      width: 72px; height: 72px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      display: none;
+    }
 
     /* Number Captcha Box */
     .captcha-box {
@@ -247,7 +424,7 @@
     .copyright { max-width: 1240px; margin: 26px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
     @media print {
-      .no-print, .topbar, header.site-header, footer { display: none !important; }
+      .no-print, .topbar, header.site-header, footer, #pagePreloader, #actionOverlay, #toastContainer, #backToTop, #scrollProgress { display: none !important; }
       body { background: #fff; }
       .wrap { padding: 0; }
       .doc-sheet { border: 2px solid #000; margin: 0; }
@@ -255,6 +432,33 @@
   </style>
 </head>
 <body>
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
+
+  <!-- Branded Initial Page Preloader -->
+  <div id="pagePreloader">
+    <div class="loader-ring-wrap">
+      <div class="loader-ring"></div>
+      <img class="loader-logo" src="./foundation-logo.png" alt="Loading..." />
+    </div>
+    <p class="loader-title">Vijayasthambh Foundation</p>
+    <p class="loader-sub">Loading Official Portal...</p>
+  </div>
+
+  <!-- Action Loading Overlay -->
+  <div id="actionOverlay">
+    <div class="overlay-card">
+      <div class="spinner-sm"></div>
+      <div id="actionOverlayText" style="font-weight:700;font-size:0.95rem;">Processing, please wait...</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
   <div class="topbar no-print">
     <div>
       <strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370 &nbsp;|&nbsp;
@@ -528,21 +732,43 @@
           </div>
         </div>
 
-        <div class="form-section-title">4. Document Uploads</div>
+        <div class="form-section-title">4. Document Uploads (with Live Preview)</div>
         <div class="grid-2">
-          <div><label>Passport Photo *</label><input id="photoFile" type="file" accept="image/*" required /></div>
-          <div><label>Signature Scan *</label><input id="signFile" type="file" accept="image/*" required /></div>
-          <div><label>Aadhaar Front *</label><input id="aadhaarFrontFile" type="file" accept="image/*" required /></div>
-          <div><label>Aadhaar Back *</label><input id="aadhaarBackFile" type="file" accept="image/*" required /></div>
+          <div>
+            <label>Passport Photo *</label>
+            <input id="photoFile" type="file" accept="image/*" required onchange="previewFile(this,'prevPhoto')" />
+            <img id="prevPhoto" class="upload-preview" alt="Photo Preview" />
+          </div>
+          <div>
+            <label>Signature Scan *</label>
+            <input id="signFile" type="file" accept="image/*" required onchange="previewFile(this,'prevSign')" />
+            <img id="prevSign" class="upload-preview" alt="Sign Preview" />
+          </div>
+          <div>
+            <label>Aadhaar Front *</label>
+            <input id="aadhaarFrontFile" type="file" accept="image/*" required onchange="previewFile(this,'prevAF')" />
+            <img id="prevAF" class="upload-preview" alt="Aadhaar Front Preview" />
+          </div>
+          <div>
+            <label>Aadhaar Back *</label>
+            <input id="aadhaarBackFile" type="file" accept="image/*" required onchange="previewFile(this,'prevAB')" />
+            <img id="prevAB" class="upload-preview" alt="Aadhaar Back Preview" />
+          </div>
         </div>
 
         <div class="form-section-title">5. Account, Email OTP & Number Captcha</div>
         <div class="grid-3">
           <div><label>Email Address *</label><input id="appEmail" type="email" required /></div>
-          <div><label>Portal Password (min 6) *</label><input id="appPassword" type="password" minlength="6" required /></div>
+          <div>
+            <label>Portal Password (min 6) *</label>
+            <div class="pwd-wrap">
+              <input id="appPassword" type="password" minlength="6" required />
+              <button type="button" class="pwd-toggle" onclick="togglePwd('appPassword', this)" title="Show/Hide">👁</button>
+            </div>
+          </div>
           <div><label>Email OTP Verification *</label>
             <div style="display:flex;gap:8px;">
-              <button type="button" class="btn-navy" onclick="sendOtp()">Send OTP</button>
+              <button type="button" id="btnSendOtp" class="btn-navy" onclick="sendOtp()">Send OTP</button>
               <input id="otpInput" placeholder="6-digit OTP" required />
             </div>
           </div>
@@ -568,7 +794,11 @@
       <h2 style="margin-top:0;">Foundation Official & Super Admin Login</h2>
       <p style="color:var(--muted);">Restricted to Vijayasthambh Foundation Super Admin and Foundation Officials.</p>
       <label>Official Email</label><input id="fEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
-      <label>Password</label><input id="fPass" type="password" />
+      <label>Password</label>
+      <div class="pwd-wrap">
+        <input id="fPass" type="password" />
+        <button type="button" class="pwd-toggle" onclick="togglePwd('fPass', this)" title="Show/Hide">👁</button>
+      </div>
       <label>Number Captcha</label>
       <div class="captcha-box">
         <canvas id="capCanvasFLogin" width="138" height="40"></canvas>
@@ -583,7 +813,11 @@
       <h2 style="margin-top:0;">Vijayasthambh Yuva Sangh — Official Login</h2>
       <p style="color:var(--muted);">Restricted exclusively to approved Youth Wing Officials.</p>
       <label>Youth Official Email</label><input id="yEmail" type="email" placeholder="youth.official@example.com" />
-      <label>Password</label><input id="yPass" type="password" />
+      <label>Password</label>
+      <div class="pwd-wrap">
+        <input id="yPass" type="password" />
+        <button type="button" class="pwd-toggle" onclick="togglePwd('yPass', this)" title="Show/Hide">👁</button>
+      </div>
       <label>Number Captcha</label>
       <div class="captcha-box">
         <canvas id="capCanvasYLogin" width="138" height="40"></canvas>
@@ -698,6 +932,57 @@
       getFirestore, collection, doc, setDoc, getDoc, getDocs, updateDoc
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    /* UX Helpers: Preloader, Overlay, Toast, Password Toggle, Preview, Scroll */
+    function showToast(message, type = "info", duration = 4200) {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast " + type;
+      const icon = type === "success" ? "✔" : (type === "error" ? "✖" : "ℹ");
+      el.innerHTML = `<span style="font-weight:800;">${icon}</span><span>${message}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; setTimeout(() => el.remove(), 260); }, duration);
+    }
+
+    function setLoading(show, text = "Processing, please wait...") {
+      const ov = document.getElementById("actionOverlay");
+      document.getElementById("actionOverlayText").textContent = text;
+      ov.classList.toggle("show", show);
+    }
+
+    function hidePreloader() {
+      const p = document.getElementById("pagePreloader");
+      if (p) p.classList.add("fade-out");
+    }
+
+    window.addEventListener("load", () => setTimeout(hidePreloader, 350));
+    setTimeout(hidePreloader, 3500); // Fallback safety
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById("scrollProgress").style.width = scrolled + "%";
+      document.getElementById("backToTop").classList.toggle("show", h.scrollTop > 280);
+    });
+
+    window.togglePwd = (id, btn) => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      const isPwd = inp.type === "password";
+      inp.type = isPwd ? "text" : "password";
+      btn.textContent = isPwd ? "🙈" : "👁";
+    };
+
+    window.previewFile = (input, imgId) => {
+      const img = document.getElementById(imgId);
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => { img.src = e.target.result; img.style.display = "block"; };
+        reader.readAsDataURL(input.files[0]);
+      } else {
+        img.style.display = "none";
+      }
+    };
+
     const FOUNDATION_LOGO = "./foundation-logo.png";
     const YUVA_LOGO = "./yuva-logo.png";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
@@ -789,7 +1074,7 @@
     function validateCaptcha(key, inputId) {
       const val = (document.getElementById(inputId)?.value || "").trim();
       if (!val || val !== captchaStore[key]) {
-        alert("Invalid Number Captcha. Please enter the exact 6-digit number shown.");
+        showToast("Invalid Number Captcha. Please enter the exact 6-digit number shown.", "error");
         refreshCaptcha(key);
         return false;
       }
@@ -876,6 +1161,7 @@
       e.preventDefault();
       if (!validateCaptcha("contact", "capInputContact")) return;
       document.getElementById("contactStatus").textContent = "Inquiry noted. For urgent matters, email vijayasthambhfoundation@gmail.com.";
+      showToast("Inquiry submitted successfully!", "success");
       e.target.reset();
       refreshCaptcha("contact");
     });
@@ -902,10 +1188,14 @@
 
     window.sendOtp = async () => {
       const email = document.getElementById("appEmail").value.trim().toLowerCase();
-      if (!email) return alert("Pehle Email ID dalein.");
+      if (!email) return showToast("Pehle Email ID dalein.", "error");
+      const btn = document.getElementById("btnSendOtp");
       const code = String(Math.floor(100000 + Math.random() * 900000));
       sessionStorage.setItem("otp_" + email, code);
       const expiryTime = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      btn.disabled = true;
+      setLoading(true, "Sending 6-digit OTP to " + email + "...");
       try {
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
           to_email: email,
@@ -913,9 +1203,12 @@
           passcode: code,
           time: expiryTime
         });
-        alert("6-digit OTP aapke email (" + email + ") par bhej diya gaya hai. Spam folder bhi check kar lein.");
+        showToast("6-digit OTP bhej diya gaya hai! Inbox aur Spam folder check karein.", "success", 6000);
       } catch (err) {
-        alert("OTP bhejne mein error aaya: " + (err.text || err.message));
+        showToast("OTP error: " + (err.text || err.message), "error", 6000);
+      } finally {
+        setLoading(false);
+        btn.disabled = false;
       }
     };
 
@@ -927,8 +1220,10 @@
       const email = document.getElementById("appEmail").value.trim().toLowerCase();
       const password = document.getElementById("appPassword").value;
       if (document.getElementById("otpInput").value.trim() !== sessionStorage.getItem("otp_" + email)) {
-        return alert("Invalid Email OTP. Click 'Send OTP' and enter the 6-digit code.");
+        return showToast("Invalid Email OTP. Click 'Send OTP' and enter the 6-digit code.", "error");
       }
+
+      setLoading(true, "Uploading documents & submitting application...");
       try {
         const [photo, sign, aadhaarFront, aadhaarBack] = await Promise.all([
           compressImg(document.getElementById("photoFile").files[0], 360, 0.7),
@@ -972,8 +1267,12 @@
         const sheet = document.getElementById("receiptSheet");
         sheet.classList.remove("hidden");
         sheet.innerHTML = buildReceipt(record) + `<div class="no-print" style="margin-top:14px;"><button class="btn-navy" onclick="window.print()">Print / Save Receipt PDF</button></div>`;
+        showToast("Application submitted! Ack No: " + ackNo, "success", 6000);
+        sheet.scrollIntoView({ behavior: "smooth" });
       } catch (err) {
-        alert("Submission failed: " + err.message);
+        showToast("Submission failed: " + err.message, "error", 6000);
+      } finally {
+        setLoading(false);
       }
     });
 
@@ -1005,39 +1304,68 @@
       requestedPortal = portal;
       const email = document.getElementById(portal === "YOUTH" ? "yEmail" : "fEmail").value.trim().toLowerCase();
       const pass = document.getElementById(portal === "YOUTH" ? "yPass" : "fPass").value;
-      try { await signInWithEmailAndPassword(auth, email, pass); }
-      catch (err) { alert("Login error: " + err.message); refreshCaptcha(capKey); }
+      setLoading(true, "Signing in...");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("Signed in successfully!", "success");
+      } catch (err) {
+        showToast("Login error: " + err.message, "error", 5500);
+        refreshCaptcha(capKey);
+      } finally {
+        setLoading(false);
+      }
     };
 
-    window.logoutUser = () => signOut(auth);
+    window.logoutUser = async () => {
+      setLoading(true, "Logging out...");
+      await signOut(auth);
+      setLoading(false);
+      showToast("Logged out successfully.", "info");
+      showPage("home");
+    };
 
     window.saveInvite = async () => {
       if (currentRole !== "SUPER_ADMIN") return;
       const name = document.getElementById("offName").value.trim();
       const email = document.getElementById("offEmail").value.trim().toLowerCase();
       const role = document.getElementById("offRole").value;
-      if (!name || !email) return alert("Name and email required.");
-      await setDoc(doc(db, "official_invites", email), { name, email, role, createdAt: new Date().toISOString() });
-      alert("Invite saved. Add this user in Firebase Authentication and set role in Firestore users collection.");
+      if (!name || !email) return showToast("Name and email required.", "error");
+      setLoading(true, "Saving official invite...");
+      try {
+        await setDoc(doc(db, "official_invites", email), { name, email, role, createdAt: new Date().toISOString() });
+        showToast("Invite saved for " + email, "success");
+      } finally {
+        setLoading(false);
+      }
     };
 
     window.saveSignature = async (ev) => {
-      if (currentRole !== "SUPER_ADMIN") return;
-      const dataUrl = await compressImg(ev.target.files[0], 320, 0.82);
-      signatureData = dataUrl;
-      localStorage.setItem("vf_sig", dataUrl);
-      await setDoc(doc(db, "settings", "signatory"), { signature: dataUrl, updatedAt: new Date().toISOString() });
-      alert("Authorized Signatory signature saved.");
+      if (currentRole !== "SUPER_ADMIN" || !ev.target.files[0]) return;
+      setLoading(true, "Saving Authorized Signatory signature...");
+      try {
+        const dataUrl = await compressImg(ev.target.files[0], 320, 0.82);
+        signatureData = dataUrl;
+        localStorage.setItem("vf_sig", dataUrl);
+        await setDoc(doc(db, "settings", "signatory"), { signature: dataUrl, updatedAt: new Date().toISOString() });
+        showToast("Authorized Signatory signature saved!", "success");
+      } finally {
+        setLoading(false);
+      }
     };
 
     window.publishNotice = async () => {
       if (currentRole !== "SUPER_ADMIN") return;
       const text = document.getElementById("noticeInput").value.trim();
-      if (!text) return;
-      await setDoc(doc(db, "settings", "notice"), { text, updatedAt: new Date().toISOString() });
-      document.getElementById("liveNoticeBar").textContent = "Notice: " + text;
-      document.getElementById("noticeInput").value = "";
-      alert("Notice published.");
+      if (!text) return showToast("Enter notice text first.", "error");
+      setLoading(true, "Publishing notice...");
+      try {
+        await setDoc(doc(db, "settings", "notice"), { text, updatedAt: new Date().toISOString() });
+        document.getElementById("liveNoticeBar").textContent = "Notice: " + text;
+        document.getElementById("noticeInput").value = "";
+        showToast("Public notice published!", "success");
+      } finally {
+        setLoading(false);
+      }
     };
 
     async function loadQueue() {
@@ -1057,34 +1385,45 @@
       const tbody = document.getElementById("queueBody");
       tbody.innerHTML = "";
 
-      allApps
-        .filter(r => (st === "ALL" || r.status === st) &&
-          (`${r.fullName} ${r.email} ${r.ackNo} ${r.memberId} ${r.district} ${r.state}`.toLowerCase().includes(q)))
-        .forEach(r => {
-          const pill = r.status === "APPROVED" ? "pill-ok" : (r.status === "REJECTED" ? "pill-err" : "pill-warn");
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td><strong>${r.ackNo}</strong><br/><span style="color:var(--muted);">${r.wingType}</span></td>
-            <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}<br/><small>${r.district || ""}, ${r.state || ""} ${r.pin || ""}</small></td>
-            <td><img class="thumb" src="${r.photo}" /><img class="thumb" src="${r.sign}" /><img class="thumb" src="${r.aadhaarFront}" /><img class="thumb" src="${r.aadhaarBack}" /></td>
-            <td><span class="pill ${pill}">${r.status}</span><br/>${r.memberId || ""}</td>
-            <td style="white-space:nowrap;">
-              <button class="btn-ok" onclick="setStatus('${r.id}','APPROVED','${r.wingType}')">Approve</button>
-              <button class="btn-err" onclick="setStatus('${r.id}','REJECTED','${r.wingType}')">Reject</button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
+      const filtered = allApps.filter(r => (st === "ALL" || r.status === st) &&
+        (`${r.fullName} ${r.email} ${r.ackNo} ${r.memberId} ${r.district} ${r.state}`.toLowerCase().includes(q)));
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">No applications found.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(r => {
+        const pill = r.status === "APPROVED" ? "pill-ok" : (r.status === "REJECTED" ? "pill-err" : "pill-warn");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${r.ackNo}</strong><br/><span style="color:var(--muted);">${r.wingType}</span></td>
+          <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}<br/><small>${r.district || ""}, ${r.state || ""} ${r.pin || ""}</small></td>
+          <td><img class="thumb" src="${r.photo}" /><img class="thumb" src="${r.sign}" /><img class="thumb" src="${r.aadhaarFront}" /><img class="thumb" src="${r.aadhaarBack}" /></td>
+          <td><span class="pill ${pill}">${r.status}</span><br/>${r.memberId || ""}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn-ok" onclick="setStatus('${r.id}','APPROVED','${r.wingType}')">Approve</button>
+            <button class="btn-err" onclick="setStatus('${r.id}','REJECTED','${r.wingType}')">Reject</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
     };
 
     window.setStatus = async (id, status, wingType) => {
-      const patch = { status, reviewedBy: currentUser.email, reviewedAt: new Date().toISOString() };
-      if (status === "APPROVED") {
-        const prefix = wingType === "YUVA_MEMBER" ? "VYS-" : (wingType === "FOUNDATION_VOLUNTEER" ? "VF-VOL-" : "VF-MEM-");
-        patch.memberId = prefix + Math.floor(100000 + Math.random() * 900000);
+      setLoading(true, "Updating status...");
+      try {
+        const patch = { status, reviewedBy: currentUser.email, reviewedAt: new Date().toISOString() };
+        if (status === "APPROVED") {
+          const prefix = wingType === "YUVA_MEMBER" ? "VYS-" : (wingType === "FOUNDATION_VOLUNTEER" ? "VF-VOL-" : "VF-MEM-");
+          patch.memberId = prefix + Math.floor(100000 + Math.random() * 900000);
+        }
+        await updateDoc(doc(db, "applications", id), patch);
+        showToast("Status updated to " + status, "success");
+        await loadQueue();
+      } finally {
+        setLoading(false);
       }
-      await updateDoc(doc(db, "applications", id), patch);
-      loadQueue();
     };
 
     window.exportCsv = () => {
@@ -1095,13 +1434,15 @@
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
       a.download = "vijayasthambh-applications.csv";
       a.click();
+      showToast("CSV exported!", "success");
     };
 
     window.runVerify = async () => {
       if (!validateCaptcha("verify", "capInputVerify")) return;
       const val = document.getElementById("verifyInput").value.trim().toUpperCase();
       const box = document.getElementById("verifyResult");
-      if (!val) return;
+      if (!val) return showToast("Enter ID or Ack No.", "error");
+      setLoading(true, "Verifying record...");
       try {
         const snap = await getDocs(collection(db, "applications"));
         let match = null;
@@ -1111,6 +1452,7 @@
         });
         if (!match) {
           box.innerHTML = `<span class="pill pill-err">NOT FOUND</span> No matching public record found.`;
+          showToast("No matching record found.", "error");
           return;
         }
         const org = match.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
@@ -1121,10 +1463,13 @@
             <p><strong>Ack No:</strong> ${match.ackNo} &nbsp;|&nbsp; <strong>Member/Volunteer ID:</strong> ${match.memberId || "Pending"}</p>
           </div>
         `;
+        showToast("Record verified!", "success");
       } catch {
         box.innerHTML = `<span class="pill pill-warn">RESTRICTED</span> Direct public lookup is protected by Firestore privacy rules. Contact officials for verification.`;
+      } finally {
+        setLoading(false);
+        refreshCaptcha("verify");
       }
-      refreshCaptcha("verify");
     };
 
     window.renderDocument = (type) => {
@@ -1160,6 +1505,7 @@
           <div class="no-print" style="margin-top:14px;"><button onclick="window.print()">Print ID Card PDF</button></div>
         `;
       }
+      viewer.scrollIntoView({ behavior: "smooth" });
     };
 
     onAuthStateChanged(auth, async (user) => {
@@ -1169,10 +1515,12 @@
       const btnLogout = document.getElementById("btnLogout");
       const saBox = document.getElementById("superAdminBox");
 
-      const noticeSnap = await getDoc(doc(db, "settings", "notice"));
-      if (noticeSnap.exists()) {
-        document.getElementById("liveNoticeBar").textContent = "Notice: " + noticeSnap.data().text;
-      }
+      try {
+        const noticeSnap = await getDoc(doc(db, "settings", "notice"));
+        if (noticeSnap.exists()) {
+          document.getElementById("liveNoticeBar").textContent = "Notice: " + noticeSnap.data().text;
+        }
+      } catch {}
 
       if (!user) {
         currentRole = "GUEST";
@@ -1196,7 +1544,7 @@
         showPage("admin"); loadQueue();
       } else if (dbRole === "YOUTH_OFFICIAL") {
         if (requestedPortal === "FOUNDATION") {
-          alert("This account belongs to Youth Wing Official. Use Youth Login.");
+          showToast("This account belongs to Youth Wing Official. Use Youth Login.", "error");
           await signOut(auth); return;
         }
         currentRole = "YOUTH_OFFICIAL";
@@ -1206,7 +1554,7 @@
         showPage("admin"); loadQueue();
       } else if (dbRole === "FOUNDATION_OFFICIAL" || dbRole === "OFFICIAL") {
         if (requestedPortal === "YOUTH") {
-          alert("This account belongs to Foundation Official. Use Foundation Login.");
+          showToast("This account belongs to Foundation Official. Use Foundation Login.", "error");
           await signOut(auth); return;
         }
         currentRole = "FOUNDATION_OFFICIAL";
