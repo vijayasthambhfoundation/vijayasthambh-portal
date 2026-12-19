@@ -96,7 +96,7 @@
     <section id="page-youth" class="hidden">
       <div class="hero youth">
         <h1 style="margin:0 0 10px;">Vijayasthambh Yuva Sangh</h1>
-        <p style="margin:0 0 18px;color:#e2e8f0;">Separate Youth Wing portal, login, and dedicated dashboard (`VYS-` IDs).</p>
+        <p style="margin:0 0 18px;color:#e2e8f0;">Separate Youth Wing portal, login, and dedicated dashboard (VYS- IDs).</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Yuva Sangh</button>
           <button onclick="showPage('youth-login')">Youth Official Login</button>
@@ -126,14 +126,14 @@
           <div><label>District *</label><input id="appDistrict" required placeholder="Kokrajhar" /></div>
           <div><label>PIN *</label><input id="appPin" maxlength="6" required /></div>
           <div><label>Address *</label><input id="appAddress" required /></div>
-          <div><label>Aadhaar Number (12 digits) *</label><input id="aadhaarNo" maxlength="12" required /></div>
+          <div><label>National ID / Document No. (12 digits) *</label><input id="aadhaarNo" maxlength="12" required /></div>
         </div>
 
-        <h3 style="margin-top:20px;">Multi-Photo & Multi-Aadhaar Uploads (Max 5 MB each)</h3>
+        <h3 style="margin-top:20px;">Multi-Photo & Multi-Document Uploads (Max 5 MB each)</h3>
         <div class="grid-2">
           <div><label>Passport Photos (multiple) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'photos')" /><div id="galPhotos" class="gallery-strip"></div></div>
           <div><label>Signatures (multiple) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'signs')" /><div id="galSigns" class="gallery-strip"></div></div>
-          <div><label>Aadhaar Front/Back Scans (multiple) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'aadhaars')" /><div id="galAadhaars" class="gallery-strip"></div></div>
+          <div><label>ID Front/Back Scans (multiple) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'aadhaars')" /><div id="galAadhaars" class="gallery-strip"></div></div>
           <div><label>Extra Supporting Photos (multiple)</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'extras')" /><div id="galExtras" class="gallery-strip"></div></div>
         </div>
         <div style="margin-top:16px;"><button type="submit" class="btn-ok">Submit Application</button></div>
@@ -201,7 +201,7 @@
   </main>
 
   <script>
-    const GAS_WEB_APP_URL = "PASTE_YOUR_DEPLOYED_GAS_EXEC_URL_HERE";
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzstDa2h81E1JtSLR3-Dh7nKtgw4TCYrxMtPNWTQUND5-nsjxA3TQ0joMwyozjoe0-h/exec";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const PAGES = ["home","youth","verify","apply","foundation-login","youth-login","setpwd","youth-dashboard","admin"];
@@ -278,7 +278,7 @@
 
     document.getElementById("applyForm").addEventListener("submit", async e => {
       e.preventDefault();
-      if (!buckets.photos.length || !buckets.signs.length || !buckets.aadhaars.length) return toast("Upload at least 1 Photo, Signature & Aadhaar scan.", "err");
+      if (!buckets.photos.length || !buckets.signs.length || !buckets.aadhaars.length) return toast("Upload at least 1 Photo, Signature & ID scan.", "err");
       try {
         toast("Uploading files to Google Drive...");
         const [photos, signs, aadhaars, extras] = await Promise.all([
@@ -363,7 +363,7 @@
       const res = await apiPost({ action:"listApplications", wing:"ALL" });
       if (!res.ok) return;
       allApps = res.applications || [];
-      const row = r => `<tr><td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td><td>${r.fullName}<br/><small>${r.email}</small></td><td>Photos: ${r.photos.length}, Aadhaar: ${r.aadhaars.length}</td><td><span class="pill ${r.status==="APPROVED"?"pill-ok":(r.status==="REJECTED"?"pill-err":"pill-warn")}">${r.status}</span><br/>${r.memberId||""}</td><td><button class="btn-ok btn-sm" onclick="setStatus('${r.ackNo}','APPROVED')">Approve</button><button class="btn-err btn-sm" onclick="setStatus('${r.ackNo}','REJECTED')">Reject</button></td></tr>`;
+      const row = r => `<tr><td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td><td>${r.fullName}<br/><small>${r.email}</small></td><td>Photos: ${r.photos.length}, Scans: ${r.aadhaars.length}</td><td><span class="pill ${r.status==="APPROVED"?"pill-ok":(r.status==="REJECTED"?"pill-err":"pill-warn")}">${r.status}</span><br/>${r.memberId||""}</td><td><button class="btn-ok btn-sm" onclick="setStatus('${r.ackNo}','APPROVED')">Approve</button><button class="btn-err btn-sm" onclick="setStatus('${r.ackNo}','REJECTED')">Reject</button></td></tr>`;
       adminBody.innerHTML = allApps.map(row).join("");
       youthBody.innerHTML = allApps.filter(x=>x.wingType==="YUVA_MEMBER").map(row).join("");
     }
@@ -379,7 +379,6 @@
     }
 
     (async function initSettings() {
-      if (!GAS_WEB_APP_URL.startsWith("http")) return;
       try {
         const s = await apiPost({ action:"getSettings" });
         if (s.signature && s.signature.url) { sigPreview.src = s.signature.url; sigPreview.style.display = "block"; }
