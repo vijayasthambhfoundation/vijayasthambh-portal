@@ -3,1364 +3,389 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vijayasthambh Foundation | Official Institutional Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Vijayasthambh Foundation | Official Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
-    :root {
-      --navy: #0c192c;
-      --navy-2: #162b49;
-      --maroon: #6b1529;
-      --gold: #c8962e;
-      --gold-soft: #f6e7c1;
-      --teal: #0e5d63;
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --ink: #142033;
-      --muted: #5a677d;
-      --line: #e2e8f0;
-      --ok: #137333;
-      --ok-bg: #e6f4ea;
-      --warn: #9a6700;
-      --warn-bg: #fef7e0;
-      --err: #b42318;
-      --err-bg: #fee4e2;
-      --shadow: 0 10px 30px rgba(12, 25, 44, 0.07);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, .serif { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.02em; }
-
-    #scrollProgress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: linear-gradient(90deg, var(--gold), #f3cf7a, var(--maroon));
-      z-index: 9999; transition: width 0.08s linear;
-    }
-
-    #pagePreloader {
-      position: fixed; inset: 0; z-index: 10000;
-      background: radial-gradient(circle at center, #162b49 0%, #0c192c 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-    #pagePreloader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
-    .loader-ring-wrap { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
-    .loader-ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid rgba(200,150,46,0.22); border-top-color: var(--gold); animation: spin 1s linear infinite; }
-    .loader-logo { width: 78px; height: 78px; border-radius: 50%; object-fit: contain; background: #fff; padding: 4px; box-shadow: 0 0 24px rgba(200,150,46,0.35); }
-    .loader-title { font-family: 'Cinzel', serif; font-size: 1.25rem; letter-spacing: 0.08em; color: var(--gold-soft); margin: 0; }
-    .loader-sub { font-size: 0.85rem; color: #cbd5e1; margin-top: 6px; }
-
-    #actionOverlay {
-      position: fixed; inset: 0; z-index: 9998; background: rgba(12,25,44,0.62); backdrop-filter: blur(4px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
-      opacity: 0; visibility: hidden; transition: 0.2s ease;
-    }
-    #actionOverlay.show { opacity: 1; visibility: visible; }
-    .overlay-card {
-      background: #fff; color: var(--navy); padding: 24px 32px; border-radius: 16px;
-      border: 2px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-      display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 240px; text-align: center;
-    }
-    .spinner-sm { width: 34px; height: 34px; border: 4px solid #e2e8f0; border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    #toastContainer { position: fixed; top: 18px; right: 18px; z-index: 10001; display: flex; flex-direction: column; gap: 10px; max-width: 380px; }
-    .toast {
-      background: var(--navy); color: #fff; padding: 13px 16px; border-radius: 10px;
-      border-left: 5px solid var(--gold); box-shadow: 0 10px 25px rgba(0,0,0,0.18);
-      font-size: 0.88rem; font-weight: 500; display: flex; align-items: flex-start; gap: 10px; animation: slideIn 0.28s ease;
-    }
-    .toast.success { border-left-color: #22c55e; }
-    .toast.error { border-left-color: #ef4444; }
-    .toast.info { border-left-color: var(--gold); }
-    @keyframes slideIn { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-
-    #backToTop {
-      position: fixed; bottom: 22px; right: 22px; z-index: 90; width: 44px; height: 44px; border-radius: 50%;
-      background: var(--navy); color: var(--gold-soft); border: 2px solid var(--gold);
-      box-shadow: 0 6px 18px rgba(12,25,44,0.25); display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(12px); transition: 0.25s ease; padding: 0;
-    }
-    #backToTop.show { opacity: 1; visibility: visible; transform: translateY(0); }
-
-    .topbar {
-      background: var(--navy); color: #dbe4f0; font-size: 0.82rem; padding: 7px 20px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(200,150,46,0.35);
-    }
-    .topbar a { color: var(--gold-soft); text-decoration: none; font-weight: 600; }
-
-    header.site-header {
-      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); box-shadow: 0 2px 12px rgba(12,25,44,0.04);
-    }
-    .header-inner { max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .brand img { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; border: 2px solid var(--gold); background: #fff; padding: 2px; transition: transform 0.2s ease; }
-    .brand:hover img { transform: scale(1.05); }
-    .brand-title { font-size: 1.12rem; font-weight: 800; color: var(--navy); margin: 0; }
-    .brand-sub { font-size: 0.77rem; color: var(--muted); margin: 1px 0 0; }
-
-    nav.main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .nav-btn { background: transparent; color: var(--ink); border: 1px solid transparent; border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.18s ease; }
-    .nav-btn:hover { background: #f1f5f9; color: var(--navy); }
-    .nav-btn.active { background: var(--navy); color: #fff; }
-    .nav-btn.youth { background: #e6f4f5; color: var(--teal); border-color: #b7dfe2; }
-    .nav-btn.youth:hover, .nav-btn.youth.active { background: var(--teal); color: #fff; }
-    .nav-btn.primary { background: var(--gold); color: #111; }
-    .nav-btn.danger { background: var(--err); color: #fff; }
-
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 20px 56px; }
-    .hidden { display: none !important; }
-    section { animation: fadeUp 0.28s ease; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    .hero {
-      position: relative; border-radius: 18px;
-      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 55%, var(--maroon) 100%);
-      color: #fff; padding: 46px 36px; box-shadow: var(--shadow); border: 1px solid rgba(200,150,46,0.45);
-    }
-    .hero.youth-theme { background: linear-gradient(125deg, #0b2239 0%, #114357 55%, var(--teal) 100%); }
-    .hero-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero { padding: 32px 22px; } }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,150,46,0.18); border: 1px solid rgba(200,150,46,0.5); color: var(--gold-soft); padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-    .hero h1 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); margin: 14px 0 12px; line-height: 1.2; }
-    .hero p { color: #e2e8f0; max-width: 640px; margin: 0; font-size: 0.99rem; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .hero-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 22px; backdrop-filter: blur(8px); }
-    .hero-card img { width: 82px; height: 82px; object-fit: contain; border-radius: 50%; background: #fff; padding: 6px; border: 3px solid var(--gold); margin-bottom: 12px; }
-
-    .section-head { margin: 38px 0 16px; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; }
-    .section-head h2 { margin: 0; font-size: 1.5rem; color: var(--navy); }
-    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
-
-    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 2px 10px rgba(12,25,44,0.03); }
-    .stat-num { font-family: 'Cinzel', serif; font-size: 1.75rem; font-weight: 800; color: var(--navy); margin: 0; }
-    .stat-lbl { color: var(--muted); font-size: 0.83rem; margin-top: 4px; }
-    .form-section-title { font-family: 'Cinzel', serif; font-size: 1.02rem; color: var(--navy); border-bottom: 2px solid var(--gold); padding-bottom: 6px; margin: 22px 0 10px; }
-
-    button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--gold); color: #111; border: 0; border-radius: 9px; padding: 9px 14px; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: 0.15s ease; }
-    button:hover { filter: brightness(0.95); transform: translateY(-1px); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 7px; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-teal { background: var(--teal); color: #fff; }
-    .btn-ok { background: var(--ok); color: #fff; }
-    .btn-err { background: var(--err); color: #fff; }
-    .btn-ghost { background: #eef2f7; color: var(--navy); }
-
-    label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--navy); margin: 10px 0 4px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 0.92rem; font-family: inherit; background: #fff; }
-    input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(200,150,46,0.28); border-color: var(--gold); }
-
-    .pwd-wrap { position: relative; }
-    .pwd-wrap input { padding-right: 42px; }
-    .pwd-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; padding: 6px; cursor: pointer; color: var(--muted); }
-
-    .upload-preview { margin-top: 8px; width: 72px; height: 72px; border-radius: 8px; object-fit: cover; border: 1.5px solid var(--gold); display: none; }
-    .sig-preview-box {
-      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      background: #fff; border: 1.5px dashed var(--gold); border-radius: 12px; padding: 12px; margin-top: 10px;
-    }
-    .sig-preview-box img { max-height: 62px; max-width: 190px; object-fit: contain; background: #f8fafc; padding: 6px; border-radius: 8px; border: 1px solid var(--line); }
-
-    .captcha-box { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
-    .captcha-box canvas { border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; height: 40px; width: 138px; }
-    .captcha-box input { max-width: 170px; }
-
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .pill-ok { background: var(--ok-bg); color: var(--ok); }
-    .pill-warn { background: var(--warn-bg); color: var(--warn); }
-    .pill-err { background: var(--err-bg); color: var(--err); }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    .tab-btn { background: #eef2f7; color: var(--navy); border-radius: 8px; padding: 8px 14px; font-size: 0.84rem; font-weight: 700; }
-    .tab-btn.active { background: var(--navy); color: #fff; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-    th { background: #f8fafc; color: var(--navy); font-weight: 700; }
-    img.thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); margin-right: 4px; cursor: pointer; }
-
-    .doc-sheet { background: #fff; border: 2px solid var(--navy); border-radius: 12px; padding: 26px; margin-top: 18px; }
-    .doc-head { display: flex; align-items: center; gap: 14px; border-bottom: 2px solid var(--gold); padding-bottom: 14px; margin-bottom: 18px; }
-    .sig-grid { display: flex; justify-content: space-between; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
-    .sig-col { flex: 1; min-width: 180px; text-align: center; border-top: 1px solid #334155; padding-top: 8px; font-size: 0.83rem; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 10002; background: rgba(12,25,44,0.68); backdrop-filter: blur(3px);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-box { background: #fff; border-radius: 16px; max-width: 740px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px; border: 2px solid var(--gold); box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
-
-    footer { background: var(--navy); color: #cbd5e1; padding: 42px 20px 24px; margin-top: 48px; border-top: 4px solid var(--gold); }
-    .footer-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
-    footer h4 { font-family: 'Cinzel', serif; color: #fff; margin: 0 0 10px; font-size: 0.98rem; }
-    footer a { color: #cbd5e1; text-decoration: none; display: block; margin: 5px 0; font-size: 0.87rem; }
-    footer a:hover { color: var(--gold-soft); }
-    .copyright { max-width: 1240px; margin: 26px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-
-    @media print {
-      .no-print, .topbar, header.site-header, footer, #pagePreloader, #actionOverlay, #toastContainer, #backToTop, #scrollProgress, .modal-backdrop { display: none !important; }
-      body { background: #fff; }
-      .wrap { padding: 0; }
-      .doc-sheet { border: 2px solid #000; margin: 0; }
-    }
+    :root { --navy:#0c192c; --navy-2:#162b49; --maroon:#6b1529; --gold:#c8962e; --gold-soft:#f6e7c1; --teal:#0e5d63; --bg:#f6f8fb; --surface:#fff; --ink:#142033; --muted:#5a677d; --line:#e2e8f0; --ok:#137333; --ok-bg:#e6f4ea; --warn:#9a6700; --warn-bg:#fef7e0; --err:#b42318; --err-bg:#fee4e2; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--ink); }
+    h1,h2,h3,.serif { font-family:'Cinzel',serif; }
+    .hidden { display:none!important; }
+    .topbar { background:var(--navy); color:#dbe4f0; font-size:.82rem; padding:7px 20px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-bottom:1px solid rgba(200,150,46,.35); }
+    header { position:sticky; top:0; z-index:40; background:#fff; border-bottom:1px solid var(--line); }
+    .header-inner { max-width:1240px; margin:0 auto; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { display:flex; align-items:center; gap:12px; cursor:pointer; }
+    .brand img { width:48px; height:48px; border-radius:50%; border:2px solid var(--gold); object-fit:contain; background:#fff; }
+    nav { display:flex; flex-wrap:wrap; gap:6px; }
+    .nav-btn { background:transparent; color:var(--ink); border-radius:8px; padding:8px 11px; font-weight:600; font-size:.84rem; cursor:pointer; border:0; }
+    .nav-btn.active { background:var(--navy); color:#fff; }
+    .nav-btn.youth { background:#e6f4f5; color:var(--teal); }
+    .nav-btn.youth.active { background:var(--teal); color:#fff; }
+    .nav-btn.primary { background:var(--gold); color:#111; }
+    .nav-btn.danger { background:var(--err); color:#fff; }
+    .wrap { max-width:1240px; margin:0 auto; padding:24px 20px 56px; }
+    .hero { border-radius:18px; background:linear-gradient(125deg,var(--navy),var(--navy-2) 55%,var(--maroon)); color:#fff; padding:40px 32px; border:1px solid rgba(200,150,46,.45); }
+    .hero.youth { background:linear-gradient(125deg,#0b2239,#114357 55%,var(--teal)); }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    button { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--gold); color:#111; border:0; border-radius:9px; padding:9px 14px; font-weight:700; font-size:.85rem; cursor:pointer; }
+    .btn-sm { padding:5px 9px; font-size:.76rem; }
+    .btn-navy { background:var(--navy); color:#fff; }
+    .btn-teal { background:var(--teal); color:#fff; }
+    .btn-ok { background:var(--ok); color:#fff; }
+    .btn-err { background:var(--err); color:#fff; }
+    .btn-ghost { background:#eef2f7; color:var(--navy); }
+    label { display:block; font-size:.83rem; font-weight:600; color:var(--navy); margin:10px 0 4px; }
+    input,select,textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:.9rem; }
+    .gallery-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .gallery-item { position:relative; width:76px; height:76px; border-radius:8px; overflow:hidden; border:1.5px solid var(--gold); }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; }
+    .gallery-del { position:absolute; top:2px; right:2px; background:rgba(180,35,24,.92); color:#fff; border-radius:50%; width:20px; height:20px; padding:0; font-size:.7rem; }
+    .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.74rem; font-weight:700; }
+    .pill-ok { background:var(--ok-bg); color:var(--ok); }
+    .pill-warn { background:var(--warn-bg); color:var(--warn); }
+    .pill-err { background:var(--err-bg); color:var(--err); }
+    table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    th,td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; }
+    #toastBox { position:fixed; top:16px; right:16px; z-index:9999; display:flex; flex-direction:column; gap:8px; }
+    .toast { background:var(--navy); color:#fff; padding:11px 15px; border-radius:10px; border-left:5px solid var(--gold); font-size:.86rem; }
+    .toast.ok { border-left-color:#22c55e; }
+    .toast.err { border-left-color:#ef4444; }
   </style>
 </head>
 <body>
-  <div id="scrollProgress"></div>
-
-  <div id="pagePreloader">
-    <div class="loader-ring-wrap">
-      <div class="loader-ring"></div>
-      <img class="loader-logo" src="./foundation-logo.png" alt="Loading..." />
-    </div>
-    <p class="loader-title">Vijayasthambh Foundation</p>
-    <p class="loader-sub">Loading Official Portal...</p>
+  <div id="toastBox"></div>
+  <div class="topbar">
+    <div><strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370 | vijayasthambhfoundation@gmail.com</div>
+    <div id="liveNotice">Official Portal • Google Apps Script + Drive Edition</div>
   </div>
-
-  <div id="actionOverlay">
-    <div class="overlay-card">
-      <div class="spinner-sm"></div>
-      <div id="actionOverlayText" style="font-weight:700;font-size:0.95rem;">Processing, please wait...</div>
-    </div>
-  </div>
-
-  <div id="toastContainer"></div>
-  <button id="backToTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-
-  <!-- Detail Modal -->
-  <div id="detailModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;">
-        <h3 id="modalTitle" style="margin:0;">Details</h3>
-        <button class="btn-ghost btn-sm" onclick="closeModal()">✕ Close</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
-  </div>
-
-  <div class="topbar no-print">
-    <div>
-      <strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370 &nbsp;|&nbsp;
-      <a href="mailto:vijayasthambhfoundation@gmail.com">vijayasthambhfoundation@gmail.com</a> &nbsp;|&nbsp;
-      <span>+91 8638773876</span>
-    </div>
-    <div id="liveNoticeBar">Official Portal • Transparent Public Welfare & Youth Action</div>
-  </div>
-
-  <header class="site-header no-print">
+  <header>
     <div class="header-inner">
       <div class="brand" onclick="showPage('home')">
-        <img id="headerLogo" src="./foundation-logo.png" alt="Logo" />
-        <div>
-          <p id="headerTitle" class="brand-title serif">Vijayasthambh Foundation</p>
-          <p id="headerSub" class="brand-sub">Section 8 Public Welfare & Education Portal</p>
-        </div>
+        <img id="hdrLogo" src="./foundation-logo.png" alt="Logo" />
+        <div><div id="hdrTitle" class="serif" style="font-weight:800;color:var(--navy);">Vijayasthambh Foundation</div><div style="font-size:.75rem;color:var(--muted);">Max 5 MB per file • Drive Storage</div></div>
       </div>
-
-      <nav class="main-nav">
+      <nav>
         <button class="nav-btn active" data-nav="home" onclick="showPage('home')">Home</button>
-        <button class="nav-btn" data-nav="verify" onclick="showPage('verify')">Verify ID</button>
         <button class="nav-btn youth" data-nav="youth" onclick="showPage('youth')">Yuva Sangh</button>
+        <button class="nav-btn" data-nav="verify" onclick="showPage('verify')">Verify ID</button>
         <button class="nav-btn" data-nav="foundation-login" onclick="showPage('foundation-login')">Foundation Login</button>
         <button class="nav-btn youth" data-nav="youth-login" onclick="showPage('youth-login')">Youth Login</button>
-        <button id="navMember" class="nav-btn hidden" data-nav="member" onclick="showPage('member')">Dashboard</button>
+        <button id="navYouthDash" class="nav-btn youth hidden" data-nav="youth-dashboard" onclick="showPage('youth-dashboard')">Yuva Dashboard</button>
         <button id="navAdmin" class="nav-btn primary hidden" data-nav="admin" onclick="showPage('admin')">Admin Panel</button>
-        <button id="btnLogout" class="nav-btn danger hidden" onclick="logoutUser()">Logout</button>
+        <button id="btnLogout" class="nav-btn danger hidden" onclick="logout()">Logout</button>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- HOME -->
     <section id="page-home">
       <div class="hero">
-        <div class="hero-grid">
-          <div>
-            <span class="eyebrow">Kokrajhar, Assam • Registered Welfare Initiative</span>
-            <h1>Dignity, Education & Grassroots Transformation</h1>
-            <p>Vijayasthambh Foundation works across education access, preventive health, environmental stewardship, women empowerment, and community relief.</p>
-            <div class="hero-actions">
-              <button class="btn-ok" onclick="openApply('FOUNDATION_MEMBER')">Apply for Membership</button>
-              <button onclick="openApply('FOUNDATION_VOLUNTEER')">Apply for Volunteer</button>
-              <button class="btn-teal" onclick="showPage('youth')">Visit Yuva Sangh Portal →</button>
-              <button class="btn-ghost" onclick="showPage('verify')">Verify Member / ID</button>
-            </div>
-          </div>
-          <div class="hero-card">
-            <img src="./foundation-logo.png" alt="Vijayasthambh Foundation Crest" />
-            <h3 style="margin:0 0 6px;">Institutional Verification</h3>
-            <p style="font-size:0.88rem;color:#e2e8f0;">Every approved member and volunteer receives a unique ID, digital receipt, and verifiable certificate.</p>
-            <div style="margin-top:12px;font-size:0.82rem;color:var(--gold-soft);">Status: <span id="sessionLabel">Guest Visitor</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-4" style="margin-top:22px;">
-        <div class="card"><p class="stat-num">5+</p><p class="stat-lbl">Core Welfare Pillars</p></div>
-        <div class="card"><p class="stat-num">100%</p><p class="stat-lbl">Digital ID & Audit Trail</p></div>
-        <div class="card"><p class="stat-num">2</p><p class="stat-lbl">Independent Wings (Foundation & Youth)</p></div>
-        <div class="card"><p class="stat-num">24/7</p><p class="stat-lbl">Online Verification Portal</p></div>
-      </div>
-
-      <div class="section-head"><div><h2>Core Programs & Focus Areas</h2><p>Structured community interventions designed for measurable local impact.</p></div></div>
-      <div class="grid-3">
-        <div class="card"><h3>Foundational Education</h3><p>Learning support, bridge classes, school kits, and mentorship for underserved children.</p></div>
-        <div class="card"><h3>Health & Sanitation</h3><p>Community screening camps, awareness drives, and maternal-child wellness support.</p></div>
-        <div class="card"><h3>Women & Livelihoods</h3><p>Skill workshops, financial literacy, and self-reliance collectives across rural blocks.</p></div>
-      </div>
-
-      <div class="section-head"><div><h2>Direct Inquiry & Desk</h2><p>Reach our administrative desk in Kokrajhar.</p></div></div>
-      <div class="grid-2">
-        <div class="card">
-          <form id="contactForm">
-            <label>Your Name</label><input id="cName" required />
-            <label>Email or Phone</label><input id="cContact" required />
-            <label>Message</label><textarea id="cMsg" rows="3" required></textarea>
-            <label>Security Verification (Number Captcha)</label>
-            <div class="captcha-box">
-              <canvas id="capCanvasContact" width="138" height="40"></canvas>
-              <button type="button" class="btn-ghost" onclick="refreshCaptcha('contact')">↻</button>
-              <input id="capInputContact" placeholder="Enter 6-digit number" required />
-            </div>
-            <div style="margin-top:12px;"><button type="submit" class="btn-navy">Send Inquiry</button></div>
-          </form>
-          <p id="contactStatus" style="color:var(--ok);font-weight:600;margin-top:10px;"></p>
-        </div>
-        <div class="card">
-          <h3>Governance & Transparency</h3>
-          <p><strong>Registered HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</p>
-          <p><strong>Official Email:</strong> vijayasthambhfoundation@gmail.com</p>
-          <p><strong>Helpline:</strong> +91 8638773876</p>
-          <p style="color:var(--muted);font-size:0.88rem;">Authorized signatory signatures are permanently stored in Firestore until changed or deleted by Super Admin.</p>
+        <h1 style="margin:0 0 10px;">Vijayasthambh Foundation</h1>
+        <p style="margin:0 0 18px;color:#e2e8f0;">Zero-cost portal powered by GitHub Pages + Google Apps Script + Google Sheets + Google Drive (up to 5 MB per file).</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-ok" onclick="openApply('FOUNDATION_MEMBER')">Apply Membership</button>
+          <button class="btn-teal" onclick="showPage('youth')">Yuva Sangh Portal →</button>
+          <button class="btn-ghost" onclick="showPage('verify')">Verify ID</button>
         </div>
       </div>
     </section>
 
-    <!-- YOUTH PAGE -->
     <section id="page-youth" class="hidden">
-      <div class="hero youth-theme">
-        <div class="hero-grid">
-          <div>
-            <span class="eyebrow">Dedicated Youth Wing</span>
-            <h1>Vijayasthambh Yuva Sangh</h1>
-            <p>Independent youth mobilization portal for civic leadership, sports, disaster response, and grassroots volunteering.</p>
-            <div class="hero-actions">
-              <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply for Yuva Sangh Membership</button>
-              <button onclick="showPage('youth-login')">Youth Wing Official Login</button>
-              <button class="btn-ghost" onclick="showPage('home')">← Back to Foundation Home</button>
-            </div>
-          </div>
-          <div class="hero-card">
-            <img src="./yuva-logo.png" alt="Vijayasthambh Yuva Sangh Logo" />
-            <h3 style="margin:0 0 6px;">Youth Wing Desk</h3>
-            <p style="font-size:0.88rem;color:#e2e8f0;">Separate ID series (VYS-XXXX) and dedicated Youth Official review queue.</p>
-          </div>
+      <div class="hero youth">
+        <h1 style="margin:0 0 10px;">Vijayasthambh Yuva Sangh</h1>
+        <p style="margin:0 0 18px;color:#e2e8f0;">Separate Youth Wing portal, login, and dedicated dashboard (`VYS-` IDs).</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Yuva Sangh</button>
+          <button onclick="showPage('youth-login')">Youth Official Login</button>
         </div>
       </div>
     </section>
 
-    <!-- VERIFY ID -->
     <section id="page-verify" class="card hidden">
-      <h2 style="margin-top:0;">Public ID & Certificate Verification</h2>
-      <div style="max-width:560px;">
-        <label>ID / Acknowledgment Number</label>
-        <input id="verifyInput" placeholder="e.g. VF-MEM-123456 or VYS-ACK-..." />
-        <label>Security Verification (Number Captcha)</label>
-        <div class="captcha-box">
-          <canvas id="capCanvasVerify" width="138" height="40"></canvas>
-          <button type="button" class="btn-ghost" onclick="refreshCaptcha('verify')">↻</button>
-          <input id="capInputVerify" placeholder="Enter 6-digit number" />
-        </div>
-        <div style="margin-top:12px;"><button class="btn-navy" onclick="runVerify()">Verify Record</button></div>
-      </div>
-      <div id="verifyResult" style="margin-top:16px;"></div>
+      <h2 style="margin-top:0;">Verify ID / Ack No</h2>
+      <div style="display:flex;gap:8px;max-width:460px;"><input id="verifyInput" placeholder="e.g. VYS-123456 or VF-ACK-..." /><button class="btn-navy" onclick="runVerify()">Verify</button></div>
+      <div id="verifyResult" style="margin-top:14px;"></div>
     </section>
 
-    <!-- APPLICATION FORM -->
     <section id="page-apply" class="card hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div>
-          <h2 id="applyHeading" style="margin:0;">Application Form</h2>
-          <p id="applySub" style="margin:4px 0 0;color:var(--muted);"></p>
-        </div>
-        <button class="btn-ghost" onclick="showPage('home')">Cancel</button>
-      </div>
-
+      <h2 id="applyTitle" style="margin-top:0;">Application Form</h2>
       <form id="applyForm">
         <input type="hidden" id="lockedWing" value="FOUNDATION_MEMBER" />
-        <div class="form-section-title">1. Personal Information</div>
         <div class="grid-3">
           <div><label>Full Name *</label><input id="fullName" required /></div>
-          <div><label>Father's / Guardian's Name *</label><input id="guardianName" required /></div>
-          <div><label>Date of Birth *</label><input id="dob" type="date" required /></div>
+          <div><label>Guardian Name *</label><input id="guardianName" required /></div>
+          <div><label>DOB *</label><input id="dob" type="date" required /></div>
           <div><label>Gender *</label><select id="gender" required><option value="">-- Select --</option><option>Male</option><option>Female</option><option>Other</option></select></div>
-          <div><label>Blood Group</label><select id="bloodGroup"><option value="">-- Select --</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
-          <div><label>Highest Qualification *</label><select id="qualification" required><option value="">-- Select --</option><option>Below 10th</option><option>10th Pass (HSLC)</option><option>12th Pass (HS)</option><option>Graduate</option><option>Post Graduate</option><option>Doctorate / Other</option></select></div>
-          <div><label>Occupation *</label><input id="occupation" required /></div>
-          <div><label>Phone Number *</label><input id="appPhone" required /></div>
-          <div><label>Emergency Contact Number *</label><input id="emergencyPhone" required /></div>
+          <div><label>Blood Group</label><select id="bloodGroup"><option value="">-- Select --</option><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select></div>
+          <div><label>Phone *</label><input id="appPhone" required /></div>
+          <div><label>Email *</label><input id="appEmail" type="email" required /></div>
+          <div><label>State *</label><input id="appState" required value="Assam" /></div>
+          <div><label>District *</label><input id="appDistrict" required placeholder="Kokrajhar" /></div>
+          <div><label>PIN *</label><input id="appPin" maxlength="6" required /></div>
+          <div><label>Address *</label><input id="appAddress" required /></div>
+          <div><label>Aadhaar Number (12 digits) *</label><input id="aadhaarNo" maxlength="12" required /></div>
         </div>
 
-        <div class="form-section-title">2. Address & Location (State → District)</div>
-        <div class="grid-3">
-          <div><label>State / UT *</label><select id="appState" required onchange="populateDistricts()"><option value="">-- Select State --</option></select></div>
-          <div><label>District *</label><select id="appDistrict" required><option value="">-- Select State First --</option></select></div>
-          <div><label>PIN Code *</label><input id="appPin" pattern="[0-9]{6}" maxlength="6" required /></div>
-        </div>
+        <h3 style="margin-top:20px;">Multi-Photo & Multi-Aadhaar Uploads (Max 5 MB each)</h3>
         <div class="grid-2">
-          <div><label>Village / Town / Street Address *</label><input id="appAddress" required /></div>
-          <div><label>Aadhaar Number (12 digits) *</label><input id="aadhaarNo" pattern="[0-9]{12}" maxlength="12" required /></div>
+          <div><label>Passport Photos (multiple) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'photos')" /><div id="galPhotos" class="gallery-strip"></div></div>
+          <div><label>Signatures (multiple) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'signs')" /><div id="galSigns" class="gallery-strip"></div></div>
+          <div><label>Aadhaar Front/Back Scans (multiple) *</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'aadhaars')" /><div id="galAadhaars" class="gallery-strip"></div></div>
+          <div><label>Extra Supporting Photos (multiple)</label><input type="file" accept="image/*" multiple onchange="queueFiles(event,'extras')" /><div id="galExtras" class="gallery-strip"></div></div>
         </div>
-
-        <div id="volunteerExtraSection" class="hidden">
-          <div class="form-section-title">3. Volunteer Preferences</div>
-          <div class="grid-3">
-            <div><label>Preferred Area *</label><select id="volArea"><option value="">-- Select --</option><option>Education & Teaching</option><option>Health & Medical Camps</option><option>Environment & Plantation</option><option>Women Empowerment</option><option>Disaster & Flood Relief</option><option>Social Media / IT / Documentation</option></select></div>
-            <div><label>Availability *</label><select id="volAvail"><option value="">-- Select --</option><option>Weekends Only</option><option>Weekdays (Part-time)</option><option>Full-time</option><option>Campaign / Event Basis</option></select></div>
-            <div><label>Prior Experience</label><input id="volExp" /></div>
-          </div>
-        </div>
-
-        <div id="memberExtraSection">
-          <div class="form-section-title">3. Membership Category</div>
-          <div class="grid-2">
-            <div><label>Membership Type *</label><select id="memCategory"><option>General Member</option><option>Active Member</option><option>Youth Member</option><option>Life Member</option></select></div>
-            <div><label>Why do you want to join? *</label><input id="joinReason" /></div>
-          </div>
-        </div>
-
-        <div class="form-section-title">4. Document Uploads</div>
-        <div class="grid-2">
-          <div><label>Passport Photo *</label><input id="photoFile" type="file" accept="image/*" required onchange="previewFile(this,'prevPhoto')" /><img id="prevPhoto" class="upload-preview" /></div>
-          <div><label>Signature Scan *</label><input id="signFile" type="file" accept="image/*" required onchange="previewFile(this,'prevSign')" /><img id="prevSign" class="upload-preview" /></div>
-          <div><label>Aadhaar Front *</label><input id="aadhaarFrontFile" type="file" accept="image/*" required onchange="previewFile(this,'prevAF')" /><img id="prevAF" class="upload-preview" /></div>
-          <div><label>Aadhaar Back *</label><input id="aadhaarBackFile" type="file" accept="image/*" required onchange="previewFile(this,'prevAB')" /><img id="prevAB" class="upload-preview" /></div>
-        </div>
-
-        <div class="form-section-title">5. Account, Email OTP & Number Captcha</div>
-        <div class="grid-3">
-          <div><label>Email Address *</label><input id="appEmail" type="email" required /></div>
-          <div><label>Portal Password (min 6) *</label><div class="pwd-wrap"><input id="appPassword" type="password" minlength="6" required /><button type="button" class="pwd-toggle" onclick="togglePwd('appPassword',this)">👁</button></div></div>
-          <div><label>Email OTP Verification *</label><div style="display:flex;gap:8px;"><button type="button" id="btnSendOtp" class="btn-navy" onclick="sendOtp('apply')">Send OTP</button><input id="otpInput" placeholder="6-digit OTP" required /></div></div>
-        </div>
-
-        <label>Security Verification (Number Captcha) *</label>
-        <div class="captcha-box">
-          <canvas id="capCanvasApply" width="138" height="40"></canvas>
-          <button type="button" class="btn-ghost" onclick="refreshCaptcha('apply')">↻</button>
-          <input id="capInputApply" placeholder="Enter 6-digit number" required />
-        </div>
-
-        <div style="margin-top:20px;"><button type="submit" class="btn-ok">Submit Application & Generate Receipt</button></div>
+        <div style="margin-top:16px;"><button type="submit" class="btn-ok">Submit Application</button></div>
       </form>
-      <div id="receiptSheet" class="doc-sheet hidden"></div>
+      <div id="applyOutput" style="margin-top:14px;"></div>
     </section>
 
-    <!-- FOUNDATION OFFICIAL LOGIN + SET NEW PASSWORD -->
-    <section id="page-foundation-login" class="card hidden" style="max-width:580px;">
-      <h2 style="margin-top:0;">Foundation Official & Super Admin Login</h2>
-      <div class="tabs">
-        <button class="tab-btn active" id="tabFSignIn" onclick="switchOfficialTab('F','signin')">Sign In</button>
-        <button class="tab-btn" id="tabFSetPwd" onclick="switchOfficialTab('F','setpwd')">Set New Password (Temp ID + OTP)</button>
-      </div>
-
-      <div id="fSignInBox">
-        <label>Official Email</label><input id="fEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
-        <label>Password</label><div class="pwd-wrap"><input id="fPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('fPass',this)">👁</button></div>
-        <label>Number Captcha</label>
-        <div class="captcha-box">
-          <canvas id="capCanvasFLogin" width="138" height="40"></canvas>
-          <button type="button" class="btn-ghost" onclick="refreshCaptcha('fLogin')">↻</button>
-          <input id="capInputFLogin" placeholder="Enter 6-digit number" />
-        </div>
-        <div style="margin-top:16px;"><button class="btn-navy" onclick="loginPortal('FOUNDATION')">Sign In to Foundation Panel</button></div>
-      </div>
-
-      <div id="fSetPwdBox" class="hidden">
-        <p style="font-size:0.86rem;color:var(--muted);">Wahi registered Email dalein jisse Super Admin ne aapka official ID banaya hai. Alag email accept nahi hoga.</p>
-        <label>Registered Official Email *</label><input id="setEmailF" type="email" />
-        <label>Temporary Password (given by Super Admin) *</label><div class="pwd-wrap"><input id="setTempF" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('setTempF',this)">👁</button></div>
-        <label>Email OTP Verification *</label>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn-navy" onclick="sendOfficialSetOtp('F')">Send OTP</button>
-          <input id="setOtpF" placeholder="6-digit OTP" />
-        </div>
-        <label>New Password (min 6) *</label><div class="pwd-wrap"><input id="setNewF" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setNewF',this)">👁</button></div>
-        <div style="margin-top:16px;"><button class="btn-ok" onclick="completeOfficialSetPassword('FOUNDATION')">Verify & Set New Password</button></div>
+    <section id="page-foundation-login" class="card hidden" style="max-width:540px;">
+      <h2 style="margin-top:0;">Foundation Official / Super Admin Login</h2>
+      <label>Email</label><input id="fEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
+      <label>Password</label><input id="fPass" type="password" />
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-navy" onclick="officialLogin('FOUNDATION')">Sign In</button>
+        <button class="btn-ghost" onclick="openSetPwd('FOUNDATION')">Set New Password (Temp + OTP)</button>
       </div>
     </section>
 
-    <!-- YOUTH OFFICIAL LOGIN + SET NEW PASSWORD -->
-    <section id="page-youth-login" class="card hidden" style="max-width:580px;">
-      <h2 style="margin-top:0;">Vijayasthambh Yuva Sangh — Official Login</h2>
-      <div class="tabs">
-        <button class="tab-btn active" id="tabYSignIn" onclick="switchOfficialTab('Y','signin')">Sign In</button>
-        <button class="tab-btn" id="tabYSetPwd" onclick="switchOfficialTab('Y','setpwd')">Set New Password (Temp ID + OTP)</button>
-      </div>
-
-      <div id="ySignInBox">
-        <label>Youth Official Email</label><input id="yEmail" type="email" placeholder="youth.official@example.com" />
-        <label>Password</label><div class="pwd-wrap"><input id="yPass" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('yPass',this)">👁</button></div>
-        <label>Number Captcha</label>
-        <div class="captcha-box">
-          <canvas id="capCanvasYLogin" width="138" height="40"></canvas>
-          <button type="button" class="btn-ghost" onclick="refreshCaptcha('yLogin')">↻</button>
-          <input id="capInputYLogin" placeholder="Enter 6-digit number" />
-        </div>
-        <div style="margin-top:16px;"><button class="btn-teal" onclick="loginPortal('YOUTH')">Sign In to Youth Wing Panel</button></div>
-      </div>
-
-      <div id="ySetPwdBox" class="hidden">
-        <p style="font-size:0.86rem;color:var(--muted);">Wahi registered Youth Official Email dalein jo Super Admin ne assign kiya hai.</p>
-        <label>Registered Official Email *</label><input id="setEmailY" type="email" />
-        <label>Temporary Password (given by Super Admin) *</label><div class="pwd-wrap"><input id="setTempY" type="password" /><button type="button" class="pwd-toggle" onclick="togglePwd('setTempY',this)">👁</button></div>
-        <label>Email OTP Verification *</label>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn-teal" onclick="sendOfficialSetOtp('Y')">Send OTP</button>
-          <input id="setOtpY" placeholder="6-digit OTP" />
-        </div>
-        <label>New Password (min 6) *</label><div class="pwd-wrap"><input id="setNewY" type="password" minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('setNewY',this)">👁</button></div>
-        <div style="margin-top:16px;"><button class="btn-ok" onclick="completeOfficialSetPassword('YOUTH')">Verify & Set New Password</button></div>
+    <section id="page-youth-login" class="card hidden" style="max-width:540px;">
+      <h2 style="margin-top:0;">Yuva Sangh Official Login</h2>
+      <label>Youth Official Email</label><input id="yEmail" type="email" />
+      <label>Password</label><input id="yPass" type="password" />
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-teal" onclick="officialLogin('YOUTH')">Sign In to Yuva Dashboard</button>
+        <button class="btn-ghost" onclick="openSetPwd('YOUTH')">Set New Password (Temp + OTP)</button>
       </div>
     </section>
 
-    <!-- MEMBER DASHBOARD -->
-    <section id="page-member" class="card hidden">
-      <h2 style="margin-top:0;">Applicant & Member Dashboard</h2>
-      <div id="memberSummary"></div>
-      <div class="no-print" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn-navy" onclick="renderDocument('receipt')">Acknowledgment Receipt PDF</button>
-        <button id="btnCert" class="btn-ok hidden" onclick="renderDocument('certificate')">Certificate PDF</button>
-        <button id="btnId" class="hidden" onclick="renderDocument('idcard')">ID Card PDF</button>
-      </div>
-      <div id="docViewer" class="doc-sheet hidden"></div>
+    <section id="page-setpwd" class="card hidden" style="max-width:540px;">
+      <h2 id="setPwdTitle" style="margin-top:0;">Set New Password</h2>
+      <input type="hidden" id="setPwdPortal" value="FOUNDATION" />
+      <label>Registered Official Email</label><input id="setEmail" type="email" />
+      <label>Temporary Password</label><input id="setTemp" type="password" />
+      <label>Email OTP</label><div style="display:flex;gap:8px;"><button type="button" class="btn-navy" onclick="sendSetOtp()">Send OTP</button><input id="setOtp" placeholder="6-digit OTP" /></div>
+      <label>New Password (min 6)</label><input id="setNew" type="password" minlength="6" />
+      <div style="margin-top:14px;"><button class="btn-ok" onclick="submitSetPwd()">Save New Password</button></div>
     </section>
 
-    <!-- ADMIN / OFFICIAL PANEL -->
-    <section id="page-admin" class="hidden">
-      <div class="card">
-        <h2 id="adminTitle" style="margin-top:0;">Control Panel</h2>
+    <section id="page-youth-dashboard" class="card hidden">
+      <h2 style="margin-top:0;color:var(--teal);">Yuva Sangh Dedicated Dashboard</h2>
+      <div style="overflow-x:auto;"><table><thead><tr><th>Ack</th><th>Applicant</th><th>Media</th><th>Status & ID</th><th>Actions</th></tr></thead><tbody id="youthBody"></tbody></table></div>
+    </section>
 
-        <!-- KPI Summary -->
-        <div class="grid-5" style="margin-bottom:18px;">
-          <div class="card" style="padding:14px;"><p class="stat-num" id="kpiTotal">0</p><p class="stat-lbl">Total Applications</p></div>
-          <div class="card" style="padding:14px;"><p class="stat-num" id="kpiPending">0</p><p class="stat-lbl">Pending Review</p></div>
-          <div class="card" style="padding:14px;"><p class="stat-num" id="kpiApproved">0</p><p class="stat-lbl">Approved</p></div>
-          <div class="card" style="padding:14px;"><p class="stat-num" id="kpiRejected">0</p><p class="stat-lbl">Rejected</p></div>
-          <div class="card" style="padding:14px;"><p class="stat-num" id="kpiYouth">0</p><p class="stat-lbl">Youth Wing</p></div>
+    <section id="page-admin" class="card hidden">
+      <h2 style="margin-top:0;">Super Admin / Foundation Panel</h2>
+      <div id="superAdminBox" class="card hidden" style="background:#f8fafc;">
+        <h3 style="margin-top:0;">Invite Official</h3>
+        <div class="grid-4">
+          <input id="offName" placeholder="Name" />
+          <input id="offPos" placeholder="Position" />
+          <input id="offEmail" type="email" placeholder="Email" />
+          <select id="offRole"><option value="FOUNDATION_OFFICIAL">FOUNDATION_OFFICIAL</option><option value="YOUTH_OFFICIAL">YOUTH_OFFICIAL</option></select>
         </div>
-
-        <!-- SUPER ADMIN SUITE -->
-        <div id="superAdminBox" class="card hidden" style="background:#f8fafc;margin-bottom:22px;">
-          <h3 style="margin-top:0;">Super Admin Command Center</h3>
-
-          <div class="tabs">
-            <button class="tab-btn active" id="admTabOfficials" onclick="switchAdminTab('officials')">Officials & Temp Credentials</button>
-            <button class="tab-btn" id="admTabBranding" onclick="switchAdminTab('branding')">Permanent Signature & Notice</button>
-            <button class="tab-btn" id="admTabAudit" onclick="switchAdminTab('audit')">Audit Logs</button>
-          </div>
-
-          <!-- Officials Tab -->
-          <div id="admPaneOfficials">
-            <div class="grid-4">
-              <div><label>Official Name *</label><input id="offName" placeholder="e.g. Rahul Das" /></div>
-              <div><label>Position / Designation *</label><input id="offPosition" placeholder="e.g. District Coordinator" /></div>
-              <div><label>Official Email *</label><input id="offEmail" type="email" placeholder="official@domain.com" /></div>
-              <div><label>Wing Role *</label>
-                <select id="offRole">
-                  <option value="FOUNDATION_OFFICIAL">Foundation Official</option>
-                  <option value="YOUTH_OFFICIAL">Youth Wing Official</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid-2" style="margin-top:8px;">
-              <div><label>Temporary Password (min 6) *</label><input id="offTempPass" type="text" placeholder="e.g. Temp@2026" /></div>
-              <div style="display:flex;align-items:flex-end;"><button class="btn-navy" style="width:100%;" onclick="saveInvite()">Create / Save Official Invite</button></div>
-            </div>
-
-            <div style="overflow-x:auto;margin-top:16px;">
-              <table>
-                <thead><tr><th>Name & Position</th><th>Email</th><th>Wing</th><th>Password Status</th><th>Action</th></tr></thead>
-                <tbody id="officialsBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Branding & Permanent Signature Tab -->
-          <div id="admPaneBranding" class="hidden">
-            <div class="grid-2">
-              <div class="card" style="padding:16px;">
-                <h4 style="margin:0 0 6px;">Authorized Signatory Signature (Permanent)</h4>
-                <p style="font-size:0.82rem;color:var(--muted);margin:0 0 10px;">Ek baar save hone ke baad reload/logout par change nahi hoga — sirf aap badal ya delete kar sakte hain.</p>
-                <input type="file" accept="image/*" onchange="saveSignature(event)" />
-                <div class="sig-preview-box">
-                  <img id="adminSigPreview" src="" alt="No Signature Saved" style="display:none;" />
-                  <div id="adminSigMeta" style="font-size:0.83rem;color:var(--muted);">No permanent signature saved yet.</div>
-                  <button type="button" id="btnDeleteSig" class="btn-err btn-sm hidden" onclick="deleteSignature()">Delete Signature</button>
-                </div>
-              </div>
-              <div class="card" style="padding:16px;">
-                <h4 style="margin:0 0 6px;">Public Notice Banner</h4>
-                <label>Announcement Text</label>
-                <div style="display:flex;gap:8px;">
-                  <input id="noticeInput" placeholder="New announcement text..." />
-                  <button class="btn-ok" onclick="publishNotice()">Publish</button>
-                </div>
-                <div style="margin-top:12px;">
-                  <label>Maintenance Mode</label>
-                  <button type="button" class="btn-ghost btn-sm" onclick="toggleMaintenance()">Toggle Application Freeze</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Audit Tab -->
-          <div id="admPaneAudit" class="hidden">
-            <div style="overflow-x:auto;">
-              <table>
-                <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
-                <tbody id="auditBody"></tbody>
-              </table>
-            </div>
-          </div>
+        <div style="display:flex;gap:8px;margin-top:8px;"><input id="offTemp" placeholder="Temp Password (min 6)" /><button class="btn-navy" onclick="saveInvite()">Save Invite</button></div>
+        <h3 style="margin-top:18px;">Permanent Authorized Signatory Signature</h3>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input type="file" accept="image/*" onchange="uploadPermanentSig(event)" style="max-width:300px;" />
+          <img id="sigPreview" style="height:44px;display:none;border:1px solid var(--gold);border-radius:6px;padding:3px;" />
+          <button class="btn-err btn-sm" onclick="deletePermanentSig()">Delete Signature</button>
         </div>
-
-        <!-- Applications Queue -->
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="searchApps" placeholder="Search name, email, ID..." oninput="renderQueueTable()" style="width:240px;" />
-            <select id="filterStatus" onchange="renderQueueTable()" style="width:170px;">
-              <option value="ALL">All Statuses</option>
-              <option value="PENDING_APPROVAL">Pending</option>
-              <option value="APPROVED">Approved</option>
-              <option value="REJECTED">Rejected</option>
-            </select>
-          </div>
-          <button class="btn-ghost" onclick="exportCsv()">Export CSV</button>
-        </div>
-
-        <div style="overflow-x:auto;">
-          <table>
-            <thead><tr><th>Ack / Wing</th><th>Applicant & Location</th><th>Documents</th><th>Status & ID</th><th>Actions</th></tr></thead>
-            <tbody id="queueBody"></tbody>
-          </table>
-        </div>
+        <h3 style="margin-top:18px;">Public Notice</h3>
+        <div style="display:flex;gap:8px;"><input id="noticeInp" placeholder="Notice text..." /><button class="btn-ok" onclick="saveNotice()">Publish</button></div>
       </div>
+      <div style="overflow-x:auto;"><table><thead><tr><th>Ack / Wing</th><th>Applicant</th><th>Media</th><th>Status & ID</th><th>Actions</th></tr></thead><tbody id="adminBody"></tbody></table></div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <div><h4>Vijayasthambh Foundation</h4><p style="font-size:0.87rem;">Anthaibari, Kokrajhar, Assam - 783370<br/>vijayasthambhfoundation@gmail.com<br/>+91 8638773876</p></div>
-      <div><h4>Portals</h4><a href="#" onclick="showPage('home');return false;">Foundation Home</a><a href="#" onclick="showPage('youth');return false;">Vijayasthambh Yuva Sangh</a><a href="#" onclick="showPage('verify');return false;">Verify ID / Certificate</a></div>
-      <div><h4>Official Access</h4><a href="#" onclick="showPage('foundation-login');return false;">Foundation Official Login</a><a href="#" onclick="showPage('youth-login');return false;">Youth Wing Official Login</a></div>
-    </div>
-    <div class="copyright"><span>© <span id="yr"></span> Vijayasthambh Foundation. All rights reserved.</span><span>Institutional Portal Edition</span></div>
-  </footer>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-      signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore, collection, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, addDoc, query, orderBy, limit
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    function showToast(message, type = "info", duration = 4200) {
-      const box = document.getElementById("toastContainer");
-      const el = document.createElement("div");
-      el.className = "toast " + type;
-      const icon = type === "success" ? "✔" : (type === "error" ? "✖" : "ℹ");
-      el.innerHTML = `<span style="font-weight:800;">${icon}</span><span>${message}</span>`;
-      box.appendChild(el);
-      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; setTimeout(() => el.remove(), 260); }, duration);
-    }
-    function setLoading(show, text = "Processing, please wait...") {
-      document.getElementById("actionOverlayText").textContent = text;
-      document.getElementById("actionOverlay").classList.toggle("show", show);
-    }
-    function hidePreloader() { document.getElementById("pagePreloader")?.classList.add("fade-out"); }
-    window.addEventListener("load", () => setTimeout(hidePreloader, 300));
-    setTimeout(hidePreloader, 3500);
-
-    window.addEventListener("scroll", () => {
-      const h = document.documentElement;
-      document.getElementById("scrollProgress").style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100) + "%";
-      document.getElementById("backToTop").classList.toggle("show", h.scrollTop > 280);
-    });
-
-    window.togglePwd = (id, btn) => {
-      const inp = document.getElementById(id);
-      const isPwd = inp.type === "password";
-      inp.type = isPwd ? "text" : "password";
-      btn.textContent = isPwd ? "🙈" : "👁";
-    };
-    window.previewFile = (input, imgId) => {
-      const img = document.getElementById(imgId);
-      if (input.files && input.files[0]) {
-        const r = new FileReader();
-        r.onload = e => { img.src = e.target.result; img.style.display = "block"; };
-        r.readAsDataURL(input.files[0]);
-      }
-    };
-
-    window.openModal = (title, html) => {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = html;
-      document.getElementById("detailModal").classList.remove("hidden");
-    };
-    window.closeModal = () => document.getElementById("detailModal").classList.add("hidden");
-
-    const FOUNDATION_LOGO = "./foundation-logo.png";
-    const YUVA_LOGO = "./yuva-logo.png";
+  <script>
+    const GAS_WEB_APP_URL = "PASTE_YOUR_DEPLOYED_GAS_EXEC_URL_HERE";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+    const PAGES = ["home","youth","verify","apply","foundation-login","youth-login","setpwd","youth-dashboard","admin"];
+    let currentActor = null, allApps = [];
+    const buckets = { photos:[], signs:[], aadhaars:[], extras:[] };
 
-    const EMAILJS_PUBLIC_KEY = "ln_grR0cMc5x8hZ5-";
-    const EMAILJS_SERVICE_ID = "service_6wgda5g";
-    const EMAILJS_TEMPLATE_ID = "template_ju2jm1v";
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-
-    const INDIA_STATES_DISTRICTS = {
-      "Assam": ["Baksa","Barpeta","Biswanath","Bongaigaon","Cachar","Charaideo","Chirang","Darrang","Dhemaji","Dhubri","Dibrugarh","Dima Hasao","Goalpara","Golaghat","Hailakandi","Hojai","Jorhat","Kamrup","Kamrup Metropolitan","Karbi Anglong","Karimganj","Kokrajhar","Lakhimpur","Majuli","Morigaon","Nagaon","Nalbari","Sivasagar","Sonitpur","South Salmara-Mankachar","Tamulpur","Tinsukia","Udalguri","West Karbi Anglong"],
-      "Arunachal Pradesh": ["Itanagar","Tawang","West Kameng","East Siang","Papum Pare","Lower Subansiri"],
-      "Bihar": ["Patna","Gaya","Muzaffarpur","Bhagalpur","Darbhanga","Purnia"],
-      "Delhi (NCT)": ["Central Delhi","East Delhi","New Delhi","North Delhi","South Delhi","West Delhi"],
-      "Gujarat": ["Ahmedabad","Surat","Vadodara","Rajkot","Gandhinagar"],
-      "Karnataka": ["Bengaluru Urban","Mysuru","Mangaluru","Hubballi-Dharwad","Belagavi"],
-      "Maharashtra": ["Mumbai","Pune","Nagpur","Thane","Nashik","Chhatrapati Sambhajinagar"],
-      "Manipur": ["Imphal East","Imphal West","Bishnupur","Churachandpur","Thoubal"],
-      "Meghalaya": ["East Khasi Hills","West Garo Hills","East Garo Hills","Ri-Bhoi","West Jaintia Hills"],
-      "Mizoram": ["Aizawl","Lunglei","Champhai","Kolasib"],
-      "Nagaland": ["Kohima","Dimapur","Mokokchung","Wokha","Mon"],
-      "Odisha": ["Khordha (Bhubaneswar)","Cuttack","Puri","Sambalpur","Ganjam"],
-      "Rajasthan": ["Jaipur","Jodhpur","Udaipur","Kota","Ajmer"],
-      "Sikkim": ["Gangtok","Gyalshing","Mangan","Namchi"],
-      "Tamil Nadu": ["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem"],
-      "Tripura": ["West Tripura","Gomati","South Tripura","North Tripura","Dhalai"],
-      "Uttar Pradesh": ["Lucknow","Varanasi","Prayagraj","Kanpur Nagar","Agra","Noida (Gautam Buddha Nagar)"],
-      "West Bengal": ["Alipurduar","Cooch Behar","Darjeeling","Jalpaiguri","Kolkata","Siliguri","North 24 Parganas"]
-    };
-    const stateSel = document.getElementById("appState");
-    Object.keys(INDIA_STATES_DISTRICTS).sort().forEach(st => { const o = document.createElement("option"); o.value = st; o.textContent = st; stateSel.appendChild(o); });
-    window.populateDistricts = () => {
-      const st = document.getElementById("appState").value;
-      const dSel = document.getElementById("appDistrict");
-      dSel.innerHTML = `<option value="">-- Select District --</option>`;
-      (INDIA_STATES_DISTRICTS[st] || []).forEach(d => { const o = document.createElement("option"); o.value = d; o.textContent = d; dSel.appendChild(o); });
-    };
-
-    const captchaStore = {};
-    const captchaCanvasMap = { contact:"capCanvasContact", verify:"capCanvasVerify", apply:"capCanvasApply", fLogin:"capCanvasFLogin", yLogin:"capCanvasYLogin" };
-    window.refreshCaptcha = (key) => {
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      captchaStore[key] = code;
-      const c = document.getElementById(captchaCanvasMap[key]);
-      if (!c) return;
-      const ctx = c.getContext("2d");
-      ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle="#f1f5f9"; ctx.fillRect(0,0,c.width,c.height);
-      for (let i=0;i<6;i++){ ctx.strokeStyle=i%2?"#c8962e":"#94a3b8"; ctx.beginPath(); ctx.moveTo(Math.random()*138,Math.random()*40); ctx.lineTo(Math.random()*138,Math.random()*40); ctx.stroke(); }
-      ctx.font="bold 22px 'Cinzel',monospace"; ctx.fillStyle="#0c192c"; ctx.textBaseline="middle";
-      for (let i=0;i<code.length;i++) ctx.fillText(code[i],14+i*19,21+(Math.random()*6-3));
-    };
-    function validateCaptcha(key, inputId) {
-      const val = (document.getElementById(inputId)?.value || "").trim();
-      if (!val || val !== captchaStore[key]) { showToast("Invalid Number Captcha.", "error"); refreshCaptcha(key); return false; }
-      return true;
-    }
-    Object.keys(captchaCanvasMap).forEach(k => refreshCaptcha(k));
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDgpCRwk7p_HkKgOlrZ7w9k-ipeYao1ITY",
-      authDomain: "vijayasthambh-foundation.firebaseapp.com",
-      projectId: "vijayasthambh-foundation",
-      storageBucket: "vijayasthambh-foundation.firebasestorage.app",
-      messagingSenderId: "152054643642",
-      appId: "1:152054643642:web:0fdb83cda9174e7e587b83"
-    };
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    document.getElementById("yr").textContent = new Date().getFullYear();
-
-    const PAGES = ["home","youth","verify","apply","foundation-login","youth-login","member","admin"];
-    let currentUser = null, currentRole = "GUEST", currentRecord = null, allApps = [], allOfficials = [];
-    let signatureData = localStorage.getItem("vf_permanent_sig") || "";
-    let requestedPortal = null, maintenanceMode = false;
-
-    function syncSignatureUI() {
-      const img = document.getElementById("adminSigPreview");
-      const meta = document.getElementById("adminSigMeta");
-      const delBtn = document.getElementById("btnDeleteSig");
-      if (signatureData) {
-        img.src = signatureData; img.style.display = "block";
-        meta.textContent = "Permanent signature active (saved in Firestore & browser).";
-        delBtn.classList.remove("hidden");
-      } else {
-        img.style.display = "none";
-        meta.textContent = "No permanent signature saved yet.";
-        delBtn.classList.add("hidden");
-      }
+    function toast(msg, type="") {
+      const d = document.createElement("div"); d.className = "toast " + type; d.textContent = msg;
+      document.getElementById("toastBox").appendChild(d); setTimeout(() => d.remove(), 4200);
     }
 
-    async function writeAudit(action, details) {
-      try {
-        await addDoc(collection(db, "audit_logs"), {
-          actor: currentUser?.email || "system",
-          action, details, createdAt: new Date().toISOString()
-        });
-      } catch {}
-    }
-
-    window.switchOfficialTab = (wing, mode) => {
-      const isF = wing === "F";
-      document.getElementById(isF ? "tabFSignIn" : "tabYSignIn").classList.toggle("active", mode === "signin");
-      document.getElementById(isF ? "tabFSetPwd" : "tabYSetPwd").classList.toggle("active", mode === "setpwd");
-      document.getElementById(isF ? "fSignInBox" : "ySignInBox").classList.toggle("hidden", mode !== "signin");
-      document.getElementById(isF ? "fSetPwdBox" : "ySetPwdBox").classList.toggle("hidden", mode !== "setpwd");
-    };
-
-    window.switchAdminTab = (tab) => {
-      ["officials","branding","audit"].forEach(t => {
-        document.getElementById("admTab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
-        document.getElementById("admPane" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+    async function apiPost(payload) {
+      const res = await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
       });
-      if (tab === "audit") loadAuditLogs();
-      if (tab === "branding") syncSignatureUI();
-    };
-
-    function wingLogo(w) { return w === "YUVA_MEMBER" ? YUVA_LOGO : FOUNDATION_LOGO; }
-    function docHeader(title, sub, w) {
-      return `<div class="doc-head"><img src="${wingLogo(w)}" style="width:58px;height:58px;object-fit:contain;border-radius:50%;border:2px solid #c8962e;padding:2px;background:#fff;" /><div><div class="serif" style="font-size:1.18rem;font-weight:800;color:#0c192c;">${title}</div><div style="font-size:0.83rem;color:#5a677d;">${sub}</div></div></div>`;
+      return res.json();
     }
 
-    window.showPage = (page) => {
-      PAGES.forEach(p => document.getElementById("page-" + p).classList.toggle("hidden", p !== page));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === page));
-      const isYouth = page === "youth" || page === "youth-login";
-      document.getElementById("headerLogo").src = isYouth ? YUVA_LOGO : FOUNDATION_LOGO;
-      document.getElementById("headerTitle").textContent = isYouth ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
-      document.getElementById("headerSub").textContent = isYouth ? "Youth Wing Portal • Independent Membership & Access" : "Section 8 Public Welfare & Education Portal";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+    function showPage(p) {
+      PAGES.forEach(x => document.getElementById("page-"+x).classList.toggle("hidden", x!==p));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav===p));
+      const isY = p==="youth"||p==="youth-login"||p==="youth-dashboard";
+      document.getElementById("hdrLogo").src = isY ? "./yuva-logo.png" : "./foundation-logo.png";
+      document.getElementById("hdrTitle").textContent = isY ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
+    }
 
-    window.openApply = (wing) => {
-      if (maintenanceMode && currentRole !== "SUPER_ADMIN") {
-        return showToast("Applications are temporarily paused by Super Admin.", "error");
-      }
+    function openApply(wing) {
       document.getElementById("lockedWing").value = wing;
-      const isVol = wing === "FOUNDATION_VOLUNTEER";
-      document.getElementById("volunteerExtraSection").classList.toggle("hidden", !isVol);
-      document.getElementById("memberExtraSection").classList.toggle("hidden", isVol);
-      const map = {
-        FOUNDATION_MEMBER: ["Foundation Membership Application", "Vijayasthambh Foundation • Member Onboarding"],
-        FOUNDATION_VOLUNTEER: ["Foundation Volunteer Application", "Vijayasthambh Foundation • Volunteer Onboarding"],
-        YUVA_MEMBER: ["Yuva Sangh Membership Application", "Vijayasthambh Yuva Sangh • Separate Youth Wing"]
-      };
-      const [t, s] = map[wing] || ["Application", ""];
-      document.getElementById("applyHeading").textContent = t; document.getElementById("applySub").textContent = s;
-      document.getElementById("receiptSheet").classList.add("hidden");
-      refreshCaptcha("apply"); showPage("apply");
-    };
+      document.getElementById("applyTitle").textContent = wing==="YUVA_MEMBER" ? "Yuva Sangh Application" : "Foundation Application";
+      showPage("apply");
+    }
 
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!validateCaptcha("contact", "capInputContact")) return;
-      document.getElementById("contactStatus").textContent = "Inquiry noted. Email vijayasthambhfoundation@gmail.com for urgent support.";
-      showToast("Inquiry submitted!", "success"); e.target.reset(); refreshCaptcha("contact");
-    });
-
-    function compressImg(file, maxW = 600, q = 0.72) {
+    function readFile5MB(file) {
       return new Promise((resolve, reject) => {
+        if (file.size > MAX_FILE_BYTES) return reject(new Error(`${file.name} exceeds 5 MB limit.`));
         const r = new FileReader();
-        r.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const s = Math.min(1, maxW / img.width);
-            const c = document.createElement("canvas"); c.width = img.width * s; c.height = img.height * s;
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", q));
-          };
-          img.onerror = reject; img.src = r.result;
-        };
-        r.onerror = reject; r.readAsDataURL(file);
+        r.onload = () => resolve({ name: file.name, type: file.type || "image/jpeg", dataUrl: r.result });
+        r.onerror = reject;
+        r.readAsDataURL(file);
       });
     }
 
-    async function dispatchOtpEmail(email) {
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      sessionStorage.setItem("otp_" + email, code);
-      const expiryTime = new Date(Date.now() + 15 * 60 * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email, otp_code: code, passcode: code, time: expiryTime });
-    }
-
-    window.sendOtp = async () => {
-      const email = document.getElementById("appEmail").value.trim().toLowerCase();
-      if (!email) return showToast("Pehle Email ID dalein.", "error");
-      setLoading(true, "Sending 6-digit OTP...");
-      try { await dispatchOtpEmail(email); showToast("OTP bhej diya gaya hai! Inbox/Spam check karein.", "success", 6000); }
-      catch (e) { showToast("OTP error: " + (e.text || e.message), "error"); }
-      finally { setLoading(false); }
-    };
-
-    window.sendOfficialSetOtp = async (wing) => {
-      const email = document.getElementById(wing === "F" ? "setEmailF" : "setEmailY").value.trim().toLowerCase();
-      if (!email) return showToast("Registered official email dalein.", "error");
-      setLoading(true, "Checking official ID & sending OTP...");
-      try {
-        const inv = await getDoc(doc(db, "official_invites", email));
-        if (!inv.exists()) return showToast("Yeh email kisi Official ID se registered nahi hai!", "error", 6000);
-        const expectedRole = wing === "F" ? "FOUNDATION_OFFICIAL" : "YOUTH_OFFICIAL";
-        if (inv.data().role !== expectedRole) return showToast("Yeh email is wing ke liye authorized nahi hai!", "error", 6000);
-        await dispatchOtpEmail(email);
-        showToast("Registered official email par OTP bhej diya gaya hai.", "success", 6000);
-      } catch (e) { showToast("Error: " + e.message, "error"); }
-      finally { setLoading(false); }
-    };
-
-    window.completeOfficialSetPassword = async (portal) => {
-      const isF = portal === "FOUNDATION";
-      const email = document.getElementById(isF ? "setEmailF" : "setEmailY").value.trim().toLowerCase();
-      const tempPass = document.getElementById(isF ? "setTempF" : "setTempY").value;
-      const otp = document.getElementById(isF ? "setOtpF" : "setOtpY").value.trim();
-      const newPass = document.getElementById(isF ? "setNewF" : "setNewY").value;
-
-      if (!email || !tempPass || !otp || newPass.length < 6) return showToast("Sabhi fields bharo (New password min 6 chars).", "error");
-      if (otp !== sessionStorage.getItem("otp_" + email)) return showToast("Invalid Email OTP!", "error");
-
-      setLoading(true, "Verifying temporary credentials...");
-      try {
-        const invRef = doc(db, "official_invites", email);
-        const invSnap = await getDoc(invRef);
-        if (!invSnap.exists()) return showToast("Email not found in official records.", "error");
-        const inv = invSnap.data();
-        const expectedRole = isF ? "FOUNDATION_OFFICIAL" : "YOUTH_OFFICIAL";
-        if (inv.role !== expectedRole) return showToast("Wrong wing portal for this email!", "error");
-        if (inv.tempPassword !== tempPass && inv.activePassword !== tempPass) {
-          return showToast("Temporary password match nahi hua!", "error");
-        }
-
-        // Save new password in official invite record & try creating/signing Firebase Auth account
-        await updateDoc(invRef, {
-          activePassword: newPass,
-          tempPassword: "",
-          passwordSetAt: new Date().toISOString(),
-          status: "ACTIVE"
-        });
-
+    async function queueFiles(ev, bucket) {
+      for (const f of Array.from(ev.target.files || [])) {
         try {
-          const cred = await createUserWithEmailAndPassword(auth, email, newPass);
-          await setDoc(doc(db, "users", cred.user.uid), { role: inv.role, email, name: inv.name, position: inv.position || "" });
-        } catch {
-          // If Auth account already existed with tempPass, sign in with it
-          try {
-            const cred = await signInWithEmailAndPassword(auth, email, tempPass);
-            await setDoc(doc(db, "users", cred.user.uid), { role: inv.role, email, name: inv.name, position: inv.position || "" }, { merge: true });
-          } catch {}
-        }
+          const item = await readFile5MB(f);
+          buckets[bucket].push(item);
+        } catch (err) { toast(err.message, "err"); }
+      }
+      ev.target.value = "";
+      renderBuckets();
+    }
 
-        sessionStorage.removeItem("otp_" + email);
-        showToast("New password set ho gaya! Ab Sign In tab se login karein.", "success", 6000);
-        switchOfficialTab(isF ? "F" : "Y", "signin");
-      } catch (e) { showToast("Error: " + e.message, "error"); }
-      finally { setLoading(false); }
-    };
+    function removeBucketItem(bucket, idx) { buckets[bucket].splice(idx, 1); renderBuckets(); }
+    function renderBuckets() {
+      const map = { photos:"galPhotos", signs:"galSigns", aadhaars:"galAadhaars", extras:"galExtras" };
+      Object.entries(map).forEach(([b, id]) => {
+        document.getElementById(id).innerHTML = buckets[b].map((x, i) => `<div class="gallery-item"><img src="${x.dataUrl}" /><button type="button" class="gallery-del" onclick="removeBucketItem('${b}',${i})">✕</button></div>`).join("");
+      });
+    }
 
-    document.getElementById("applyForm").addEventListener("submit", async (e) => {
+    async function uploadBucketToDrive(bucket) {
+      const urls = [];
+      for (const item of buckets[bucket]) {
+        const base64Data = item.dataUrl.split(",")[1] || "";
+        const up = await apiPost({ action:"uploadMedia", bucket, fileName:item.name, mimeType:item.type, base64Data });
+        if (!up.ok) throw new Error(up.error || "Upload failed");
+        urls.push(up.url);
+      }
+      return urls;
+    }
+
+    document.getElementById("applyForm").addEventListener("submit", async e => {
       e.preventDefault();
-      if (!validateCaptcha("apply", "capInputApply")) return;
-      const wingType = document.getElementById("lockedWing").value;
-      const email = document.getElementById("appEmail").value.trim().toLowerCase();
-      const password = document.getElementById("appPassword").value;
-      if (document.getElementById("otpInput").value.trim() !== sessionStorage.getItem("otp_" + email)) return showToast("Invalid Email OTP.", "error");
-
-      setLoading(true, "Uploading documents & submitting...");
+      if (!buckets.photos.length || !buckets.signs.length || !buckets.aadhaars.length) return toast("Upload at least 1 Photo, Signature & Aadhaar scan.", "err");
       try {
-        const [photo, sign, aadhaarFront, aadhaarBack] = await Promise.all([
-          compressImg(document.getElementById("photoFile").files[0], 360, 0.7),
-          compressImg(document.getElementById("signFile").files[0], 360, 0.7),
-          compressImg(document.getElementById("aadhaarFrontFile").files[0], 640, 0.65),
-          compressImg(document.getElementById("aadhaarBackFile").files[0], 640, 0.65)
+        toast("Uploading files to Google Drive...");
+        const [photos, signs, aadhaars, extras] = await Promise.all([
+          uploadBucketToDrive("photos"), uploadBucketToDrive("signs"), uploadBucketToDrive("aadhaars"), uploadBucketToDrive("extras")
         ]);
-        let cred;
-        try { cred = await createUserWithEmailAndPassword(auth, email, password); }
-        catch { cred = await signInWithEmailAndPassword(auth, email, password); }
-
-        const ackNo = (wingType === "YUVA_MEMBER" ? "VYS-ACK-" : (wingType === "FOUNDATION_VOLUNTEER" ? "VF-VOL-ACK-" : "VF-ACK-")) + Date.now().toString().slice(-8);
         const record = {
-          uid: cred.user.uid, ackNo, wingType,
-          fullName: document.getElementById("fullName").value.trim(),
-          guardianName: document.getElementById("guardianName").value.trim(),
-          dob: document.getElementById("dob").value, gender: document.getElementById("gender").value,
-          bloodGroup: document.getElementById("bloodGroup").value, qualification: document.getElementById("qualification").value,
-          occupation: document.getElementById("occupation").value.trim(), email,
-          phone: document.getElementById("appPhone").value.trim(), emergencyPhone: document.getElementById("emergencyPhone").value.trim(),
-          state: document.getElementById("appState").value, district: document.getElementById("appDistrict").value,
-          pin: document.getElementById("appPin").value.trim(), address: document.getElementById("appAddress").value.trim(),
-          aadhaarNo: document.getElementById("aadhaarNo").value.trim(),
-          memCategory: document.getElementById("memCategory").value, joinReason: document.getElementById("joinReason").value.trim(),
-          volArea: document.getElementById("volArea").value, volAvail: document.getElementById("volAvail").value, volExp: document.getElementById("volExp").value.trim(),
-          photo, sign, aadhaarFront, aadhaarBack, status: "PENDING_APPROVAL", memberId: "", createdAt: new Date().toISOString()
+          ackNo: (lockedWing.value==="YUVA_MEMBER"?"VYS-ACK-":"VF-ACK-") + Date.now().toString().slice(-8),
+          wingType: lockedWing.value, fullName: fullName.value.trim(), guardianName: guardianName.value.trim(),
+          dob: dob.value, gender: gender.value, bloodGroup: bloodGroup.value, phone: appPhone.value.trim(),
+          email: appEmail.value.trim().toLowerCase(), state: appState.value.trim(), district: appDistrict.value.trim(),
+          pin: appPin.value.trim(), address: appAddress.value.trim(), aadhaarNo: aadhaarNo.value.trim(),
+          photos, signs, aadhaars, extras
         };
-        await setDoc(doc(db, "users", cred.user.uid), { role: wingType, email, ackNo });
-        await setDoc(doc(db, "applications", cred.user.uid), record);
-
-        const sheet = document.getElementById("receiptSheet");
-        sheet.classList.remove("hidden");
-        sheet.innerHTML = buildReceipt(record) + `<div class="no-print" style="margin-top:14px;"><button class="btn-navy" onclick="window.print()">Print / Save Receipt PDF</button></div>`;
-        showToast("Submitted! Ack No: " + ackNo, "success", 6000);
-      } catch (err) { showToast("Failed: " + err.message, "error"); }
-      finally { setLoading(false); }
+        const res = await apiPost({ action:"registerMember", record });
+        if (!res.ok) return toast(res.error, "err");
+        applyOutput.innerHTML = `<div class="pill pill-ok">SUBMITTED</div> Ack No: <strong>${res.ackNo}</strong>`;
+        toast("Application submitted!", "ok");
+      } catch (err) { toast(err.message, "err"); }
     });
 
-    function buildReceipt(r) {
-      const org = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
-      return docHeader(org, "Official Acknowledgment Receipt • Anthaibari, Kokrajhar, Assam - 783370", r.wingType) + `
-        <p><strong>Ack No:</strong> ${r.ackNo} &nbsp;|&nbsp; <strong>Category:</strong> ${r.wingType} &nbsp;|&nbsp; <strong>Status:</strong> ${r.status}</p>
-        <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;"><img class="thumb" src="${r.photo}" /><div><strong>Name:</strong> ${r.fullName} (S/O, D/O: ${r.guardianName || "-"})<br/><strong>Email:</strong> ${r.email} &nbsp;|&nbsp; <strong>Phone:</strong> ${r.phone}<br/><strong>Location:</strong> ${r.address}, ${r.district || ""}, ${r.state || ""} - ${r.pin || ""}</div></div>
-        <div class="sig-grid"><div class="sig-col"><img src="${r.sign}" style="height:34px;" /><br/>Applicant Signature</div><div class="sig-col">System Generated Receipt</div></div>`;
+    function openSetPwd(portal) { setPwdPortal.value = portal; setPwdTitle.textContent = "Set New Password (" + portal + ")"; showPage("setpwd"); }
+    async function sendSetOtp() {
+      const wing = setPwdPortal.value === "YOUTH" ? "Y" : "F";
+      const res = await apiPost({ action:"sendOfficialOtp", email:setEmail.value.trim().toLowerCase(), wing });
+      toast(res.ok ? "OTP sent to registered official email." : res.error, res.ok ? "ok" : "err");
+    }
+    async function submitSetPwd() {
+      const res = await apiPost({ action:"setOfficialPassword", portal:setPwdPortal.value, email:setEmail.value.trim().toLowerCase(), tempPassword:setTemp.value, otp:setOtp.value.trim(), newPassword:setNew.value });
+      if (!res.ok) return toast(res.error, "err");
+      toast("Password set! Please sign in.", "ok");
+      showPage(setPwdPortal.value === "YOUTH" ? "youth-login" : "foundation-login");
     }
 
-    window.loginPortal = async (portal) => {
-      const capKey = portal === "YOUTH" ? "yLogin" : "fLogin";
-      const capInput = portal === "YOUTH" ? "capInputYLogin" : "capInputFLogin";
-      if (!validateCaptcha(capKey, capInput)) return;
-      requestedPortal = portal;
-      const email = document.getElementById(portal === "YOUTH" ? "yEmail" : "fEmail").value.trim().toLowerCase();
-      const pass = document.getElementById(portal === "YOUTH" ? "yPass" : "fPass").value;
-      setLoading(true, "Signing in...");
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        showToast("Signed in!", "success");
-      } catch (err) {
-        // Fallback check if official set password via Set New Password tab
-        const inv = await getDoc(doc(db, "official_invites", email));
-        if (inv.exists() && (inv.data().activePassword === pass || inv.data().tempPassword === pass)) {
-          const expectedRole = portal === "YOUTH" ? "YOUTH_OFFICIAL" : "FOUNDATION_OFFICIAL";
-          if (inv.data().role !== expectedRole) {
-            showToast("Wrong wing login portal for this official email!", "error");
-          } else {
-            currentRole = expectedRole;
-            currentUser = { email };
-            document.getElementById("btnLogout").classList.remove("hidden");
-            document.getElementById("navAdmin").classList.remove("hidden");
-            document.getElementById("adminTitle").textContent = portal === "YOUTH" ? "Vijayasthambh Yuva Sangh — Official Panel" : "Foundation Official Panel";
-            document.getElementById("sessionLabel").textContent = `${inv.data().name} (${inv.data().position || "Official"})`;
-            showPage("admin"); await loadQueue();
-            showToast("Logged in via Official Credential!", "success");
-          }
-        } else {
-          showToast("Login error: " + err.message, "error");
-          refreshCaptcha(capKey);
-        }
-      } finally { setLoading(false); }
-    };
-
-    window.logoutUser = async () => {
-      setLoading(true, "Logging out...");
-      try { await signOut(auth); } catch {}
-      currentUser = null; currentRole = "GUEST";
-      document.getElementById("navMember").classList.add("hidden");
-      document.getElementById("navAdmin").classList.add("hidden");
-      document.getElementById("btnLogout").classList.add("hidden");
-      setLoading(false); showToast("Logged out.", "info"); showPage("home");
-    };
-
-    window.saveInvite = async () => {
-      if (currentRole !== "SUPER_ADMIN") return;
-      const name = document.getElementById("offName").value.trim();
-      const position = document.getElementById("offPosition").value.trim();
-      const email = document.getElementById("offEmail").value.trim().toLowerCase();
-      const role = document.getElementById("offRole").value;
-      const tempPassword = document.getElementById("offTempPass").value.trim();
-      if (!name || !position || !email || tempPassword.length < 6) return showToast("Name, Position, Email & Temp Password (min 6) required.", "error");
-      setLoading(true, "Saving official invite...");
-      try {
-        await setDoc(doc(db, "official_invites", email), {
-          name, position, email, role, tempPassword, activePassword: "", status: "PENDING_FIRST_LOGIN", createdAt: new Date().toISOString()
-        });
-        await writeAudit("CREATE_OFFICIAL_INVITE", `${name} (${position}) - ${email} [${role}]`);
-        showToast("Official invite saved! Unhe Set New Password tab use karne ko kahein.", "success", 5000);
-        document.getElementById("offName").value = ""; document.getElementById("offPosition").value = "";
-        document.getElementById("offEmail").value = ""; document.getElementById("offTempPass").value = "";
-        await loadOfficials();
-      } finally { setLoading(false); }
-    };
-
-    async function loadOfficials() {
-      const snap = await getDocs(collection(db, "official_invites"));
-      allOfficials = [];
-      snap.forEach(d => allOfficials.push({ id: d.id, ...d.data() }));
-      const tb = document.getElementById("officialsBody");
-      tb.innerHTML = "";
-      if (!allOfficials.length) { tb.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No officials invited yet.</td></tr>`; return; }
-      allOfficials.forEach(o => {
-        const tr = document.createElement("tr");
-        const pwdBadge = o.status === "ACTIVE" ? `<span class="pill pill-ok">Password Set</span>` : `<span class="pill pill-warn">Temp: ${o.tempPassword || "-"}</span>`;
-        tr.innerHTML = `<td><strong>${o.name}</strong><br/><small>${o.position || "-"}</small></td><td>${o.email}</td><td>${o.role}</td><td>${pwdBadge}</td><td><button class="btn-err btn-sm" onclick="revokeOfficial('${o.id}')">Revoke</button></td>`;
-        tb.appendChild(tr);
-      });
-    }
-
-    window.revokeOfficial = async (email) => {
-      if (currentRole !== "SUPER_ADMIN") return;
-      setLoading(true, "Revoking official...");
-      try {
-        await deleteDoc(doc(db, "official_invites", email));
-        await writeAudit("REVOKE_OFFICIAL", email);
-        showToast("Official access revoked.", "info");
-        await loadOfficials();
-      } finally { setLoading(false); }
-    };
-
-    window.saveSignature = async (ev) => {
-      if (currentRole !== "SUPER_ADMIN" || !ev.target.files[0]) return;
-      setLoading(true, "Saving permanent Authorized Signatory signature...");
-      try {
-        const dataUrl = await compressImg(ev.target.files[0], 340, 0.85);
-        signatureData = dataUrl;
-        localStorage.setItem("vf_permanent_sig", dataUrl);
-        await setDoc(doc(db, "settings", "signatory"), { signature: dataUrl, locked: true, updatedAt: new Date().toISOString(), updatedBy: currentUser.email });
-        await writeAudit("UPDATE_PERMANENT_SIGNATURE", "Authorized Signatory signature updated");
-        syncSignatureUI();
-        showToast("Signature permanently saved! Reload par bhi yahi rahega.", "success", 5000);
-      } finally { setLoading(false); }
-    };
-
-    window.deleteSignature = async () => {
-      if (currentRole !== "SUPER_ADMIN") return;
-      if (!confirm("Kya aap waqai permanent Authorized Signatory signature delete karna chahte hain?")) return;
-      setLoading(true, "Deleting signature...");
-      try {
-        signatureData = "";
-        localStorage.removeItem("vf_permanent_sig");
-        await deleteDoc(doc(db, "settings", "signatory"));
-        await writeAudit("DELETE_PERMANENT_SIGNATURE", "Authorized Signatory signature deleted");
-        syncSignatureUI();
-        showToast("Signature deleted.", "info");
-      } finally { setLoading(false); }
-    };
-
-    window.publishNotice = async () => {
-      if (currentRole !== "SUPER_ADMIN") return;
-      const text = document.getElementById("noticeInput").value.trim();
-      if (!text) return;
-      setLoading(true, "Publishing notice...");
-      try {
-        await setDoc(doc(db, "settings", "notice"), { text, maintenanceMode, updatedAt: new Date().toISOString() });
-        document.getElementById("liveNoticeBar").textContent = "Notice: " + text;
-        document.getElementById("noticeInput").value = "";
-        await writeAudit("PUBLISH_NOTICE", text);
-        showToast("Notice published!", "success");
-      } finally { setLoading(false); }
-    };
-
-    window.toggleMaintenance = async () => {
-      if (currentRole !== "SUPER_ADMIN") return;
-      maintenanceMode = !maintenanceMode;
-      await setDoc(doc(db, "settings", "notice"), { maintenanceMode, updatedAt: new Date().toISOString() }, { merge: true });
-      await writeAudit("TOGGLE_MAINTENANCE", maintenanceMode ? "ON" : "OFF");
-      showToast("Application freeze: " + (maintenanceMode ? "ON" : "OFF"), "info");
-    };
-
-    async function loadAuditLogs() {
-      const tb = document.getElementById("auditBody");
-      tb.innerHTML = "";
-      try {
-        const snap = await getDocs(query(collection(db, "audit_logs"), orderBy("createdAt", "desc"), limit(40)));
-        snap.forEach(d => {
-          const l = d.data();
-          const tr = document.createElement("tr");
-          tr.innerHTML = `<td><small>${new Date(l.createdAt).toLocaleString()}</small></td><td>${l.actor}</td><td><strong>${l.action}</strong></td><td>${l.details}</td>`;
-          tb.appendChild(tr);
-        });
-      } catch { tb.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Audit logs unavailable.</td></tr>`; }
-    }
-
-    async function loadQueue() {
-      const snap = await getDocs(collection(db, "applications"));
-      allApps = [];
-      snap.forEach(d => {
-        const r = d.data();
-        if (currentRole === "YOUTH_OFFICIAL" && r.wingType !== "YUVA_MEMBER") return;
-        allApps.push({ id: d.id, ...r });
-      });
-      document.getElementById("kpiTotal").textContent = allApps.length;
-      document.getElementById("kpiPending").textContent = allApps.filter(x => x.status === "PENDING_APPROVAL").length;
-      document.getElementById("kpiApproved").textContent = allApps.filter(x => x.status === "APPROVED").length;
-      document.getElementById("kpiRejected").textContent = allApps.filter(x => x.status === "REJECTED").length;
-      document.getElementById("kpiYouth").textContent = allApps.filter(x => x.wingType === "YUVA_MEMBER").length;
-      renderQueueTable();
-    }
-
-    window.viewApplicant = (id) => {
-      const r = allApps.find(x => x.id === id);
-      if (!r) return;
-      openModal(r.fullName + " (" + r.ackNo + ")", `
-        <p><strong>Wing:</strong> ${r.wingType} | <strong>Status:</strong> ${r.status} | <strong>ID:</strong> ${r.memberId || "-"}</p>
-        <p><strong>Guardian:</strong> ${r.guardianName || "-"} | <strong>DOB:</strong> ${r.dob || "-"} | <strong>Blood:</strong> ${r.bloodGroup || "-"}</p>
-        <p><strong>Email:</strong> ${r.email} | <strong>Phone:</strong> ${r.phone} | <strong>Emergency:</strong> ${r.emergencyPhone || "-"}</p>
-        <p><strong>Address:</strong> ${r.address}, ${r.district}, ${r.state} - ${r.pin}</p>
-        <p><strong>Aadhaar:</strong> ${r.aadhaarNo || "-"}</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
-          <img src="${r.photo}" style="width:120px;border-radius:8px;border:1px solid var(--line);" />
-          <img src="${r.sign}" style="width:120px;border-radius:8px;border:1px solid var(--line);" />
-          <img src="${r.aadhaarFront}" style="width:180px;border-radius:8px;border:1px solid var(--line);" />
-          <img src="${r.aadhaarBack}" style="width:180px;border-radius:8px;border:1px solid var(--line);" />
-        </div>
-      `);
-    };
-
-    window.renderQueueTable = () => {
-      const q = (document.getElementById("searchApps")?.value || "").toLowerCase();
-      const st = document.getElementById("filterStatus")?.value || "ALL";
-      const tbody = document.getElementById("queueBody");
-      tbody.innerHTML = "";
-      const list = allApps.filter(r => (st === "ALL" || r.status === st) && (`${r.fullName} ${r.email} ${r.ackNo} ${r.memberId} ${r.district} ${r.state}`.toLowerCase().includes(q)));
-      if (!list.length) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">No applications found.</td></tr>`; return; }
-      list.forEach(r => {
-        const pill = r.status === "APPROVED" ? "pill-ok" : (r.status === "REJECTED" ? "pill-err" : "pill-warn");
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td>
-          <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}<br/><small>${r.district || ""}, ${r.state || ""} ${r.pin || ""}</small></td>
-          <td><img class="thumb" src="${r.photo}" onclick="viewApplicant('${r.id}')" /><img class="thumb" src="${r.sign}" onclick="viewApplicant('${r.id}')" /><img class="thumb" src="${r.aadhaarFront}" onclick="viewApplicant('${r.id}')" /><img class="thumb" src="${r.aadhaarBack}" onclick="viewApplicant('${r.id}')" /></td>
-          <td><span class="pill ${pill}">${r.status}</span><br/>${r.memberId || ""}</td>
-          <td style="white-space:nowrap;">
-            <button class="btn-ghost btn-sm" onclick="viewApplicant('${r.id}')">View</button>
-            <button class="btn-ok btn-sm" onclick="setStatus('${r.id}','APPROVED','${r.wingType}')">Approve</button>
-            <button class="btn-err btn-sm" onclick="setStatus('${r.id}','REJECTED','${r.wingType}')">Reject</button>
-          </td>`;
-        tbody.appendChild(tr);
-      });
-    };
-
-    window.setStatus = async (id, status, wingType) => {
-      setLoading(true, "Updating status...");
-      try {
-        const patch = { status, reviewedBy: currentUser.email, reviewedAt: new Date().toISOString() };
-        if (status === "APPROVED") {
-          const prefix = wingType === "YUVA_MEMBER" ? "VYS-" : (wingType === "FOUNDATION_VOLUNTEER" ? "VF-VOL-" : "VF-MEM-");
-          patch.memberId = prefix + Math.floor(100000 + Math.random() * 900000);
-        }
-        await updateDoc(doc(db, "applications", id), patch);
-        await writeAudit("APPLICATION_" + status, `${id} -> ${status}`);
-        showToast("Status updated to " + status, "success");
-        await loadQueue();
-      } finally { setLoading(false); }
-    };
-
-    window.exportCsv = () => {
-      const rows = [["AckNo","Wing","Name","Guardian","DOB","Gender","Phone","Email","State","District","PIN","Status","MemberID"]];
-      allApps.forEach(r => rows.push([r.ackNo,r.wingType,r.fullName,r.guardianName||"",r.dob||"",r.gender||"",r.phone,r.email,r.state||"",r.district||"",r.pin||"",r.status,r.memberId||""]));
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([rows.map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n")], { type: "text/csv" }));
-      a.download = "vijayasthambh-applications.csv"; a.click();
-      showToast("CSV exported!", "success");
-    };
-
-    window.runVerify = async () => {
-      if (!validateCaptcha("verify", "capInputVerify")) return;
-      const val = document.getElementById("verifyInput").value.trim().toUpperCase();
-      const box = document.getElementById("verifyResult");
-      if (!val) return;
-      setLoading(true, "Verifying record...");
-      try {
-        const snap = await getDocs(collection(db, "applications"));
-        let match = null;
-        snap.forEach(d => { const r = d.data(); if ((r.memberId || "").toUpperCase() === val || (r.ackNo || "").toUpperCase() === val) match = r; });
-        if (!match) { box.innerHTML = `<span class="pill pill-err">NOT FOUND</span> No matching public record found.`; return; }
-        box.innerHTML = `<div class="doc-sheet">${docHeader(match.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation", "Verified Registry Record", match.wingType)}<p><strong>Name:</strong> ${match.fullName} | <strong>Status:</strong> <span class="pill ${match.status === "APPROVED" ? "pill-ok" : "pill-warn"}">${match.status}</span></p><p><strong>Ack No:</strong> ${match.ackNo} | <strong>ID:</strong> ${match.memberId || "Pending"}</p></div>`;
-      } catch { box.innerHTML = `<span class="pill pill-warn">RESTRICTED</span> Protected by Firestore rules.`; }
-      finally { setLoading(false); refreshCaptcha("verify"); }
-    };
-
-    window.renderDocument = (type) => {
-      const r = currentRecord; if (!r) return;
-      const viewer = document.getElementById("docViewer"); viewer.classList.remove("hidden");
-      const org = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
-      const sigHtml = signatureData ? `<img src="${signatureData}" style="height:38px;" />` : `<em>Authorized Signatory</em>`;
-      if (type === "receipt") viewer.innerHTML = buildReceipt(r) + `<div class="no-print" style="margin-top:14px;"><button class="btn-navy" onclick="window.print()">Print PDF</button></div>`;
-      else if (type === "certificate") viewer.innerHTML = docHeader(org, "Certificate of Official Registration / Membership", r.wingType) + `<p style="text-align:center;font-size:1.08rem;">This certifies that <strong>${r.fullName}</strong> (ID: <strong>${r.memberId}</strong>) from <strong>${r.district || ""}, ${r.state || ""}</strong> is an approved member of <strong>${org}</strong>.</p><div style="text-align:center;margin:14px 0;"><img class="thumb" src="${r.photo}" /></div><div class="sig-grid"><div class="sig-col"><img src="${r.sign}" style="height:34px;" /><br/>Holder Signature</div><div class="sig-col">${sigHtml}<br/>Authorized Signatory</div></div><div class="no-print" style="margin-top:14px;"><button class="btn-ok" onclick="window.print()">Print Certificate PDF</button></div>`;
-      else viewer.innerHTML = docHeader(org, "Official Identity Card", r.wingType) + `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;"><img class="thumb" src="${r.photo}" /><div><strong>Name:</strong> ${r.fullName}<br/><strong>ID:</strong> ${r.memberId}<br/><strong>Wing:</strong> ${r.wingType}<br/><strong>Blood:</strong> ${r.bloodGroup || "-"}<br/><strong>Location:</strong> ${r.district || ""}, ${r.state || ""}</div></div><div class="sig-grid"><div class="sig-col"><img src="${r.sign}" style="height:30px;" /><br/>Member Signature</div><div class="sig-col">${sigHtml}<br/>Authorized Signatory</div></div><div class="no-print" style="margin-top:14px;"><button onclick="window.print()">Print ID Card PDF</button></div>`;
-      viewer.scrollIntoView({ behavior: "smooth" });
-    };
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      const navMember = document.getElementById("navMember"), navAdmin = document.getElementById("navAdmin"), btnLogout = document.getElementById("btnLogout"), saBox = document.getElementById("superAdminBox");
-      try {
-        const noticeSnap = await getDoc(doc(db, "settings", "notice"));
-        if (noticeSnap.exists()) {
-          if (noticeSnap.data().text) document.getElementById("liveNoticeBar").textContent = "Notice: " + noticeSnap.data().text;
-          maintenanceMode = !!noticeSnap.data().maintenanceMode;
-        }
-        const sigDoc = await getDoc(doc(db, "settings", "signatory"));
-        if (sigDoc.exists() && sigDoc.data().signature) {
-          signatureData = sigDoc.data().signature;
-          localStorage.setItem("vf_permanent_sig", signatureData);
-        }
-        syncSignatureUI();
-      } catch {}
-
-      if (!user) {
-        currentRole = "GUEST"; navMember.classList.add("hidden"); navAdmin.classList.add("hidden"); btnLogout.classList.add("hidden"); saBox.classList.add("hidden");
-        document.getElementById("sessionLabel").textContent = "Guest Visitor"; return;
+    async function officialLogin(portal) {
+      const email = (portal==="YOUTH" ? yEmail.value : fEmail.value).trim().toLowerCase();
+      const password = portal==="YOUTH" ? yPass.value : fPass.value;
+      if (email === SUPER_ADMIN_EMAIL && portal === "FOUNDATION") {
+        currentActor = { email, role:"SUPER_ADMIN" };
+        superAdminBox.classList.remove("hidden"); navAdmin.classList.remove("hidden"); btnLogout.classList.remove("hidden");
+        await loadApps(); showPage("admin"); return toast("Super Admin logged in.", "ok");
       }
-
+      const res = await apiPost({ action:"officialLogin", portal, email, password });
+      if (!res.ok) return toast(res.error, "err");
+      currentActor = res.official;
       btnLogout.classList.remove("hidden");
-      const email = (user.email || "").toLowerCase();
-      const userDoc = await getDoc(doc(db, "users", user.uid));
-      const dbRole = userDoc.exists() ? userDoc.data().role : "MEMBER";
+      await loadApps();
+      if (res.official.role === "YOUTH_OFFICIAL") { navYouthDash.classList.remove("hidden"); showPage("youth-dashboard"); }
+      else { navAdmin.classList.remove("hidden"); showPage("admin"); }
+      toast("Logged in!", "ok");
+    }
 
-      if (email === SUPER_ADMIN_EMAIL) {
-        currentRole = "SUPER_ADMIN"; navAdmin.classList.remove("hidden"); saBox.classList.remove("hidden");
-        document.getElementById("adminTitle").textContent = "Super Admin Control Panel (Foundation & Youth Wing)";
-        document.getElementById("sessionLabel").textContent = "Super Admin (" + email + ")";
-        showPage("admin"); syncSignatureUI(); loadQueue(); loadOfficials();
-      } else if (dbRole === "YOUTH_OFFICIAL") {
-        if (requestedPortal === "FOUNDATION") { showToast("Use Youth Login.", "error"); await signOut(auth); return; }
-        currentRole = "YOUTH_OFFICIAL"; navAdmin.classList.remove("hidden"); saBox.classList.add("hidden");
-        document.getElementById("adminTitle").textContent = "Vijayasthambh Yuva Sangh — Official Panel";
-        document.getElementById("sessionLabel").textContent = "Youth Official (" + email + ")";
-        showPage("admin"); loadQueue();
-      } else if (dbRole === "FOUNDATION_OFFICIAL" || dbRole === "OFFICIAL") {
-        if (requestedPortal === "YOUTH") { showToast("Use Foundation Login.", "error"); await signOut(auth); return; }
-        currentRole = "FOUNDATION_OFFICIAL"; navAdmin.classList.remove("hidden"); saBox.classList.add("hidden");
-        document.getElementById("adminTitle").textContent = "Foundation Official Panel";
-        document.getElementById("sessionLabel").textContent = "Foundation Official (" + email + ")";
-        showPage("admin"); loadQueue();
-      } else {
-        currentRole = "MEMBER"; navMember.classList.remove("hidden");
-        const appSnap = await getDoc(doc(db, "applications", user.uid));
-        if (appSnap.exists()) {
-          currentRecord = appSnap.data();
-          document.getElementById("memberSummary").innerHTML = `<p><strong>Name:</strong> ${currentRecord.fullName} | <strong>Ack:</strong> ${currentRecord.ackNo} | <strong>Wing:</strong> ${currentRecord.wingType}</p><p><strong>Status:</strong> <span class="pill ${currentRecord.status === "APPROVED" ? "pill-ok" : "pill-warn"}">${currentRecord.status}</span> ${currentRecord.memberId ? "| <strong>ID:</strong> " + currentRecord.memberId : ""}</p>`;
-          if (currentRecord.status === "APPROVED") { document.getElementById("btnCert").classList.remove("hidden"); document.getElementById("btnId").classList.remove("hidden"); }
-        }
-        showPage("member");
-      }
-      requestedPortal = null;
-    });
+    function logout() { currentActor = null; ["navAdmin","navYouthDash","btnLogout","superAdminBox"].forEach(id=>document.getElementById(id).classList.add("hidden")); showPage("home"); }
+
+    async function saveInvite() {
+      const res = await apiPost({ action:"saveOfficialInvite", actor:currentActor?.email, name:offName.value.trim(), position:offPos.value.trim(), email:offEmail.value.trim().toLowerCase(), role:offRole.value, tempPassword:offTemp.value.trim() });
+      toast(res.ok ? "Official invite saved!" : res.error, res.ok ? "ok" : "err");
+    }
+
+    async function uploadPermanentSig(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      try {
+        const item = await readFile5MB(f);
+        const up = await apiPost({ action:"uploadMedia", bucket:"signature", fileName:item.name, mimeType:item.type, base64Data:item.dataUrl.split(",")[1] });
+        if (!up.ok) return toast(up.error, "err");
+        await apiPost({ action:"saveSignature", actor:currentActor?.email, url:up.url, fileId:up.fileId });
+        sigPreview.src = up.url; sigPreview.style.display = "block";
+        toast("Permanent signature saved to Drive!", "ok");
+      } catch (err) { toast(err.message, "err"); }
+    }
+
+    async function deletePermanentSig() {
+      await apiPost({ action:"deleteSignature", actor:currentActor?.email });
+      sigPreview.style.display = "none"; toast("Signature deleted.", "ok");
+    }
+
+    async function saveNotice() {
+      const res = await apiPost({ action:"saveNotice", actor:currentActor?.email, text:noticeInp.value.trim() });
+      if (res.ok) { liveNotice.textContent = "Notice: " + noticeInp.value.trim(); noticeInp.value = ""; toast("Notice published.", "ok"); }
+    }
+
+    async function loadApps() {
+      const res = await apiPost({ action:"listApplications", wing:"ALL" });
+      if (!res.ok) return;
+      allApps = res.applications || [];
+      const row = r => `<tr><td><strong>${r.ackNo}</strong><br/><small>${r.wingType}</small></td><td>${r.fullName}<br/><small>${r.email}</small></td><td>Photos: ${r.photos.length}, Aadhaar: ${r.aadhaars.length}</td><td><span class="pill ${r.status==="APPROVED"?"pill-ok":(r.status==="REJECTED"?"pill-err":"pill-warn")}">${r.status}</span><br/>${r.memberId||""}</td><td><button class="btn-ok btn-sm" onclick="setStatus('${r.ackNo}','APPROVED')">Approve</button><button class="btn-err btn-sm" onclick="setStatus('${r.ackNo}','REJECTED')">Reject</button></td></tr>`;
+      adminBody.innerHTML = allApps.map(row).join("");
+      youthBody.innerHTML = allApps.filter(x=>x.wingType==="YUVA_MEMBER").map(row).join("");
+    }
+
+    async function setStatus(ackNo, status) {
+      const res = await apiPost({ action:"updateApplicationStatus", ackNo, status, actor:currentActor?.email });
+      if (res.ok) { toast("Updated to " + status, "ok"); loadApps(); }
+    }
+
+    async function runVerify() {
+      const res = await apiPost({ action:"verifyId", query:verifyInput.value.trim() });
+      verifyResult.innerHTML = res.ok ? `<div class="pill pill-ok">VERIFIED</div> ${res.record.fullName} — ${res.record.status} (${res.record.memberId||res.record.ackNo})` : `<div class="pill pill-err">NOT FOUND</div>`;
+    }
+
+    (async function initSettings() {
+      if (!GAS_WEB_APP_URL.startsWith("http")) return;
+      try {
+        const s = await apiPost({ action:"getSettings" });
+        if (s.signature && s.signature.url) { sigPreview.src = s.signature.url; sigPreview.style.display = "block"; }
+        if (s.notice && s.notice.text) liveNotice.textContent = "Notice: " + s.notice.text;
+      } catch {}
+    })();
   </script>
 </body>
 </html>
