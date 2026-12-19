@@ -3,275 +3,556 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vijayasthambh Foundation & Yuva Sangh Portal</title>
+  <title>Vijayasthambh Foundation | Official Institutional Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0f1b33;
-      --maroon: #5a1324;
-      --gold: #c99a2e;
-      --teal: #0f5c5e;
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --text: #1b2434;
-      --muted: #5d687a;
-      --border: #dce2ec;
-      --ok: #157347;
+      --navy: #0c192c;
+      --navy-2: #162b49;
+      --maroon: #6b1529;
+      --gold: #c8962e;
+      --gold-soft: #f6e7c1;
+      --teal: #0e5d63;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #142033;
+      --muted: #5a677d;
+      --line: #e2e8f0;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
       --warn: #9a6700;
+      --warn-bg: #fef7e0;
+      --err: #b42318;
+      --err-bg: #fee4e2;
+      --shadow: 0 10px 30px rgba(12, 25, 44, 0.07);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: linear-gradient(135deg, var(--navy), var(--maroon));
-      color: #fff; padding: 14px 22px; display: flex; flex-wrap: wrap;
-      justify-content: space-between; align-items: center; gap: 12px;
-      border-bottom: 3px solid var(--gold);
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
     }
-    header.youth-header {
-      background: linear-gradient(135deg, #132a4a, var(--teal));
-      border-bottom-color: #e6be5a;
+    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Top Announcement Strip */
+    .topbar {
+      background: var(--navy);
+      color: #dbe4f0;
+      font-size: 0.82rem;
+      padding: 7px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(200,150,46,0.35);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand h1 { margin: 0; font-size: 1.18rem; letter-spacing: 0.4px; }
-    .brand p { margin: 2px 0 0; font-size: 0.82rem; color: #f6e3a6; }
-    .logo-img {
-      width: 48px; height: 48px; object-fit: contain; border-radius: 50%;
-      background: #fff; padding: 3px; border: 2px solid var(--gold);
+    .topbar a { color: var(--gold-soft); text-decoration: none; font-weight: 600; }
+
+    /* Main Header */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(12,25,44,0.04);
     }
-    .logo-img-lg {
-      width: 68px; height: 68px; object-fit: contain; border-radius: 50%;
-      background: #fff; padding: 4px; border: 2px solid var(--gold);
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      background: var(--gold); color: #111; border: 0; border-radius: 8px;
-      padding: 9px 13px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand img {
+      width: 50px; height: 50px; object-fit: contain; border-radius: 50%;
+      border: 2px solid var(--gold); background: #fff; padding: 2px;
     }
-    button.secondary { background: #e8ecf3; color: var(--navy); }
-    button.youth-btn { background: #187a7d; color: #fff; }
-    button.success { background: var(--ok); color: #fff; }
-    button.danger { background: #b42318; color: #fff; }
-    .container { max-width: 1140px; margin: 22px auto; padding: 0 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 22px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15,27,51,0.05);
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin: 0; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); margin: 1px 0 0; }
+
+    nav.main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .nav-btn {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
     }
-    .hero {
-      background: linear-gradient(135deg, rgba(15,27,51,0.96), rgba(90,19,36,0.94));
-      color: #fff; border-radius: 14px; padding: 28px; border: 1px solid var(--gold);
-    }
-    .hero.youth-hero {
-      background: linear-gradient(135deg, rgba(19,42,74,0.96), rgba(15,92,94,0.94));
-      border-color: #e6be5a;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; }
-    input, select {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 0.92rem; background: #fff;
-    }
+    .nav-btn:hover { background: #f1f5f9; color: var(--navy); }
+    .nav-btn.active { background: var(--navy); color: #fff; }
+    .nav-btn.youth { background: #e6f4f5; color: var(--teal); border-color: #b7dfe2; }
+    .nav-btn.youth:hover, .nav-btn.youth.active { background: var(--teal); color: #fff; }
+    .nav-btn.primary { background: var(--gold); color: #111; }
+    .nav-btn.danger { background: var(--err); color: #fff; }
+
+    /* Layout */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 20px 56px; }
     .hidden { display: none !important; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .pending { background: #fff4ce; color: var(--warn); }
-    .approved { background: #d1fadf; color: var(--ok); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 55%, var(--maroon) 100%);
+      color: #fff;
+      padding: 48px 38px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(200,150,46,0.45);
+    }
+    .hero.youth-theme {
+      background: linear-gradient(125deg, #0b2239 0%, #114357 55%, var(--teal) 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,150,46,0.18); border: 1px solid rgba(200,150,46,0.5);
+      color: var(--gold-soft); padding: 5px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 12px; line-height: 1.15; }
+    .hero p { color: #e2e8f0; max-width: 640px; margin: 0; font-size: 1.02rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card img {
+      width: 82px; height: 82px; object-fit: contain; border-radius: 50%;
+      background: #fff; padding: 6px; border: 3px solid var(--gold); margin-bottom: 12px;
+    }
+
+    /* Sections & Cards */
+    .section-head { margin: 38px 0 16px; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; }
+    .section-head h2 { margin: 0; font-size: 1.65rem; color: var(--navy); }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(12,25,44,0.03);
+    }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--navy); margin: 0; }
+    .stat-lbl { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+
+    /* Buttons & Inputs */
+    button, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--gold); color: #111; border: 0; border-radius: 9px;
+      padding: 10px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover { filter: brightness(0.96); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-err { background: var(--err); color: #fff; }
+    .btn-ghost { background: #eef2f7; color: var(--navy); }
+
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--navy); margin: 12px 0 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
+      font-size: 0.93rem; font-family: inherit; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(200,150,46,0.35); border-color: var(--gold); }
+
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-err { background: var(--err-bg); color: var(--err); }
+
+    /* Table */
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
-    img.thumb { width: 68px; height: 68px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
-    .doc-preview { border: 2px solid var(--navy); padding: 20px; border-radius: 10px; background: #fff; margin-top: 14px; }
-    .doc-header { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 12px; }
-    .sig-row { display: flex; justify-content: space-between; margin-top: 24px; gap: 16px; }
-    .sig-box { text-align: center; min-width: 180px; border-top: 1px solid #333; padding-top: 6px; font-size: 0.82rem; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f8fafc; color: var(--navy); font-weight: 700; }
+    img.thumb { width: 58px; height: 58px; object-fit: cover; border-radius: 7px; border: 1px solid var(--line); margin-right: 4px; }
+
+    /* Printable Documents */
+    .doc-sheet {
+      background: #fff; border: 2px solid var(--navy); border-radius: 12px;
+      padding: 26px; margin-top: 18px;
+    }
+    .doc-head {
+      display: flex; align-items: center; gap: 14px;
+      border-bottom: 2px solid var(--gold); padding-bottom: 14px; margin-bottom: 18px;
+    }
+    .sig-grid { display: flex; justify-content: space-between; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
+    .sig-col { flex: 1; min-width: 180px; text-align: center; border-top: 1px solid #334155; padding-top: 8px; font-size: 0.84rem; }
+
+    /* FAQ */
+    details {
+      background: #fff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 10px;
+    }
+    summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+
+    /* Footer */
+    footer {
+      background: var(--navy); color: #cbd5e1; padding: 42px 20px 24px; margin-top: 48px;
+      border-top: 4px solid var(--gold);
+    }
+    .footer-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    footer h4 { color: #fff; margin: 0 0 10px; font-size: 1rem; }
+    footer a { color: #cbd5e1; text-decoration: none; display: block; margin: 5px 0; font-size: 0.88rem; }
+    footer a:hover { color: var(--gold-soft); }
+    .copyright { max-width: 1240px; margin: 26px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
     @media print {
-      header, nav, .no-print { display: none !important; }
+      .no-print, .topbar, header.site-header, footer { display: none !important; }
       body { background: #fff; }
-      .doc-preview { border: 2px solid #000; }
+      .wrap { padding: 0; }
+      .doc-sheet { border: 2px solid #000; margin: 0; }
     }
   </style>
 </head>
 <body>
-  <header id="mainHeader">
-    <div class="brand">
-      <img id="headerLogoImg" class="logo-img" src="./foundation-logo.png" alt="Organization Logo" />
-      <div>
-        <h1 id="brandTitle">VIJAYASTHAMBH FOUNDATION</h1>
-        <p id="brandSubtitle">Anthaibari, Kokrajhar, Assam - 783370 • vijayasthambhfoundation@gmail.com</p>
-      </div>
+  <div class="topbar no-print">
+    <div>
+      <strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370 &nbsp;|&nbsp;
+      <a href="mailto:vijayasthambhfoundation@gmail.com">vijayasthambhfoundation@gmail.com</a> &nbsp;|&nbsp;
+      <span>+91 8638773876</span>
     </div>
-    <nav class="no-print">
-      <button class="secondary" onclick="showPage('home')">Home</button>
-      <button class="youth-btn" onclick="showPage('youth')">Yuva Sangh Site</button>
-      <button class="secondary" onclick="showPage('foundation-login')">Foundation Official Login</button>
-      <button class="secondary" onclick="showPage('youth-login')">Youth Wing Login</button>
-      <button id="navMember" class="secondary hidden" onclick="showPage('member')">My Dashboard</button>
-      <button id="navAdmin" class="hidden" onclick="showPage('admin')">Panel</button>
-      <button id="btnLogout" class="danger hidden" onclick="logoutUser()">Logout</button>
-    </nav>
+    <div id="liveNoticeBar">Official Portal • Transparent Public Welfare & Youth Action</div>
+  </div>
+
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand" onclick="showPage('home')">
+        <img id="headerLogo" src="./foundation-logo.png" alt="Logo" />
+        <div>
+          <p id="headerTitle" class="brand-title serif">Vijayasthambh Foundation</p>
+          <p id="headerSub" class="brand-sub">Section 8 Public Welfare & Education Portal</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <button class="nav-btn active" data-nav="home" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" data-nav="verify" onclick="showPage('verify')">Verify ID</button>
+        <button class="nav-btn youth" data-nav="youth" onclick="showPage('youth')">Yuva Sangh</button>
+        <button class="nav-btn" data-nav="foundation-login" onclick="showPage('foundation-login')">Foundation Login</button>
+        <button class="nav-btn youth" data-nav="youth-login" onclick="showPage('youth-login')">Youth Login</button>
+        <button id="navMember" class="nav-btn hidden" data-nav="member" onclick="showPage('member')">Dashboard</button>
+        <button id="navAdmin" class="nav-btn primary hidden" data-nav="admin" onclick="showPage('admin')">Admin Panel</button>
+        <button id="btnLogout" class="nav-btn danger hidden" onclick="logoutUser()">Logout</button>
+      </nav>
+    </div>
   </header>
 
-  <div class="container">
-    <div id="statusBar" class="card no-print" style="padding:12px 18px;">
-      <strong>Status:</strong> <span id="statusText">Main Foundation Portal • +91 8638773876</span>
-    </div>
-
-    <!-- 1. CLEAN HOME PAGE (NO FORMS SHOWN BY DEFAULT) -->
+  <main class="wrap">
+    <!-- HOME PAGE -->
     <section id="page-home">
       <div class="hero">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <img class="logo-img-lg" src="./foundation-logo.png" alt="Vijayasthambh Foundation Logo" />
+        <div class="hero-grid">
           <div>
-            <h2 style="margin:0;font-size:1.7rem;">Vijayasthambh Foundation</h2>
-            <p style="margin:4px 0 0;color:#f3df9e;">Education • Health • Environment • Women Empowerment • Community Development</p>
+            <span class="eyebrow">Kokrajhar, Assam • Registered Welfare Initiative</span>
+            <h1>Dignity, Education & Grassroots Transformation</h1>
+            <p>
+              Vijayasthambh Foundation works across education access, preventive health, environmental stewardship,
+              women empowerment, and community relief. Apply independently for membership or volunteering below.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-ok" onclick="openApply('FOUNDATION_MEMBER')">Apply for Membership</button>
+              <button onclick="openApply('FOUNDATION_VOLUNTEER')">Apply for Volunteer</button>
+              <button class="btn-teal" onclick="showPage('youth')">Visit Yuva Sangh Portal →</button>
+              <button class="btn-ghost" onclick="showPage('verify')">Verify Member / ID</button>
+            </div>
           </div>
-        </div>
-        <p style="margin-top:14px;line-height:1.6;max-width:860px;">
-          Serving society from Anthaibari, Kokrajhar, Assam - 783370. Choose an independent action below to apply or visit our separate youth wing portal.
-        </p>
-        <div class="cta-row">
-          <button class="success" onclick="openApplyForm('FOUNDATION_MEMBER')">Apply for Membership</button>
-          <button onclick="openApplyForm('FOUNDATION_VOLUNTEER')">Apply for Volunteer</button>
-          <button class="youth-btn" onclick="showPage('youth')">Vijayasthambh Yuva Sangh Site →</button>
-          <button class="secondary" onclick="showPage('foundation-login')">Foundation Official Login</button>
+          <div class="hero-card">
+            <img src="./foundation-logo.png" alt="Vijayasthambh Foundation Crest" />
+            <h3 style="margin:0 0 6px;">Institutional Verification</h3>
+            <p style="font-size:0.88rem;color:#e2e8f0;">
+              Every approved member and volunteer receives a unique ID, digital receipt, and verifiable certificate.
+            </p>
+            <div style="margin-top:12px;font-size:0.82rem;color:var(--gold-soft);">
+              Status: <span id="sessionLabel">Guest Visitor</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="grid-3" style="margin-top:18px;">
+      <div class="grid-4" style="margin-top:22px;">
+        <div class="card"><p class="stat-num">5+</p><p class="stat-lbl">Core Welfare Pillars</p></div>
+        <div class="card"><p class="stat-num">100%</p><p class="stat-lbl">Digital ID & Audit Trail</p></div>
+        <div class="card"><p class="stat-num">2</p><p class="stat-lbl">Independent Wings (Foundation & Youth)</p></div>
+        <div class="card"><p class="stat-num">24/7</p><p class="stat-lbl">Online Verification Portal</p></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Core Programs & Focus Areas</h2>
+          <p>Structured community interventions designed for measurable local impact.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Foundational Education</h3><p>Learning support, bridge classes, school kits, and mentorship for underserved children.</p></div>
+        <div class="card"><h3>Health & Sanitation</h3><p>Community screening camps, awareness drives, and maternal-child wellness support.</p></div>
+        <div class="card"><h3>Women & Livelihoods</h3><p>Skill workshops, financial literacy, and self-reliance collectives across rural blocks.</p></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Public Notices & Announcements</h2>
+          <p>Latest circulars published by the administration.</p>
+        </div>
+      </div>
+      <div id="noticesList" class="grid-2">
+        <div class="card"><span class="pill pill-ok">ACTIVE</span><h3 style="margin:8px 0 4px;">Membership & Volunteer Drive Open</h3><p style="color:var(--muted);margin:0;">Applications are verified with photo, signature, and Aadhaar records prior to ID issuance.</p></div>
+        <div class="card"><span class="pill pill-warn">SEPARATE WING</span><h3 style="margin:8px 0 4px;">Vijayasthambh Yuva Sangh</h3><p style="color:var(--muted);margin:0;">Youth Wing registrations and official logins are maintained on a separate dedicated portal.</p></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Clear answers on onboarding, privacy, and verification.</p>
+        </div>
+      </div>
+      <details><summary>Are Foundation and Vijayasthambh Yuva Sangh logins separate?</summary><p>Yes. Foundation Officials use the Foundation Login route, and Youth Wing Officials use the dedicated Youth Login route.</p></details>
+      <details><summary>How is Aadhaar & applicant privacy protected?</summary><p>Applications are stored under Firestore role-based rules so records are restricted to authorized staff and the applicant.</p></details>
+      <details><summary>How can someone verify a certificate or ID card?</summary><p>Open the <strong>Verify ID</strong> tab and enter the issued Member/Volunteer ID or Acknowledgment Number.</p></details>
+
+      <div class="section-head">
+        <div>
+          <h2>Direct Inquiry & Desk</h2>
+          <p>Reach our administrative desk in Kokrajhar.</p>
+        </div>
+      </div>
+      <div class="grid-2">
         <div class="card">
-          <h3>Our Mission</h3>
-          <p>Transparent public welfare, grassroots education, health camps, and sustainable community programs.</p>
+          <form id="contactForm">
+            <label>Your Name</label><input id="cName" required />
+            <label>Email or Phone</label><input id="cContact" required />
+            <label>Message</label><textarea id="cMsg" rows="3" required></textarea>
+            <div style="margin-top:12px;"><button type="submit" class="btn-navy">Send Inquiry</button></div>
+          </form>
+          <p id="contactStatus" style="color:var(--ok);font-weight:600;margin-top:10px;"></p>
         </div>
         <div class="card">
-          <h3>Separate Youth Wing</h3>
-          <p><strong>Vijayasthambh Yuva Sangh</strong> operates on its own dedicated page with separate membership and separate official login.</p>
-        </div>
-        <div class="card">
-          <h3>Contact & HQ</h3>
-          <p>Anthaibari, Kokrajhar, Assam - 783370<br/>Email: vijayasthambhfoundation@gmail.com<br/>Phone: +91 8638773876</p>
+          <h3>Governance & Transparency</h3>
+          <p><strong>Registered HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</p>
+          <p><strong>Official Email:</strong> vijayasthambhfoundation@gmail.com</p>
+          <p><strong>Helpline:</strong> +91 8638773876</p>
+          <p style="color:var(--muted);font-size:0.88rem;">Authorized signatory signatures are centrally managed by the Super Admin for all printed certificates and ID cards.</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. SEPARATE YUVA SANGH PAGE -->
+    <!-- SEPARATE YUVA SANGH PAGE -->
     <section id="page-youth" class="hidden">
-      <div class="hero youth-hero">
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <img class="logo-img-lg" src="./yuva-logo.png" alt="Vijayasthambh Yuva Sangh Logo" />
+      <div class="hero youth-theme">
+        <div class="hero-grid">
           <div>
-            <h2 style="margin:0;font-size:1.65rem;">Vijayasthambh Yuva Sangh (Youth Wing)</h2>
-            <p style="margin:4px 0 0;color:#e9fffb;">Dedicated Youth Wing Portal • Separate Membership & Separate Official Access</p>
+            <span class="eyebrow">Dedicated Youth Wing</span>
+            <h1>Vijayasthambh Yuva Sangh</h1>
+            <p>
+              Independent youth mobilization portal for civic leadership, sports, disaster response,
+              and grassroots volunteering — with its own membership application and official login.
+            </p>
+            <div class="hero-actions">
+              <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply for Yuva Sangh Membership</button>
+              <button onclick="showPage('youth-login')">Youth Wing Official Login</button>
+              <button class="btn-ghost" onclick="showPage('home')">← Back to Foundation Home</button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <img src="./yuva-logo.png" alt="Vijayasthambh Yuva Sangh Logo" />
+            <h3 style="margin:0 0 6px;">Youth Wing Desk</h3>
+            <p style="font-size:0.88rem;color:#e2e8f0;">Separate ID series (VYS-XXXX) and dedicated Youth Official review queue.</p>
           </div>
         </div>
-        <div class="cta-row">
-          <button class="success" onclick="openApplyForm('YUVA_MEMBER')">Yuva Sangh Membership Apply</button>
-          <button class="youth-btn" onclick="showPage('youth-login')">Youth Wing Official Login</button>
-          <button class="secondary" onclick="showPage('home')">← Back to Foundation Home</button>
-        </div>
+      </div>
+      <div class="grid-3" style="margin-top:22px;">
+        <div class="card"><h3>Civic & Voter Awareness</h3><p>Youth-led camps promoting constitutional literacy and community participation.</p></div>
+        <div class="card"><h3>Rapid Response Teams</h3><p>Trained local volunteers for flood relief, blood donation drives, and public safety.</p></div>
+        <div class="card"><h3>Leadership Fellowships</h3><p>Skill bootcamps, digital literacy, and district-level youth assemblies.</p></div>
       </div>
     </section>
 
-    <!-- 3. DEDICATED APPLICATION FORM (ONLY SHOWN WHEN CLICKED) -->
+    <!-- VERIFY ID PAGE -->
+    <section id="page-verify" class="card hidden">
+      <h2 style="margin-top:0;">Public ID & Certificate Verification</h2>
+      <p style="color:var(--muted);">Enter an issued Member/Volunteer ID (e.g., <code>VF-MEM-123456</code> or <code>VYS-654321</code>) or Acknowledgment Number.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;max-width:540px;">
+        <input id="verifyInput" placeholder="Enter ID or Ack No" />
+        <button class="btn-navy" onclick="runVerify()">Verify Record</button>
+      </div>
+      <div id="verifyResult" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- APPLICATION FORM PAGE -->
     <section id="page-apply" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h2 id="applyTitle" style="margin:0;">Application Form</h2>
-        <button class="secondary" onclick="showPage('home')">Cancel / Back</button>
+        <div>
+          <h2 id="applyHeading" style="margin:0;">Application Form</h2>
+          <p id="applySub" style="margin:4px 0 0;color:var(--muted);"></p>
+        </div>
+        <button class="btn-ghost" onclick="showPage('home')">Cancel</button>
       </div>
       <form id="applyForm">
-        <input type="hidden" id="lockedWingType" value="FOUNDATION_MEMBER" />
+        <input type="hidden" id="lockedWing" value="FOUNDATION_MEMBER" />
         <div class="grid-3">
           <div><label>Full Name</label><input id="fullName" required /></div>
-          <div><label>Email ID</label><input id="appEmail" type="email" required /></div>
+          <div><label>Email Address</label><input id="appEmail" type="email" required /></div>
           <div><label>Phone Number</label><input id="appPhone" required placeholder="+91 XXXXX XXXXX" /></div>
-          <div><label>Address</label><input id="appAddress" required /></div>
-          <div><label>Member Portal Password</label><input id="appPassword" type="password" minlength="6" required /></div>
+          <div><label>Address / District</label><input id="appAddress" required /></div>
+          <div><label>Portal Password (min 6)</label><input id="appPassword" type="password" minlength="6" required /></div>
+          <div><label>OTP Verification</label>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-ghost" onclick="sendOtp()">Send OTP</button>
+              <input id="otpInput" placeholder="6-digit OTP" required />
+            </div>
+          </div>
         </div>
         <div class="grid-2">
           <div><label>Passport Photo</label><input id="photoFile" type="file" accept="image/*" required /></div>
-          <div><label>Signature Image</label><input id="signFile" type="file" accept="image/*" required /></div>
+          <div><label>Signature Scan</label><input id="signFile" type="file" accept="image/*" required /></div>
           <div><label>Aadhaar Front</label><input id="aadhaarFrontFile" type="file" accept="image/*" required /></div>
           <div><label>Aadhaar Back</label><input id="aadhaarBackFile" type="file" accept="image/*" required /></div>
         </div>
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="secondary" onclick="sendOtpCode()">Send Email OTP</button>
-          <input id="otpInput" placeholder="6-digit OTP" style="max-width:170px;" />
-          <button type="submit" class="success">Submit & Generate Receipt</button>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="submit" class="btn-ok">Submit & Generate Receipt</button>
         </div>
       </form>
-      <div id="receiptBox" class="doc-preview hidden"></div>
+      <div id="receiptSheet" class="doc-sheet hidden"></div>
     </section>
 
-    <!-- 4. SEPARATE FOUNDATION OFFICIAL LOGIN -->
-    <section id="page-foundation-login" class="card hidden">
-      <h2>Foundation Official & Super Admin Login</h2>
-      <p style="font-size:0.9rem;color:var(--muted);">Only for Vijayasthambh Foundation Super Admin and Foundation Officials.</p>
-      <div class="grid-2">
-        <div>
-          <label>Official Email</label>
-          <input id="fLoginEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
-          <label>Password</label>
-          <input id="fLoginPass" type="password" />
-          <div style="margin-top:12px;"><button onclick="loginWithPortal('FOUNDATION')">Login to Foundation Panel</button></div>
-        </div>
-      </div>
+    <!-- SEPARATE FOUNDATION OFFICIAL LOGIN -->
+    <section id="page-foundation-login" class="card hidden" style="max-width:540px;">
+      <h2 style="margin-top:0;">Foundation Official & Super Admin Login</h2>
+      <p style="color:var(--muted);">Restricted to Vijayasthambh Foundation Super Admin and Foundation Officials.</p>
+      <label>Official Email</label><input id="fEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
+      <label>Password</label><input id="fPass" type="password" />
+      <div style="margin-top:16px;"><button class="btn-navy" onclick="loginPortal('FOUNDATION')">Sign In to Foundation Panel</button></div>
     </section>
 
-    <!-- 5. SEPARATE YOUTH WING OFFICIAL LOGIN -->
-    <section id="page-youth-login" class="card hidden">
-      <h2>Vijayasthambh Yuva Sangh — Official Login</h2>
-      <p style="font-size:0.9rem;color:var(--muted);">Separate login portal exclusively for Youth Wing Officials.</p>
-      <div class="grid-2">
-        <div>
-          <label>Youth Wing Official Email</label>
-          <input id="yLoginEmail" type="email" placeholder="yuva.official@example.com" />
-          <label>Password</label>
-          <input id="yLoginPass" type="password" />
-          <div style="margin-top:12px;"><button class="youth-btn" onclick="loginWithPortal('YOUTH')">Login to Youth Wing Panel</button></div>
-        </div>
-      </div>
+    <!-- SEPARATE YOUTH WING OFFICIAL LOGIN -->
+    <section id="page-youth-login" class="card hidden" style="max-width:540px;">
+      <h2 style="margin-top:0;">Vijayasthambh Yuva Sangh — Official Login</h2>
+      <p style="color:var(--muted);">Restricted exclusively to approved Youth Wing Officials.</p>
+      <label>Youth Official Email</label><input id="yEmail" type="email" placeholder="youth.official@example.com" />
+      <label>Password</label><input id="yPass" type="password" />
+      <div style="margin-top:16px;"><button class="btn-teal" onclick="loginPortal('YOUTH')">Sign In to Youth Wing Panel</button></div>
     </section>
 
-    <!-- 6. MEMBER / VOLUNTEER DASHBOARD -->
+    <!-- MEMBER DASHBOARD -->
     <section id="page-member" class="card hidden">
-      <h2>My Application & Official Documents</h2>
-      <div id="memberInfo"></div>
-      <div class="no-print" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button onclick="renderDoc('receipt')">Receipt PDF</button>
-        <button id="btnCert" class="success hidden" onclick="renderDoc('certificate')">Certificate PDF</button>
-        <button id="btnIdCard" class="hidden" onclick="renderDoc('idcard')">ID Card PDF</button>
+      <h2 style="margin-top:0;">Applicant & Member Dashboard</h2>
+      <div id="memberSummary"></div>
+      <div class="no-print" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn-navy" onclick="renderDocument('receipt')">Acknowledgment Receipt PDF</button>
+        <button id="btnCert" class="btn-ok hidden" onclick="renderDocument('certificate')">Certificate PDF</button>
+        <button id="btnId" class="hidden" onclick="renderDocument('idcard')">ID Card PDF</button>
       </div>
-      <div id="docViewer" class="doc-preview hidden"></div>
+      <div id="docViewer" class="doc-sheet hidden"></div>
     </section>
 
-    <!-- 7. ADMIN / OFFICIAL PANEL -->
-    <section id="page-admin" class="card hidden">
-      <h2 id="adminHeading">Control Panel</h2>
-      <div id="superAdminControls" class="card hidden" style="background:#fafbfd;">
-        <h3>Create Official Account (Super Admin Only)</h3>
-        <div class="grid-3">
-          <input id="offName" placeholder="Official Name" />
-          <input id="offEmail" type="email" placeholder="Official Email" />
-          <select id="offWing">
-            <option value="FOUNDATION_OFFICIAL">Foundation Official</option>
-            <option value="YOUTH_OFFICIAL">Youth Wing Official</option>
-          </select>
-        </div>
-        <div style="margin-top:10px;"><button onclick="saveOfficialInvite()">Save Official Role Invite</button></div>
-        <div style="margin-top:12px;">
-          <label>Authorized Signatory Signature (for Certificates & ID Cards)</label>
-          <input type="file" accept="image/*" onchange="saveAuthSig(event)" />
-        </div>
-      </div>
+    <!-- ADMIN / OFFICIAL PANEL -->
+    <section id="page-admin" class="hidden">
+      <div class="card">
+        <h2 id="adminTitle" style="margin-top:0;">Control Panel</h2>
 
-      <h3>Applications Queue</h3>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr><th>Ack / Wing</th><th>Applicant</th><th>Docs</th><th>Status</th><th>Action</th></tr>
-          </thead>
-          <tbody id="appsTableBody"></tbody>
-        </table>
+        <div id="superAdminBox" class="card hidden" style="background:#f8fafc;margin-bottom:20px;">
+          <h3 style="margin-top:0;">Super Admin Tools</h3>
+          <div class="grid-3">
+            <div><label>Official Name</label><input id="offName" /></div>
+            <div><label>Official Email</label><input id="offEmail" type="email" /></div>
+            <div><label>Wing Role</label>
+              <select id="offRole">
+                <option value="FOUNDATION_OFFICIAL">Foundation Official</option>
+                <option value="YOUTH_OFFICIAL">Youth Wing Official</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:10px;"><button class="btn-navy" onclick="saveInvite()">Save Official Invite</button></div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div>
+              <label>Authorized Signatory Signature (Certificates & IDs)</label>
+              <input type="file" accept="image/*" onchange="saveSignature(event)" />
+            </div>
+            <div>
+              <label>Publish Public Notice</label>
+              <div style="display:flex;gap:8px;">
+                <input id="noticeInput" placeholder="New announcement text..." />
+                <button class="btn-ok" onclick="publishNotice()">Publish</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="searchApps" placeholder="Search name, email, ID..." oninput="renderQueueTable()" style="width:240px;" />
+            <select id="filterStatus" onchange="renderQueueTable()" style="width:170px;">
+              <option value="ALL">All Statuses</option>
+              <option value="PENDING_APPROVAL">Pending</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </div>
+          <button class="btn-ghost" onclick="exportCsv()">Export CSV</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Ack / Wing</th><th>Applicant</th><th>Documents</th><th>Status & ID</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="queueBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
-  </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Vijayasthambh Foundation</h4>
+        <p style="font-size:0.88rem;">Anthaibari, Kokrajhar, Assam - 783370<br/>vijayasthambhfoundation@gmail.com<br/>+91 8638773876</p>
+      </div>
+      <div>
+        <h4>Portals</h4>
+        <a href="#" onclick="showPage('home');return false;">Foundation Home</a>
+        <a href="#" onclick="showPage('youth');return false;">Vijayasthambh Yuva Sangh</a>
+        <a href="#" onclick="showPage('verify');return false;">Verify ID / Certificate</a>
+      </div>
+      <div>
+        <h4>Official Access</h4>
+        <a href="#" onclick="showPage('foundation-login');return false;">Foundation Official Login</a>
+        <a href="#" onclick="showPage('youth-login');return false;">Youth Wing Official Login</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span id="yr"></span> Vijayasthambh Foundation. All rights reserved.</span>
+      <span>Institutional Portal Edition</span>
+    </div>
+  </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -283,8 +564,8 @@
       getFirestore, collection, doc, setDoc, getDoc, getDocs, updateDoc
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    const FOUNDATION_LOGO_URL = "./foundation-logo.png";
-    const YUVA_LOGO_URL = "./yuva-logo.png";
+    const FOUNDATION_LOGO = "./foundation-logo.png";
+    const YUVA_LOGO = "./yuva-logo.png";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
 
     const firebaseConfig = {
@@ -300,25 +581,27 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const PAGES = ["home", "youth", "apply", "foundation-login", "youth-login", "member", "admin"];
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    const PAGES = ["home", "youth", "verify", "apply", "foundation-login", "youth-login", "member", "admin"];
     let currentUser = null;
     let currentRole = "GUEST";
-    let currentAppRecord = null;
-    let authorizedSigData = localStorage.getItem("vf_auth_sig") || "";
-    let requestedLoginPortal = null;
+    let currentRecord = null;
+    let allApps = [];
+    let signatureData = localStorage.getItem("vf_sig") || "";
+    let requestedPortal = null;
 
-    function logoForWing(wingType) {
-      return wingType === "YUVA_MEMBER" ? YUVA_LOGO_URL : FOUNDATION_LOGO_URL;
+    function wingLogo(wingType) {
+      return wingType === "YUVA_MEMBER" ? YUVA_LOGO : FOUNDATION_LOGO;
     }
 
-    function logoHeaderHtml(title, sub, wingType = "FOUNDATION_MEMBER") {
-      const logoSrc = logoForWing(wingType);
+    function docHeader(title, subtitle, wingType) {
       return `
-        <div class="doc-header">
-          <img src="${logoSrc}" alt="Logo" style="width:54px;height:54px;object-fit:contain;border-radius:50%;border:1.5px solid #c99a2e;padding:2px;background:#fff;" />
+        <div class="doc-head">
+          <img src="${wingLogo(wingType)}" alt="Logo" style="width:58px;height:58px;object-fit:contain;border-radius:50%;border:2px solid #c8962e;padding:2px;background:#fff;" />
           <div>
-            <div style="font-weight:800;font-size:1.05rem;color:#0f1b33;">${title}</div>
-            <div style="font-size:0.8rem;color:#5d687a;">${sub}</div>
+            <div class="serif" style="font-size:1.2rem;font-weight:800;color:#0c192c;">${title}</div>
+            <div style="font-size:0.84rem;color:#5a677d;">${subtitle}</div>
           </div>
         </div>
       `;
@@ -326,32 +609,38 @@
 
     window.showPage = (page) => {
       PAGES.forEach(p => document.getElementById("page-" + p).classList.toggle("hidden", p !== page));
-      const hdr = document.getElementById("mainHeader");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === page));
       const isYouth = page === "youth" || page === "youth-login";
-      hdr.classList.toggle("youth-header", isYouth);
-      document.getElementById("headerLogoImg").src = isYouth ? YUVA_LOGO_URL : FOUNDATION_LOGO_URL;
-      document.getElementById("brandTitle").textContent = isYouth ? "VIJAYASTHAMBH YUVA SANGH" : "VIJAYASTHAMBH FOUNDATION";
-      document.getElementById("brandSubtitle").textContent = isYouth
-        ? "Youth Wing Portal • Separate Access & Membership"
-        : "Anthaibari, Kokrajhar, Assam - 783370 • vijayasthambhfoundation@gmail.com";
+      document.getElementById("headerLogo").src = isYouth ? YUVA_LOGO : FOUNDATION_LOGO;
+      document.getElementById("headerTitle").textContent = isYouth ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
+      document.getElementById("headerSub").textContent = isYouth
+        ? "Youth Wing Portal • Independent Membership & Access"
+        : "Section 8 Public Welfare & Education Portal";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    window.openApplyForm = (wingType) => {
-      document.getElementById("lockedWingType").value = wingType;
-      const titles = {
-        FOUNDATION_MEMBER: "Vijayasthambh Foundation — Membership Application",
-        FOUNDATION_VOLUNTEER: "Vijayasthambh Foundation — Volunteer Application",
-        YUVA_MEMBER: "Vijayasthambh Yuva Sangh — Membership Application"
+    window.openApply = (wing) => {
+      document.getElementById("lockedWing").value = wing;
+      const map = {
+        FOUNDATION_MEMBER: ["Foundation Membership Application", "Vijayasthambh Foundation • Member Onboarding"],
+        FOUNDATION_VOLUNTEER: ["Foundation Volunteer Application", "Vijayasthambh Foundation • Volunteer Onboarding"],
+        YUVA_MEMBER: ["Yuva Sangh Membership Application", "Vijayasthambh Yuva Sangh • Separate Youth Wing"]
       };
-      document.getElementById("applyTitle").textContent = titles[wingType] || "Application Form";
-      document.getElementById("receiptBox").classList.add("hidden");
+      const [t, s] = map[wing] || ["Application", ""];
+      document.getElementById("applyHeading").textContent = t;
+      document.getElementById("applySub").textContent = s;
+      document.getElementById("receiptSheet").classList.add("hidden");
       showPage("apply");
-      if (wingType === "YUVA_MEMBER") {
-        document.getElementById("headerLogoImg").src = YUVA_LOGO_URL;
-      }
+      if (wing === "YUVA_MEMBER") document.getElementById("headerLogo").src = YUVA_LOGO;
     };
 
-    function compressFile(file, maxW = 600, q = 0.72) {
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("contactStatus").textContent = "Inquiry noted. For urgent matters, email vijayasthambhfoundation@gmail.com.";
+      e.target.reset();
+    });
+
+    function compressImg(file, maxW = 600, q = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -371,28 +660,28 @@
       });
     }
 
-    window.sendOtpCode = () => {
+    window.sendOtp = () => {
       const email = document.getElementById("appEmail").value.trim().toLowerCase();
-      if (!email) return alert("Pehle Email ID dalein.");
-      const otp = String(Math.floor(100000 + Math.random() * 900000));
-      sessionStorage.setItem("vf_otp_" + email, otp);
-      alert("Verification OTP: " + otp);
+      if (!email) return alert("Enter email first.");
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      sessionStorage.setItem("otp_" + email, code);
+      alert("Verification OTP (demo): " + code);
     };
 
     document.getElementById("applyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const wingType = document.getElementById("lockedWingType").value;
+      const wingType = document.getElementById("lockedWing").value;
       const email = document.getElementById("appEmail").value.trim().toLowerCase();
       const password = document.getElementById("appPassword").value;
-      if (document.getElementById("otpInput").value.trim() !== sessionStorage.getItem("vf_otp_" + email)) {
-        return alert("Valid 6-digit OTP enter karein.");
+      if (document.getElementById("otpInput").value.trim() !== sessionStorage.getItem("otp_" + email)) {
+        return alert("Invalid OTP.");
       }
       try {
         const [photo, sign, aadhaarFront, aadhaarBack] = await Promise.all([
-          compressFile(document.getElementById("photoFile").files[0], 360, 0.7),
-          compressFile(document.getElementById("signFile").files[0], 360, 0.7),
-          compressFile(document.getElementById("aadhaarFrontFile").files[0], 640, 0.65),
-          compressFile(document.getElementById("aadhaarBackFile").files[0], 640, 0.65)
+          compressImg(document.getElementById("photoFile").files[0], 360, 0.7),
+          compressImg(document.getElementById("signFile").files[0], 360, 0.7),
+          compressImg(document.getElementById("aadhaarFrontFile").files[0], 640, 0.65),
+          compressImg(document.getElementById("aadhaarBackFile").files[0], 640, 0.65)
         ]);
         let cred;
         try { cred = await createUserWithEmailAndPassword(auth, email, password); }
@@ -410,115 +699,184 @@
         await setDoc(doc(db, "users", cred.user.uid), { role: wingType, email, ackNo });
         await setDoc(doc(db, "applications", cred.user.uid), record);
 
-        const box = document.getElementById("receiptBox");
-        box.classList.remove("hidden");
-        box.innerHTML = buildReceiptHtml(record) + `<div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print / Save Receipt PDF</button></div>`;
+        const sheet = document.getElementById("receiptSheet");
+        sheet.classList.remove("hidden");
+        sheet.innerHTML = buildReceipt(record) + `<div class="no-print" style="margin-top:14px;"><button class="btn-navy" onclick="window.print()">Print / Save Receipt PDF</button></div>`;
       } catch (err) {
-        alert("Error: " + err.message);
+        alert("Submission failed: " + err.message);
       }
     });
 
-    function buildReceiptHtml(r) {
-      const wingLabel = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh (Youth Wing)" : "Vijayasthambh Foundation";
-      return logoHeaderHtml(wingLabel, "Acknowledgment Receipt • Anthaibari, Kokrajhar, Assam - 783370", r.wingType) + `
-        <p><strong>Ack No:</strong> ${r.ackNo} | <strong>Category:</strong> ${r.wingType} | <strong>Status:</strong> ${r.status}</p>
-        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    function buildReceipt(r) {
+      const org = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
+      return docHeader(org, "Official Acknowledgment Receipt • Anthaibari, Kokrajhar, Assam - 783370", r.wingType) + `
+        <p><strong>Ack No:</strong> ${r.ackNo} &nbsp;|&nbsp; <strong>Category:</strong> ${r.wingType} &nbsp;|&nbsp; <strong>Status:</strong> ${r.status}</p>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
           <img class="thumb" src="${r.photo}" />
           <div><strong>Name:</strong> ${r.fullName}<br/><strong>Email:</strong> ${r.email}<br/><strong>Phone:</strong> ${r.phone}<br/><strong>Address:</strong> ${r.address}</div>
         </div>
-        <div class="sig-row">
-          <div class="sig-box"><img src="${r.sign}" style="height:34px;" /><br/>Applicant Signature</div>
-          <div class="sig-box">Official Acknowledgment</div>
+        <div class="sig-grid">
+          <div class="sig-col"><img src="${r.sign}" style="height:34px;" /><br/>Applicant Signature</div>
+          <div class="sig-col">System Generated Receipt</div>
         </div>
       `;
     }
 
-    window.loginWithPortal = async (portal) => {
-      requestedLoginPortal = portal;
-      const email = document.getElementById(portal === "YOUTH" ? "yLoginEmail" : "fLoginEmail").value.trim().toLowerCase();
-      const pass = document.getElementById(portal === "YOUTH" ? "yLoginPass" : "fLoginPass").value;
+    window.loginPortal = async (portal) => {
+      requestedPortal = portal;
+      const email = document.getElementById(portal === "YOUTH" ? "yEmail" : "fEmail").value.trim().toLowerCase();
+      const pass = document.getElementById(portal === "YOUTH" ? "yPass" : "fPass").value;
       try { await signInWithEmailAndPassword(auth, email, pass); }
-      catch (e) { alert("Login failed: " + e.message); }
+      catch (err) { alert("Login error: " + err.message); }
     };
 
     window.logoutUser = () => signOut(auth);
 
-    window.saveOfficialInvite = async () => {
-      if (currentRole !== "SUPER_ADMIN") return alert("Super Admin only.");
+    window.saveInvite = async () => {
+      if (currentRole !== "SUPER_ADMIN") return;
       const name = document.getElementById("offName").value.trim();
       const email = document.getElementById("offEmail").value.trim().toLowerCase();
-      const role = document.getElementById("offWing").value;
-      if (!name || !email) return alert("Name aur email dalein.");
+      const role = document.getElementById("offRole").value;
+      if (!name || !email) return alert("Name and email required.");
       await setDoc(doc(db, "official_invites", email), { name, email, role, createdAt: new Date().toISOString() });
-      alert("Invite saved for " + email + " (" + role + "). Auth user Firebase Console mein add karein.");
+      alert("Invite saved. Add this user in Firebase Authentication and set role in Firestore users collection.");
     };
 
-    window.saveAuthSig = async (ev) => {
+    window.saveSignature = async (ev) => {
       if (currentRole !== "SUPER_ADMIN") return;
-      const dataUrl = await compressFile(ev.target.files[0], 300, 0.8);
-      authorizedSigData = dataUrl;
-      localStorage.setItem("vf_auth_sig", dataUrl);
+      const dataUrl = await compressImg(ev.target.files[0], 320, 0.82);
+      signatureData = dataUrl;
+      localStorage.setItem("vf_sig", dataUrl);
       await setDoc(doc(db, "settings", "signatory"), { signature: dataUrl, updatedAt: new Date().toISOString() });
-      alert("Authorized Signatory Signature saved.");
+      alert("Authorized Signatory signature saved.");
+    };
+
+    window.publishNotice = async () => {
+      if (currentRole !== "SUPER_ADMIN") return;
+      const text = document.getElementById("noticeInput").value.trim();
+      if (!text) return;
+      await setDoc(doc(db, "settings", "notice"), { text, updatedAt: new Date().toISOString() });
+      document.getElementById("liveNoticeBar").textContent = "Notice: " + text;
+      document.getElementById("noticeInput").value = "";
+      alert("Notice published.");
     };
 
     async function loadQueue() {
       const snap = await getDocs(collection(db, "applications"));
-      const tbody = document.getElementById("appsTableBody");
-      tbody.innerHTML = "";
+      allApps = [];
       snap.forEach(d => {
         const r = d.data();
         if (currentRole === "YOUTH_OFFICIAL" && r.wingType !== "YUVA_MEMBER") return;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${r.ackNo}</strong><br/>${r.wingType}</td>
-          <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}</td>
-          <td><img class="thumb" src="${r.photo}" /><img class="thumb" src="${r.sign}" /><img class="thumb" src="${r.aadhaarFront}" /><img class="thumb" src="${r.aadhaarBack}" /></td>
-          <td><span class="badge ${r.status === 'APPROVED' ? 'approved' : 'pending'}">${r.status}</span><br/>${r.memberId || ''}</td>
-          <td>${r.status !== "APPROVED" ? `<button class="success" onclick="approveApp('${d.id}','${r.wingType}')">Approve & Issue ID</button>` : "Approved"}</td>
-        `;
-        tbody.appendChild(tr);
+        allApps.push({ id: d.id, ...r });
       });
+      renderQueueTable();
     }
 
-    window.approveApp = async (docId, wingType) => {
-      const prefix = wingType === "YUVA_MEMBER" ? "VYS-" : (wingType === "FOUNDATION_VOLUNTEER" ? "VF-VOL-" : "VF-MEM-");
-      const memberId = prefix + Math.floor(100000 + Math.random() * 900000);
-      await updateDoc(doc(db, "applications", docId), { status: "APPROVED", memberId, approvedBy: currentUser.email, approvedAt: new Date().toISOString() });
+    window.renderQueueTable = () => {
+      const q = (document.getElementById("searchApps")?.value || "").toLowerCase();
+      const st = document.getElementById("filterStatus")?.value || "ALL";
+      const tbody = document.getElementById("queueBody");
+      tbody.innerHTML = "";
+
+      allApps
+        .filter(r => (st === "ALL" || r.status === st) &&
+          (`${r.fullName} ${r.email} ${r.ackNo} ${r.memberId}`.toLowerCase().includes(q)))
+        .forEach(r => {
+          const pill = r.status === "APPROVED" ? "pill-ok" : (r.status === "REJECTED" ? "pill-err" : "pill-warn");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${r.ackNo}</strong><br/><span style="color:var(--muted);">${r.wingType}</span></td>
+            <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}</td>
+            <td><img class="thumb" src="${r.photo}" /><img class="thumb" src="${r.sign}" /><img class="thumb" src="${r.aadhaarFront}" /><img class="thumb" src="${r.aadhaarBack}" /></td>
+            <td><span class="pill ${pill}">${r.status}</span><br/>${r.memberId || ""}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn-ok" onclick="setStatus('${r.id}','APPROVED','${r.wingType}')">Approve</button>
+              <button class="btn-err" onclick="setStatus('${r.id}','REJECTED','${r.wingType}')">Reject</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+    };
+
+    window.setStatus = async (id, status, wingType) => {
+      const patch = { status, reviewedBy: currentUser.email, reviewedAt: new Date().toISOString() };
+      if (status === "APPROVED") {
+        const prefix = wingType === "YUVA_MEMBER" ? "VYS-" : (wingType === "FOUNDATION_VOLUNTEER" ? "VF-VOL-" : "VF-MEM-");
+        patch.memberId = prefix + Math.floor(100000 + Math.random() * 900000);
+      }
+      await updateDoc(doc(db, "applications", id), patch);
       loadQueue();
     };
 
-    window.renderDoc = (kind) => {
-      const r = currentAppRecord;
+    window.exportCsv = () => {
+      const rows = [["AckNo", "Wing", "Name", "Email", "Phone", "Status", "MemberID"]];
+      allApps.forEach(r => rows.push([r.ackNo, r.wingType, r.fullName, r.email, r.phone, r.status, r.memberId || ""]));
+      const csv = rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "vijayasthambh-applications.csv";
+      a.click();
+    };
+
+    window.runVerify = async () => {
+      const val = document.getElementById("verifyInput").value.trim().toUpperCase();
+      const box = document.getElementById("verifyResult");
+      if (!val) return;
+      try {
+        const snap = await getDocs(collection(db, "applications"));
+        let match = null;
+        snap.forEach(d => {
+          const r = d.data();
+          if ((r.memberId || "").toUpperCase() === val || (r.ackNo || "").toUpperCase() === val) match = r;
+        });
+        if (!match) {
+          box.innerHTML = `<span class="pill pill-err">NOT FOUND</span> No matching public record found (or restricted by privacy rules).`;
+          return;
+        }
+        const org = match.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
+        box.innerHTML = `
+          <div class="doc-sheet">
+            ${docHeader(org, "Verified Registry Record", match.wingType)}
+            <p><strong>Name:</strong> ${match.fullName} &nbsp;|&nbsp; <strong>Status:</strong> <span class="pill ${match.status === 'APPROVED' ? 'pill-ok' : 'pill-warn'}">${match.status}</span></p>
+            <p><strong>Ack No:</strong> ${match.ackNo} &nbsp;|&nbsp; <strong>Member/Volunteer ID:</strong> ${match.memberId || "Pending"}</p>
+          </div>
+        `;
+      } catch {
+        box.innerHTML = `<span class="pill pill-warn">RESTRICTED</span> Direct public lookup is protected by Firestore privacy rules. Contact officials for verification.`;
+      }
+    };
+
+    window.renderDocument = (type) => {
+      const r = currentRecord;
       if (!r) return;
       const viewer = document.getElementById("docViewer");
       viewer.classList.remove("hidden");
-      const sigImg = authorizedSigData ? `<img src="${authorizedSigData}" style="height:38px;" />` : `<em>Authorized Signatory</em>`;
-      const orgName = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh (Youth Wing)" : "Vijayasthambh Foundation";
+      const org = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
+      const sigHtml = signatureData ? `<img src="${signatureData}" style="height:38px;" />` : `<em>Authorized Signatory</em>`;
 
-      if (kind === "receipt") {
-        viewer.innerHTML = buildReceiptHtml(r) + `<div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print PDF</button></div>`;
-      } else if (kind === "certificate") {
-        viewer.innerHTML = logoHeaderHtml(orgName, "Official Certificate of Registration / Membership", r.wingType) + `
-          <p style="text-align:center;font-size:1.05rem;">This certifies that <strong>${r.fullName}</strong> (ID: <strong>${r.memberId}</strong>) is an approved member of <strong>${orgName}</strong>.</p>
-          <div style="text-align:center;"><img class="thumb" src="${r.photo}" /></div>
-          <div class="sig-row">
-            <div class="sig-box"><img src="${r.sign}" style="height:34px;" /><br/>Holder Signature</div>
-            <div class="sig-box">${sigImg}<br/>Authorized Signatory</div>
+      if (type === "receipt") {
+        viewer.innerHTML = buildReceipt(r) + `<div class="no-print" style="margin-top:14px;"><button class="btn-navy" onclick="window.print()">Print PDF</button></div>`;
+      } else if (type === "certificate") {
+        viewer.innerHTML = docHeader(org, "Certificate of Official Registration / Membership", r.wingType) + `
+          <p style="text-align:center;font-size:1.08rem;">This certifies that <strong>${r.fullName}</strong> (ID: <strong>${r.memberId}</strong>) is an approved member of <strong>${org}</strong>.</p>
+          <div style="text-align:center;margin:14px 0;"><img class="thumb" src="${r.photo}" /></div>
+          <div class="sig-grid">
+            <div class="sig-col"><img src="${r.sign}" style="height:34px;" /><br/>Holder Signature</div>
+            <div class="sig-col">${sigHtml}<br/>Authorized Signatory</div>
           </div>
-          <div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print Certificate PDF</button></div>
+          <div class="no-print" style="margin-top:14px;"><button class="btn-ok" onclick="window.print()">Print Certificate PDF</button></div>
         `;
       } else {
-        viewer.innerHTML = logoHeaderHtml(orgName, "Official Identity Card", r.wingType) + `
-          <div style="display:flex;gap:14px;align-items:center;">
+        viewer.innerHTML = docHeader(org, "Official Identity Card", r.wingType) + `
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
             <img class="thumb" src="${r.photo}" />
             <div><strong>Name:</strong> ${r.fullName}<br/><strong>ID:</strong> ${r.memberId}<br/><strong>Wing:</strong> ${r.wingType}<br/><strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</div>
           </div>
-          <div class="sig-row">
-            <div class="sig-box"><img src="${r.sign}" style="height:30px;" /><br/>Member Sign</div>
-            <div class="sig-box">${sigImg}<br/>Authorized Sign</div>
+          <div class="sig-grid">
+            <div class="sig-col"><img src="${r.sign}" style="height:30px;" /><br/>Member Signature</div>
+            <div class="sig-col">${sigHtml}<br/>Authorized Signatory</div>
           </div>
-          <div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print ID Card PDF</button></div>
+          <div class="no-print" style="margin-top:14px;"><button onclick="window.print()">Print ID Card PDF</button></div>
         `;
       }
     };
@@ -528,12 +886,17 @@
       const navMember = document.getElementById("navMember");
       const navAdmin = document.getElementById("navAdmin");
       const btnLogout = document.getElementById("btnLogout");
-      const saBox = document.getElementById("superAdminControls");
+      const saBox = document.getElementById("superAdminBox");
+
+      const noticeSnap = await getDoc(doc(db, "settings", "notice"));
+      if (noticeSnap.exists()) {
+        document.getElementById("liveNoticeBar").textContent = "Notice: " + noticeSnap.data().text;
+      }
 
       if (!user) {
         currentRole = "GUEST";
         navMember.classList.add("hidden"); navAdmin.classList.add("hidden"); btnLogout.classList.add("hidden"); saBox.classList.add("hidden");
-        document.getElementById("statusText").textContent = "Logged out • Main Foundation Portal";
+        document.getElementById("sessionLabel").textContent = "Guest Visitor";
         return;
       }
 
@@ -541,54 +904,53 @@
       const email = (user.email || "").toLowerCase();
       const userDoc = await getDoc(doc(db, "users", user.uid));
       const sigDoc = await getDoc(doc(db, "settings", "signatory"));
-      if (sigDoc.exists()) authorizedSigData = sigDoc.data().signature;
-
+      if (sigDoc.exists()) signatureData = sigDoc.data().signature;
       const dbRole = userDoc.exists() ? userDoc.data().role : "MEMBER";
 
       if (email === SUPER_ADMIN_EMAIL) {
         currentRole = "SUPER_ADMIN";
         navAdmin.classList.remove("hidden"); saBox.classList.remove("hidden");
-        document.getElementById("adminHeading").textContent = "Super Admin Control Panel (Foundation & Youth Wing)";
-        document.getElementById("statusText").textContent = "Signed in as SUPER ADMIN (" + email + ")";
+        document.getElementById("adminTitle").textContent = "Super Admin Control Panel (Foundation & Youth Wing)";
+        document.getElementById("sessionLabel").textContent = "Super Admin (" + email + ")";
         showPage("admin"); loadQueue();
       } else if (dbRole === "YOUTH_OFFICIAL") {
-        if (requestedLoginPortal === "FOUNDATION") {
-          alert("Yeh account Youth Wing Official ka hai. Kripya Youth Wing Login se login karein.");
+        if (requestedPortal === "FOUNDATION") {
+          alert("This account belongs to Youth Wing Official. Use Youth Login.");
           await signOut(auth); return;
         }
         currentRole = "YOUTH_OFFICIAL";
         navAdmin.classList.remove("hidden"); saBox.classList.add("hidden");
-        document.getElementById("adminHeading").textContent = "Vijayasthambh Yuva Sangh — Official Panel";
-        document.getElementById("statusText").textContent = "Signed in as YOUTH WING OFFICIAL (" + email + ")";
+        document.getElementById("adminTitle").textContent = "Vijayasthambh Yuva Sangh — Official Panel";
+        document.getElementById("sessionLabel").textContent = "Youth Official (" + email + ")";
         showPage("admin"); loadQueue();
       } else if (dbRole === "FOUNDATION_OFFICIAL" || dbRole === "OFFICIAL") {
-        if (requestedLoginPortal === "YOUTH") {
-          alert("Yeh account Foundation Official ka hai. Kripya Foundation Official Login se login karein.");
+        if (requestedPortal === "YOUTH") {
+          alert("This account belongs to Foundation Official. Use Foundation Login.");
           await signOut(auth); return;
         }
         currentRole = "FOUNDATION_OFFICIAL";
         navAdmin.classList.remove("hidden"); saBox.classList.add("hidden");
-        document.getElementById("adminHeading").textContent = "Foundation Official Panel";
-        document.getElementById("statusText").textContent = "Signed in as FOUNDATION OFFICIAL (" + email + ")";
+        document.getElementById("adminTitle").textContent = "Foundation Official Panel";
+        document.getElementById("sessionLabel").textContent = "Foundation Official (" + email + ")";
         showPage("admin"); loadQueue();
       } else {
         currentRole = "MEMBER";
         navMember.classList.remove("hidden");
         const appSnap = await getDoc(doc(db, "applications", user.uid));
         if (appSnap.exists()) {
-          currentAppRecord = appSnap.data();
-          document.getElementById("memberInfo").innerHTML = `
-            <p><strong>Name:</strong> ${currentAppRecord.fullName} | <strong>Ack:</strong> ${currentAppRecord.ackNo} | <strong>Wing:</strong> ${currentAppRecord.wingType}</p>
-            <p><strong>Status:</strong> <span class="badge ${currentAppRecord.status === 'APPROVED' ? 'approved' : 'pending'}">${currentAppRecord.status}</span> ${currentAppRecord.memberId ? "| <strong>ID:</strong> " + currentAppRecord.memberId : ""}</p>
+          currentRecord = appSnap.data();
+          document.getElementById("memberSummary").innerHTML = `
+            <p><strong>Name:</strong> ${currentRecord.fullName} &nbsp;|&nbsp; <strong>Ack:</strong> ${currentRecord.ackNo} &nbsp;|&nbsp; <strong>Wing:</strong> ${currentRecord.wingType}</p>
+            <p><strong>Status:</strong> <span class="pill ${currentRecord.status === 'APPROVED' ? 'pill-ok' : 'pill-warn'}">${currentRecord.status}</span> ${currentRecord.memberId ? "&nbsp;|&nbsp; <strong>ID:</strong> " + currentRecord.memberId : ""}</p>
           `;
-          if (currentAppRecord.status === "APPROVED") {
+          if (currentRecord.status === "APPROVED") {
             document.getElementById("btnCert").classList.remove("hidden");
-            document.getElementById("btnIdCard").classList.remove("hidden");
+            document.getElementById("btnId").classList.remove("hidden");
           }
         }
         showPage("member");
       }
-      requestedLoginPortal = null;
+      requestedPortal = null;
     });
   </script>
 </body>
