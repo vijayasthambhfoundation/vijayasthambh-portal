@@ -33,6 +33,14 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand h1 { margin: 0; font-size: 1.18rem; letter-spacing: 0.4px; }
     .brand p { margin: 2px 0 0; font-size: 0.82rem; color: #f6e3a6; }
+    .logo-img {
+      width: 48px; height: 48px; object-fit: contain; border-radius: 50%;
+      background: #fff; padding: 3px; border: 2px solid var(--gold);
+    }
+    .logo-img-lg {
+      width: 68px; height: 68px; object-fit: contain; border-radius: 50%;
+      background: #fff; padding: 4px; border: 2px solid var(--gold);
+    }
     nav { display: flex; flex-wrap: wrap; gap: 8px; }
     button {
       background: var(--gold); color: #111; border: 0; border-radius: 8px;
@@ -82,20 +90,9 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
-    <defs>
-      <g id="vf-logo-mark">
-        <circle cx="32" cy="32" r="30" fill="#0f1b33" stroke="#c99a2e" stroke-width="3" />
-        <path d="M32 10 L46 22 L40 48 L24 48 L18 22 Z" fill="#5a1324" stroke="#f3df9e" stroke-width="1.8" />
-        <path d="M32 15 L36 39 L28 39 Z" fill="#e6be5a" />
-        <circle cx="32" cy="14" r="3.5" fill="#fff3c4" />
-      </g>
-    </defs>
-  </svg>
-
   <header id="mainHeader">
     <div class="brand">
-      <svg width="46" height="46" viewBox="0 0 64 64"><use href="#vf-logo-mark" /></svg>
+      <img id="headerLogoImg" class="logo-img" src="./foundation-logo.png" alt="Organization Logo" />
       <div>
         <h1 id="brandTitle">VIJAYASTHAMBH FOUNDATION</h1>
         <p id="brandSubtitle">Anthaibari, Kokrajhar, Assam - 783370 • vijayasthambhfoundation@gmail.com</p>
@@ -121,7 +118,7 @@
     <section id="page-home">
       <div class="hero">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <svg width="64" height="64" viewBox="0 0 64 64"><use href="#vf-logo-mark" /></svg>
+          <img class="logo-img-lg" src="./foundation-logo.png" alt="Vijayasthambh Foundation Logo" />
           <div>
             <h2 style="margin:0;font-size:1.7rem;">Vijayasthambh Foundation</h2>
             <p style="margin:4px 0 0;color:#f3df9e;">Education • Health • Environment • Women Empowerment • Community Development</p>
@@ -158,7 +155,7 @@
     <section id="page-youth" class="hidden">
       <div class="hero youth-hero">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <svg width="64" height="64" viewBox="0 0 64 64"><use href="#vf-logo-mark" /></svg>
+          <img class="logo-img-lg" src="./yuva-logo.png" alt="Vijayasthambh Yuva Sangh Logo" />
           <div>
             <h2 style="margin:0;font-size:1.65rem;">Vijayasthambh Yuva Sangh (Youth Wing)</h2>
             <p style="margin:4px 0 0;color:#e9fffb;">Dedicated Youth Wing Portal • Separate Membership & Separate Official Access</p>
@@ -286,7 +283,10 @@
       getFirestore, collection, doc, setDoc, getDoc, getDocs, updateDoc
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    const FOUNDATION_LOGO_URL = "./foundation-logo.png";
+    const YUVA_LOGO_URL = "./yuva-logo.png";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
+
     const firebaseConfig = {
       apiKey: "AIzaSyDgpCRwk7p_HkKgOlrZ7w9k-ipeYao1ITY",
       authDomain: "vijayasthambh-foundation.firebaseapp.com",
@@ -307,10 +307,15 @@
     let authorizedSigData = localStorage.getItem("vf_auth_sig") || "";
     let requestedLoginPortal = null;
 
-    function logoHeaderHtml(title, sub) {
+    function logoForWing(wingType) {
+      return wingType === "YUVA_MEMBER" ? YUVA_LOGO_URL : FOUNDATION_LOGO_URL;
+    }
+
+    function logoHeaderHtml(title, sub, wingType = "FOUNDATION_MEMBER") {
+      const logoSrc = logoForWing(wingType);
       return `
         <div class="doc-header">
-          <svg width="52" height="52" viewBox="0 0 64 64"><use href="#vf-logo-mark" /></svg>
+          <img src="${logoSrc}" alt="Logo" style="width:54px;height:54px;object-fit:contain;border-radius:50%;border:1.5px solid #c99a2e;padding:2px;background:#fff;" />
           <div>
             <div style="font-weight:800;font-size:1.05rem;color:#0f1b33;">${title}</div>
             <div style="font-size:0.8rem;color:#5d687a;">${sub}</div>
@@ -324,6 +329,7 @@
       const hdr = document.getElementById("mainHeader");
       const isYouth = page === "youth" || page === "youth-login";
       hdr.classList.toggle("youth-header", isYouth);
+      document.getElementById("headerLogoImg").src = isYouth ? YUVA_LOGO_URL : FOUNDATION_LOGO_URL;
       document.getElementById("brandTitle").textContent = isYouth ? "VIJAYASTHAMBH YUVA SANGH" : "VIJAYASTHAMBH FOUNDATION";
       document.getElementById("brandSubtitle").textContent = isYouth
         ? "Youth Wing Portal • Separate Access & Membership"
@@ -340,6 +346,9 @@
       document.getElementById("applyTitle").textContent = titles[wingType] || "Application Form";
       document.getElementById("receiptBox").classList.add("hidden");
       showPage("apply");
+      if (wingType === "YUVA_MEMBER") {
+        document.getElementById("headerLogoImg").src = YUVA_LOGO_URL;
+      }
     };
 
     function compressFile(file, maxW = 600, q = 0.72) {
@@ -411,7 +420,7 @@
 
     function buildReceiptHtml(r) {
       const wingLabel = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh (Youth Wing)" : "Vijayasthambh Foundation";
-      return logoHeaderHtml(wingLabel, "Acknowledgment Receipt • Anthaibari, Kokrajhar, Assam - 783370") + `
+      return logoHeaderHtml(wingLabel, "Acknowledgment Receipt • Anthaibari, Kokrajhar, Assam - 783370", r.wingType) + `
         <p><strong>Ack No:</strong> ${r.ackNo} | <strong>Category:</strong> ${r.wingType} | <strong>Status:</strong> ${r.status}</p>
         <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
           <img class="thumb" src="${r.photo}" />
@@ -490,7 +499,7 @@
       if (kind === "receipt") {
         viewer.innerHTML = buildReceiptHtml(r) + `<div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print PDF</button></div>`;
       } else if (kind === "certificate") {
-        viewer.innerHTML = logoHeaderHtml(orgName, "Official Certificate of Registration / Membership") + `
+        viewer.innerHTML = logoHeaderHtml(orgName, "Official Certificate of Registration / Membership", r.wingType) + `
           <p style="text-align:center;font-size:1.05rem;">This certifies that <strong>${r.fullName}</strong> (ID: <strong>${r.memberId}</strong>) is an approved member of <strong>${orgName}</strong>.</p>
           <div style="text-align:center;"><img class="thumb" src="${r.photo}" /></div>
           <div class="sig-row">
@@ -500,7 +509,7 @@
           <div class="no-print" style="margin-top:12px;"><button onclick="window.print()">Print Certificate PDF</button></div>
         `;
       } else {
-        viewer.innerHTML = logoHeaderHtml(orgName, "Official Identity Card") + `
+        viewer.innerHTML = logoHeaderHtml(orgName, "Official Identity Card", r.wingType) + `
           <div style="display:flex;gap:14px;align-items:center;">
             <img class="thumb" src="${r.photo}" />
             <div><strong>Name:</strong> ${r.fullName}<br/><strong>ID:</strong> ${r.memberId}<br/><strong>Wing:</strong> ${r.wingType}<br/><strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</div>
