@@ -6,7 +6,7 @@
   <title>Vijayasthambh Foundation | Official Institutional Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy: #0c192c;
@@ -32,14 +32,14 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
     }
-    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
+    h1, h2, h3, .serif { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.02em; }
 
-    /* Top Announcement Strip */
+    /* Top Strip */
     .topbar {
       background: var(--navy);
       color: #dbe4f0;
@@ -53,12 +53,12 @@
     }
     .topbar a { color: var(--gold-soft); text-decoration: none; font-weight: 600; }
 
-    /* Main Header */
+    /* Header */
     header.site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255,255,255,0.96);
+      background: rgba(255,255,255,0.97);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
       box-shadow: 0 2px 12px rgba(12,25,44,0.04);
@@ -75,11 +75,11 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand img {
-      width: 50px; height: 50px; object-fit: contain; border-radius: 50%;
+      width: 52px; height: 52px; object-fit: contain; border-radius: 50%;
       border: 2px solid var(--gold); background: #fff; padding: 2px;
     }
-    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin: 0; }
-    .brand-sub { font-size: 0.78rem; color: var(--muted); margin: 1px 0 0; }
+    .brand-title { font-size: 1.12rem; font-weight: 800; color: var(--navy); margin: 0; }
+    .brand-sub { font-size: 0.77rem; color: var(--muted); margin: 1px 0 0; }
 
     nav.main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .nav-btn {
@@ -88,7 +88,7 @@
       border: 1px solid transparent;
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.18s ease;
@@ -100,18 +100,16 @@
     .nav-btn.primary { background: var(--gold); color: #111; }
     .nav-btn.danger { background: var(--err); color: #fff; }
 
-    /* Layout */
     .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 20px 56px; }
     .hidden { display: none !important; }
 
     /* Hero */
     .hero {
       position: relative;
-      overflow: hidden;
       border-radius: 18px;
       background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 55%, var(--maroon) 100%);
       color: #fff;
-      padding: 48px 38px;
+      padding: 46px 36px;
       box-shadow: var(--shadow);
       border: 1px solid rgba(200,150,46,0.45);
     }
@@ -124,10 +122,10 @@
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(200,150,46,0.18); border: 1px solid rgba(200,150,46,0.5);
       color: var(--gold-soft); padding: 5px 12px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 12px; line-height: 1.15; }
-    .hero p { color: #e2e8f0; max-width: 640px; margin: 0; font-size: 1.02rem; }
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin: 14px 0 12px; line-height: 1.2; }
+    .hero p { color: #e2e8f0; max-width: 640px; margin: 0; font-size: 0.99rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
     .hero-card {
@@ -142,14 +140,13 @@
       background: #fff; padding: 6px; border: 3px solid var(--gold); margin-bottom: 12px;
     }
 
-    /* Sections & Cards */
     .section-head { margin: 38px 0 16px; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; }
-    .section-head h2 { margin: 0; font-size: 1.65rem; color: var(--navy); }
-    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+    .section-head h2 { margin: 0; font-size: 1.5rem; color: var(--navy); }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
 
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 
     .card {
       background: var(--surface);
@@ -158,14 +155,22 @@
       padding: 22px;
       box-shadow: 0 2px 10px rgba(12,25,44,0.03);
     }
-    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--navy); margin: 0; }
-    .stat-lbl { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+    .stat-num { font-family: 'Cinzel', serif; font-size: 1.85rem; font-weight: 800; color: var(--navy); margin: 0; }
+    .stat-lbl { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 
-    /* Buttons & Inputs */
+    .form-section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.02rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 6px;
+      margin: 22px 0 10px;
+    }
+
     button, .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       background: var(--gold); color: #111; border: 0; border-radius: 9px;
-      padding: 10px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      padding: 10px 16px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
       transition: 0.15s ease;
     }
     button:hover { filter: brightness(0.96); }
@@ -175,25 +180,44 @@
     .btn-err { background: var(--err); color: #fff; }
     .btn-ghost { background: #eef2f7; color: var(--navy); }
 
-    label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--navy); margin: 12px 0 5px; }
+    label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--navy); margin: 10px 0 4px; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
-      font-size: 0.93rem; font-family: inherit; background: #fff;
+      font-size: 0.92rem; font-family: inherit; background: #fff;
     }
     input:focus, select:focus, textarea:focus { outline: 2px solid rgba(200,150,46,0.35); border-color: var(--gold); }
 
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    /* Number Captcha Box */
+    .captcha-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .captcha-box canvas {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      height: 40px;
+      width: 138px;
+    }
+    .captcha-box input { max-width: 170px; }
+
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
     .pill-ok { background: var(--ok-bg); color: var(--ok); }
     .pill-warn { background: var(--warn-bg); color: var(--warn); }
     .pill-err { background: var(--err-bg); color: var(--err); }
 
-    /* Table */
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { background: #f8fafc; color: var(--navy); font-weight: 700; }
-    img.thumb { width: 58px; height: 58px; object-fit: cover; border-radius: 7px; border: 1px solid var(--line); margin-right: 4px; }
+    img.thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); margin-right: 4px; }
 
-    /* Printable Documents */
     .doc-sheet {
       background: #fff; border: 2px solid var(--navy); border-radius: 12px;
       padding: 26px; margin-top: 18px;
@@ -203,23 +227,21 @@
       border-bottom: 2px solid var(--gold); padding-bottom: 14px; margin-bottom: 18px;
     }
     .sig-grid { display: flex; justify-content: space-between; gap: 24px; margin-top: 32px; flex-wrap: wrap; }
-    .sig-col { flex: 1; min-width: 180px; text-align: center; border-top: 1px solid #334155; padding-top: 8px; font-size: 0.84rem; }
+    .sig-col { flex: 1; min-width: 180px; text-align: center; border-top: 1px solid #334155; padding-top: 8px; font-size: 0.83rem; }
 
-    /* FAQ */
     details {
       background: #fff; border: 1px solid var(--line); border-radius: 10px;
       padding: 14px 18px; margin-bottom: 10px;
     }
     summary { font-weight: 700; color: var(--navy); cursor: pointer; }
 
-    /* Footer */
     footer {
       background: var(--navy); color: #cbd5e1; padding: 42px 20px 24px; margin-top: 48px;
       border-top: 4px solid var(--gold);
     }
     .footer-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
-    footer h4 { color: #fff; margin: 0 0 10px; font-size: 1rem; }
-    footer a { color: #cbd5e1; text-decoration: none; display: block; margin: 5px 0; font-size: 0.88rem; }
+    footer h4 { font-family: 'Cinzel', serif; color: #fff; margin: 0 0 10px; font-size: 0.98rem; }
+    footer a { color: #cbd5e1; text-decoration: none; display: block; margin: 5px 0; font-size: 0.87rem; }
     footer a:hover { color: var(--gold-soft); }
     .copyright { max-width: 1240px; margin: 26px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.82rem; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
@@ -317,27 +339,6 @@
 
       <div class="section-head">
         <div>
-          <h2>Public Notices & Announcements</h2>
-          <p>Latest circulars published by the administration.</p>
-        </div>
-      </div>
-      <div id="noticesList" class="grid-2">
-        <div class="card"><span class="pill pill-ok">ACTIVE</span><h3 style="margin:8px 0 4px;">Membership & Volunteer Drive Open</h3><p style="color:var(--muted);margin:0;">Applications are verified with photo, signature, and Aadhaar records prior to ID issuance.</p></div>
-        <div class="card"><span class="pill pill-warn">SEPARATE WING</span><h3 style="margin:8px 0 4px;">Vijayasthambh Yuva Sangh</h3><p style="color:var(--muted);margin:0;">Youth Wing registrations and official logins are maintained on a separate dedicated portal.</p></div>
-      </div>
-
-      <div class="section-head">
-        <div>
-          <h2>Frequently Asked Questions</h2>
-          <p>Clear answers on onboarding, privacy, and verification.</p>
-        </div>
-      </div>
-      <details><summary>Are Foundation and Vijayasthambh Yuva Sangh logins separate?</summary><p>Yes. Foundation Officials use the Foundation Login route, and Youth Wing Officials use the dedicated Youth Login route.</p></details>
-      <details><summary>How is Aadhaar & applicant privacy protected?</summary><p>Applications are stored under Firestore role-based rules so records are restricted to authorized staff and the applicant.</p></details>
-      <details><summary>How can someone verify a certificate or ID card?</summary><p>Open the <strong>Verify ID</strong> tab and enter the issued Member/Volunteer ID or Acknowledgment Number.</p></details>
-
-      <div class="section-head">
-        <div>
           <h2>Direct Inquiry & Desk</h2>
           <p>Reach our administrative desk in Kokrajhar.</p>
         </div>
@@ -348,6 +349,12 @@
             <label>Your Name</label><input id="cName" required />
             <label>Email or Phone</label><input id="cContact" required />
             <label>Message</label><textarea id="cMsg" rows="3" required></textarea>
+            <label>Security Verification (Number Captcha)</label>
+            <div class="captcha-box">
+              <canvas id="capCanvasContact" width="138" height="40"></canvas>
+              <button type="button" class="btn-ghost" onclick="refreshCaptcha('contact')">↻</button>
+              <input id="capInputContact" placeholder="Enter 6-digit number" required />
+            </div>
             <div style="margin-top:12px;"><button type="submit" class="btn-navy">Send Inquiry</button></div>
           </form>
           <p id="contactStatus" style="color:var(--ok);font-weight:600;margin-top:10px;"></p>
@@ -386,25 +393,27 @@
           </div>
         </div>
       </div>
-      <div class="grid-3" style="margin-top:22px;">
-        <div class="card"><h3>Civic & Voter Awareness</h3><p>Youth-led camps promoting constitutional literacy and community participation.</p></div>
-        <div class="card"><h3>Rapid Response Teams</h3><p>Trained local volunteers for flood relief, blood donation drives, and public safety.</p></div>
-        <div class="card"><h3>Leadership Fellowships</h3><p>Skill bootcamps, digital literacy, and district-level youth assemblies.</p></div>
-      </div>
     </section>
 
     <!-- VERIFY ID PAGE -->
     <section id="page-verify" class="card hidden">
       <h2 style="margin-top:0;">Public ID & Certificate Verification</h2>
       <p style="color:var(--muted);">Enter an issued Member/Volunteer ID (e.g., <code>VF-MEM-123456</code> or <code>VYS-654321</code>) or Acknowledgment Number.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;max-width:540px;">
+      <div style="max-width:560px;">
+        <label>ID / Acknowledgment Number</label>
         <input id="verifyInput" placeholder="Enter ID or Ack No" />
-        <button class="btn-navy" onclick="runVerify()">Verify Record</button>
+        <label>Security Verification (Number Captcha)</label>
+        <div class="captcha-box">
+          <canvas id="capCanvasVerify" width="138" height="40"></canvas>
+          <button type="button" class="btn-ghost" onclick="refreshCaptcha('verify')">↻</button>
+          <input id="capInputVerify" placeholder="Enter 6-digit number" />
+        </div>
+        <div style="margin-top:12px;"><button class="btn-navy" onclick="runVerify()">Verify Record</button></div>
       </div>
       <div id="verifyResult" style="margin-top:16px;"></div>
     </section>
 
-    <!-- APPLICATION FORM PAGE -->
+    <!-- COMPLETE APPLICATION FORM (SEPARATE FIELDS FOR MEMBERSHIP & VOLUNTEER) -->
     <section id="page-apply" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
@@ -413,31 +422,143 @@
         </div>
         <button class="btn-ghost" onclick="showPage('home')">Cancel</button>
       </div>
+
       <form id="applyForm">
         <input type="hidden" id="lockedWing" value="FOUNDATION_MEMBER" />
+
+        <div class="form-section-title">1. Personal Information</div>
         <div class="grid-3">
-          <div><label>Full Name</label><input id="fullName" required /></div>
-          <div><label>Email Address</label><input id="appEmail" type="email" required /></div>
-          <div><label>Phone Number</label><input id="appPhone" required placeholder="+91 XXXXX XXXXX" /></div>
-          <div><label>Address / District</label><input id="appAddress" required /></div>
-          <div><label>Portal Password (min 6)</label><input id="appPassword" type="password" minlength="6" required /></div>
-          <div><label>OTP Verification</label>
+          <div><label>Full Name *</label><input id="fullName" required /></div>
+          <div><label>Father's / Guardian's Name *</label><input id="guardianName" required /></div>
+          <div><label>Date of Birth *</label><input id="dob" type="date" required /></div>
+          <div><label>Gender *</label>
+            <select id="gender" required>
+              <option value="">-- Select Gender --</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div><label>Blood Group</label>
+            <select id="bloodGroup">
+              <option value="">-- Select --</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div><label>Highest Qualification *</label>
+            <select id="qualification" required>
+              <option value="">-- Select --</option>
+              <option>Below 10th</option>
+              <option>10th Pass (HSLC)</option>
+              <option>12th Pass (HS)</option>
+              <option>Graduate</option>
+              <option>Post Graduate</option>
+              <option>Doctorate / Other</option>
+            </select>
+          </div>
+          <div><label>Occupation *</label><input id="occupation" placeholder="Student / Teacher / Business / etc." required /></div>
+          <div><label>Phone Number *</label><input id="appPhone" required placeholder="+91 XXXXX XXXXX" /></div>
+          <div><label>Emergency Contact Number *</label><input id="emergencyPhone" required placeholder="+91 XXXXX XXXXX" /></div>
+        </div>
+
+        <div class="form-section-title">2. Address & Location (State → District)</div>
+        <div class="grid-3">
+          <div><label>State / UT *</label>
+            <select id="appState" required onchange="populateDistricts()">
+              <option value="">-- Select State --</option>
+            </select>
+          </div>
+          <div><label>District *</label>
+            <select id="appDistrict" required>
+              <option value="">-- Select State First --</option>
+            </select>
+          </div>
+          <div><label>PIN Code *</label><input id="appPin" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN" required /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Village / Town / Street Address *</label><input id="appAddress" required /></div>
+          <div><label>Aadhaar Number (12 digits) *</label><input id="aadhaarNo" pattern="[0-9]{12}" maxlength="12" placeholder="12-digit Aadhaar Number" required /></div>
+        </div>
+
+        <!-- VOLUNTEER-ONLY SECTION -->
+        <div id="volunteerExtraSection" class="hidden">
+          <div class="form-section-title">3. Volunteer Preferences & Availability</div>
+          <div class="grid-3">
+            <div><label>Preferred Area of Service *</label>
+              <select id="volArea">
+                <option value="">-- Select Area --</option>
+                <option>Education & Teaching</option>
+                <option>Health & Medical Camps</option>
+                <option>Environment & Plantation</option>
+                <option>Women Empowerment</option>
+                <option>Disaster & Flood Relief</option>
+                <option>Social Media / IT / Documentation</option>
+              </select>
+            </div>
+            <div><label>Availability *</label>
+              <select id="volAvail">
+                <option value="">-- Select Availability --</option>
+                <option>Weekends Only</option>
+                <option>Weekdays (Part-time)</option>
+                <option>Full-time</option>
+                <option>Campaign / Event Basis</option>
+              </select>
+            </div>
+            <div><label>Prior Volunteering Experience</label><input id="volExp" placeholder="NGO name or 'Fresher'" /></div>
+          </div>
+        </div>
+
+        <!-- MEMBERSHIP-ONLY SECTION -->
+        <div id="memberExtraSection">
+          <div class="form-section-title">3. Membership Category & Reference</div>
+          <div class="grid-2">
+            <div><label>Membership Type *</label>
+              <select id="memCategory">
+                <option value="General Member">General Member</option>
+                <option value="Active Member">Active Member</option>
+                <option value="Youth Member">Youth Member</option>
+                <option value="Life Member">Life Member</option>
+              </select>
+            </div>
+            <div><label>Why do you want to join? *</label><input id="joinReason" placeholder="Brief motivation..." /></div>
+          </div>
+        </div>
+
+        <div class="form-section-title">4. Document Uploads</div>
+        <div class="grid-2">
+          <div><label>Passport Photo *</label><input id="photoFile" type="file" accept="image/*" required /></div>
+          <div><label>Signature Scan *</label><input id="signFile" type="file" accept="image/*" required /></div>
+          <div><label>Aadhaar Front *</label><input id="aadhaarFrontFile" type="file" accept="image/*" required /></div>
+          <div><label>Aadhaar Back *</label><input id="aadhaarBackFile" type="file" accept="image/*" required /></div>
+        </div>
+
+        <div class="form-section-title">5. Account, Email OTP & Number Captcha</div>
+        <div class="grid-3">
+          <div><label>Email Address *</label><input id="appEmail" type="email" required /></div>
+          <div><label>Portal Password (min 6) *</label><input id="appPassword" type="password" minlength="6" required /></div>
+          <div><label>Email OTP Verification *</label>
             <div style="display:flex;gap:8px;">
-              <button type="button" class="btn-ghost" onclick="sendOtp()">Send OTP</button>
+              <button type="button" class="btn-navy" onclick="sendOtp()">Send OTP</button>
               <input id="otpInput" placeholder="6-digit OTP" required />
             </div>
           </div>
         </div>
-        <div class="grid-2">
-          <div><label>Passport Photo</label><input id="photoFile" type="file" accept="image/*" required /></div>
-          <div><label>Signature Scan</label><input id="signFile" type="file" accept="image/*" required /></div>
-          <div><label>Aadhaar Front</label><input id="aadhaarFrontFile" type="file" accept="image/*" required /></div>
-          <div><label>Aadhaar Back</label><input id="aadhaarBackFile" type="file" accept="image/*" required /></div>
+
+        <label>Security Verification (Number Captcha) *</label>
+        <div class="captcha-box">
+          <canvas id="capCanvasApply" width="138" height="40"></canvas>
+          <button type="button" class="btn-ghost" onclick="refreshCaptcha('apply')">↻</button>
+          <input id="capInputApply" placeholder="Enter 6-digit number" required />
         </div>
-        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn-ok">Submit & Generate Receipt</button>
+
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="submit" class="btn-ok">Submit Application & Generate Receipt</button>
         </div>
       </form>
+
       <div id="receiptSheet" class="doc-sheet hidden"></div>
     </section>
 
@@ -447,6 +568,12 @@
       <p style="color:var(--muted);">Restricted to Vijayasthambh Foundation Super Admin and Foundation Officials.</p>
       <label>Official Email</label><input id="fEmail" type="email" placeholder="vijayasthambhfoundation@gmail.com" />
       <label>Password</label><input id="fPass" type="password" />
+      <label>Number Captcha</label>
+      <div class="captcha-box">
+        <canvas id="capCanvasFLogin" width="138" height="40"></canvas>
+        <button type="button" class="btn-ghost" onclick="refreshCaptcha('fLogin')">↻</button>
+        <input id="capInputFLogin" placeholder="Enter 6-digit number" />
+      </div>
       <div style="margin-top:16px;"><button class="btn-navy" onclick="loginPortal('FOUNDATION')">Sign In to Foundation Panel</button></div>
     </section>
 
@@ -456,6 +583,12 @@
       <p style="color:var(--muted);">Restricted exclusively to approved Youth Wing Officials.</p>
       <label>Youth Official Email</label><input id="yEmail" type="email" placeholder="youth.official@example.com" />
       <label>Password</label><input id="yPass" type="password" />
+      <label>Number Captcha</label>
+      <div class="captcha-box">
+        <canvas id="capCanvasYLogin" width="138" height="40"></canvas>
+        <button type="button" class="btn-ghost" onclick="refreshCaptcha('yLogin')">↻</button>
+        <input id="capInputYLogin" placeholder="Enter 6-digit number" />
+      </div>
       <div style="margin-top:16px;"><button class="btn-teal" onclick="loginPortal('YOUTH')">Sign In to Youth Wing Panel</button></div>
     </section>
 
@@ -521,7 +654,7 @@
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr><th>Ack / Wing</th><th>Applicant</th><th>Documents</th><th>Status & ID</th><th>Actions</th></tr>
+              <tr><th>Ack / Wing</th><th>Applicant & Location</th><th>Documents</th><th>Status & ID</th><th>Actions</th></tr>
             </thead>
             <tbody id="queueBody"></tbody>
           </table>
@@ -534,7 +667,7 @@
     <div class="footer-inner">
       <div>
         <h4>Vijayasthambh Foundation</h4>
-        <p style="font-size:0.88rem;">Anthaibari, Kokrajhar, Assam - 783370<br/>vijayasthambhfoundation@gmail.com<br/>+91 8638773876</p>
+        <p style="font-size:0.87rem;">Anthaibari, Kokrajhar, Assam - 783370<br/>vijayasthambhfoundation@gmail.com<br/>+91 8638773876</p>
       </div>
       <div>
         <h4>Portals</h4>
@@ -568,6 +701,97 @@
     const YUVA_LOGO = "./yuva-logo.png";
     const SUPER_ADMIN_EMAIL = "vijayasthambhfoundation@gmail.com";
 
+    const INDIA_STATES_DISTRICTS = {
+      "Assam": [
+        "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang",
+        "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat",
+        "Hailakandi", "Hojai", "Jorhat", "Kamrup", "Kamrup Metropolitan", "Karbi Anglong",
+        "Karimganj", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari",
+        "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri", "West Karbi Anglong"
+      ],
+      "Arunachal Pradesh": ["Itanagar", "Tawang", "West Kameng", "East Siang", "Papum Pare", "Lower Subansiri"],
+      "Bihar": ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur", "Darbhanga", "Purnia"],
+      "Delhi (NCT)": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "South Delhi", "West Delhi"],
+      "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Gandhinagar"],
+      "Karnataka": ["Bengaluru Urban", "Mysuru", "Mangaluru", "Hubballi-Dharwad", "Belagavi"],
+      "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Chhatrapati Sambhajinagar"],
+      "Manipur": ["Imphal East", "Imphal West", "Bishnupur", "Churachandpur", "Thoubal"],
+      "Meghalaya": ["East Khasi Hills", "West Garo Hills", "East Garo Hills", "Ri-Bhoi", "West Jaintia Hills"],
+      "Mizoram": ["Aizawl", "Lunglei", "Champhai", "Kolasib"],
+      "Nagaland": ["Kohima", "Dimapur", "Mokokchung", "Wokha", "Mon"],
+      "Odisha": ["Khordha (Bhubaneswar)", "Cuttack", "Puri", "Sambalpur", "Ganjam"],
+      "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer"],
+      "Sikkim": ["Gangtok", "Gyalshing", "Mangan", "Namchi"],
+      "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem"],
+      "Tripura": ["West Tripura", "Gomati", "South Tripura", "North Tripura", "Dhalai"],
+      "Uttar Pradesh": ["Lucknow", "Varanasi", "Prayagraj", "Kanpur Nagar", "Agra", "Noida (Gautam Buddha Nagar)"],
+      "West Bengal": ["Alipurduar", "Cooch Behar", "Darjeeling", "Jalpaiguri", "Kolkata", "Siliguri", "North 24 Parganas"]
+    };
+
+    const stateSel = document.getElementById("appState");
+    Object.keys(INDIA_STATES_DISTRICTS).sort().forEach(st => {
+      const opt = document.createElement("option");
+      opt.value = st; opt.textContent = st;
+      stateSel.appendChild(opt);
+    });
+
+    window.populateDistricts = () => {
+      const st = document.getElementById("appState").value;
+      const distSel = document.getElementById("appDistrict");
+      distSel.innerHTML = `<option value="">-- Select District --</option>`;
+      (INDIA_STATES_DISTRICTS[st] || []).forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d; opt.textContent = d;
+        distSel.appendChild(opt);
+      });
+    };
+
+    /* NUMBER CAPTCHA SYSTEM */
+    const captchaStore = {};
+    const captchaCanvasMap = {
+      contact: "capCanvasContact",
+      verify: "capCanvasVerify",
+      apply: "capCanvasApply",
+      fLogin: "capCanvasFLogin",
+      yLogin: "capCanvasYLogin"
+    };
+
+    window.refreshCaptcha = (key) => {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      captchaStore[key] = code;
+      const canvas = document.getElementById(captchaCanvasMap[key]);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = i % 2 ? "#c8962e" : "#94a3b8";
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * 138, Math.random() * 40);
+        ctx.lineTo(Math.random() * 138, Math.random() * 40);
+        ctx.stroke();
+      }
+      ctx.font = "bold 22px 'Cinzel', monospace";
+      ctx.fillStyle = "#0c192c";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i < code.length; i++) {
+        ctx.fillText(code[i], 14 + i * 19, 21 + (Math.random() * 6 - 3));
+      }
+    };
+
+    function validateCaptcha(key, inputId) {
+      const val = (document.getElementById(inputId)?.value || "").trim();
+      if (!val || val !== captchaStore[key]) {
+        alert("Invalid Number Captcha. Please enter the exact 6-digit number shown.");
+        refreshCaptcha(key);
+        return false;
+      }
+      return true;
+    }
+
+    Object.keys(captchaCanvasMap).forEach(k => refreshCaptcha(k));
+
     const firebaseConfig = {
       apiKey: "AIzaSyDgpCRwk7p_HkKgOlrZ7w9k-ipeYao1ITY",
       authDomain: "vijayasthambh-foundation.firebaseapp.com",
@@ -600,8 +824,8 @@
         <div class="doc-head">
           <img src="${wingLogo(wingType)}" alt="Logo" style="width:58px;height:58px;object-fit:contain;border-radius:50%;border:2px solid #c8962e;padding:2px;background:#fff;" />
           <div>
-            <div class="serif" style="font-size:1.2rem;font-weight:800;color:#0c192c;">${title}</div>
-            <div style="font-size:0.84rem;color:#5a677d;">${subtitle}</div>
+            <div class="serif" style="font-size:1.18rem;font-weight:800;color:#0c192c;">${title}</div>
+            <div style="font-size:0.83rem;color:#5a677d;">${subtitle}</div>
           </div>
         </div>
       `;
@@ -621,6 +845,13 @@
 
     window.openApply = (wing) => {
       document.getElementById("lockedWing").value = wing;
+      const isVol = wing === "FOUNDATION_VOLUNTEER";
+      document.getElementById("volunteerExtraSection").classList.toggle("hidden", !isVol);
+      document.getElementById("memberExtraSection").classList.toggle("hidden", isVol);
+      document.getElementById("volArea").required = isVol;
+      document.getElementById("volAvail").required = isVol;
+      document.getElementById("joinReason").required = !isVol;
+
       const map = {
         FOUNDATION_MEMBER: ["Foundation Membership Application", "Vijayasthambh Foundation • Member Onboarding"],
         FOUNDATION_VOLUNTEER: ["Foundation Volunteer Application", "Vijayasthambh Foundation • Volunteer Onboarding"],
@@ -630,14 +861,17 @@
       document.getElementById("applyHeading").textContent = t;
       document.getElementById("applySub").textContent = s;
       document.getElementById("receiptSheet").classList.add("hidden");
+      refreshCaptcha("apply");
       showPage("apply");
       if (wing === "YUVA_MEMBER") document.getElementById("headerLogo").src = YUVA_LOGO;
     };
 
     document.getElementById("contactForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!validateCaptcha("contact", "capInputContact")) return;
       document.getElementById("contactStatus").textContent = "Inquiry noted. For urgent matters, email vijayasthambhfoundation@gmail.com.";
       e.target.reset();
+      refreshCaptcha("contact");
     });
 
     function compressImg(file, maxW = 600, q = 0.72) {
@@ -662,7 +896,7 @@
 
     window.sendOtp = () => {
       const email = document.getElementById("appEmail").value.trim().toLowerCase();
-      if (!email) return alert("Enter email first.");
+      if (!email) return alert("Enter email address first.");
       const code = String(Math.floor(100000 + Math.random() * 900000));
       sessionStorage.setItem("otp_" + email, code);
       alert("Verification OTP (demo): " + code);
@@ -670,11 +904,13 @@
 
     document.getElementById("applyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!validateCaptcha("apply", "capInputApply")) return;
+
       const wingType = document.getElementById("lockedWing").value;
       const email = document.getElementById("appEmail").value.trim().toLowerCase();
       const password = document.getElementById("appPassword").value;
       if (document.getElementById("otpInput").value.trim() !== sessionStorage.getItem("otp_" + email)) {
-        return alert("Invalid OTP.");
+        return alert("Invalid Email OTP. Click 'Send OTP' and enter the 6-digit code.");
       }
       try {
         const [photo, sign, aadhaarFront, aadhaarBack] = await Promise.all([
@@ -687,12 +923,29 @@
         try { cred = await createUserWithEmailAndPassword(auth, email, password); }
         catch { cred = await signInWithEmailAndPassword(auth, email, password); }
 
-        const ackNo = (wingType === "YUVA_MEMBER" ? "VYS-ACK-" : "VF-ACK-") + Date.now().toString().slice(-8);
+        const ackNo = (wingType === "YUVA_MEMBER" ? "VYS-ACK-" : (wingType === "FOUNDATION_VOLUNTEER" ? "VF-VOL-ACK-" : "VF-ACK-")) + Date.now().toString().slice(-8);
         const record = {
           uid: cred.user.uid, ackNo, wingType,
           fullName: document.getElementById("fullName").value.trim(),
-          email, phone: document.getElementById("appPhone").value.trim(),
+          guardianName: document.getElementById("guardianName").value.trim(),
+          dob: document.getElementById("dob").value,
+          gender: document.getElementById("gender").value,
+          bloodGroup: document.getElementById("bloodGroup").value,
+          qualification: document.getElementById("qualification").value,
+          occupation: document.getElementById("occupation").value.trim(),
+          email,
+          phone: document.getElementById("appPhone").value.trim(),
+          emergencyPhone: document.getElementById("emergencyPhone").value.trim(),
+          state: document.getElementById("appState").value,
+          district: document.getElementById("appDistrict").value,
+          pin: document.getElementById("appPin").value.trim(),
           address: document.getElementById("appAddress").value.trim(),
+          aadhaarNo: document.getElementById("aadhaarNo").value.trim(),
+          memCategory: document.getElementById("memCategory").value,
+          joinReason: document.getElementById("joinReason").value.trim(),
+          volArea: document.getElementById("volArea").value,
+          volAvail: document.getElementById("volAvail").value,
+          volExp: document.getElementById("volExp").value.trim(),
           photo, sign, aadhaarFront, aadhaarBack,
           status: "PENDING_APPROVAL", memberId: "", createdAt: new Date().toISOString()
         };
@@ -711,9 +964,14 @@
       const org = r.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
       return docHeader(org, "Official Acknowledgment Receipt • Anthaibari, Kokrajhar, Assam - 783370", r.wingType) + `
         <p><strong>Ack No:</strong> ${r.ackNo} &nbsp;|&nbsp; <strong>Category:</strong> ${r.wingType} &nbsp;|&nbsp; <strong>Status:</strong> ${r.status}</p>
-        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
           <img class="thumb" src="${r.photo}" />
-          <div><strong>Name:</strong> ${r.fullName}<br/><strong>Email:</strong> ${r.email}<br/><strong>Phone:</strong> ${r.phone}<br/><strong>Address:</strong> ${r.address}</div>
+          <div>
+            <strong>Name:</strong> ${r.fullName} (S/O, D/O: ${r.guardianName || "-"})<br/>
+            <strong>DOB / Gender:</strong> ${r.dob || "-"} / ${r.gender || "-"} &nbsp;|&nbsp; <strong>Blood:</strong> ${r.bloodGroup || "-"}<br/>
+            <strong>Email:</strong> ${r.email} &nbsp;|&nbsp; <strong>Phone:</strong> ${r.phone}<br/>
+            <strong>Location:</strong> ${r.address}, ${r.district || ""}, ${r.state || ""} - ${r.pin || ""}
+          </div>
         </div>
         <div class="sig-grid">
           <div class="sig-col"><img src="${r.sign}" style="height:34px;" /><br/>Applicant Signature</div>
@@ -723,11 +981,15 @@
     }
 
     window.loginPortal = async (portal) => {
+      const capKey = portal === "YOUTH" ? "yLogin" : "fLogin";
+      const capInput = portal === "YOUTH" ? "capInputYLogin" : "capInputFLogin";
+      if (!validateCaptcha(capKey, capInput)) return;
+
       requestedPortal = portal;
       const email = document.getElementById(portal === "YOUTH" ? "yEmail" : "fEmail").value.trim().toLowerCase();
       const pass = document.getElementById(portal === "YOUTH" ? "yPass" : "fPass").value;
       try { await signInWithEmailAndPassword(auth, email, pass); }
-      catch (err) { alert("Login error: " + err.message); }
+      catch (err) { alert("Login error: " + err.message); refreshCaptcha(capKey); }
     };
 
     window.logoutUser = () => signOut(auth);
@@ -780,13 +1042,13 @@
 
       allApps
         .filter(r => (st === "ALL" || r.status === st) &&
-          (`${r.fullName} ${r.email} ${r.ackNo} ${r.memberId}`.toLowerCase().includes(q)))
+          (`${r.fullName} ${r.email} ${r.ackNo} ${r.memberId} ${r.district} ${r.state}`.toLowerCase().includes(q)))
         .forEach(r => {
           const pill = r.status === "APPROVED" ? "pill-ok" : (r.status === "REJECTED" ? "pill-err" : "pill-warn");
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td><strong>${r.ackNo}</strong><br/><span style="color:var(--muted);">${r.wingType}</span></td>
-            <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}</td>
+            <td><strong>${r.fullName}</strong><br/>${r.email}<br/>${r.phone}<br/><small>${r.district || ""}, ${r.state || ""} ${r.pin || ""}</small></td>
             <td><img class="thumb" src="${r.photo}" /><img class="thumb" src="${r.sign}" /><img class="thumb" src="${r.aadhaarFront}" /><img class="thumb" src="${r.aadhaarBack}" /></td>
             <td><span class="pill ${pill}">${r.status}</span><br/>${r.memberId || ""}</td>
             <td style="white-space:nowrap;">
@@ -809,8 +1071,8 @@
     };
 
     window.exportCsv = () => {
-      const rows = [["AckNo", "Wing", "Name", "Email", "Phone", "Status", "MemberID"]];
-      allApps.forEach(r => rows.push([r.ackNo, r.wingType, r.fullName, r.email, r.phone, r.status, r.memberId || ""]));
+      const rows = [["AckNo", "Wing", "Name", "Guardian", "DOB", "Gender", "Phone", "Email", "State", "District", "PIN", "Status", "MemberID"]];
+      allApps.forEach(r => rows.push([r.ackNo, r.wingType, r.fullName, r.guardianName || "", r.dob || "", r.gender || "", r.phone, r.email, r.state || "", r.district || "", r.pin || "", r.status, r.memberId || ""]));
       const csv = rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
@@ -819,6 +1081,7 @@
     };
 
     window.runVerify = async () => {
+      if (!validateCaptcha("verify", "capInputVerify")) return;
       const val = document.getElementById("verifyInput").value.trim().toUpperCase();
       const box = document.getElementById("verifyResult");
       if (!val) return;
@@ -830,7 +1093,7 @@
           if ((r.memberId || "").toUpperCase() === val || (r.ackNo || "").toUpperCase() === val) match = r;
         });
         if (!match) {
-          box.innerHTML = `<span class="pill pill-err">NOT FOUND</span> No matching public record found (or restricted by privacy rules).`;
+          box.innerHTML = `<span class="pill pill-err">NOT FOUND</span> No matching public record found.`;
           return;
         }
         const org = match.wingType === "YUVA_MEMBER" ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
@@ -844,6 +1107,7 @@
       } catch {
         box.innerHTML = `<span class="pill pill-warn">RESTRICTED</span> Direct public lookup is protected by Firestore privacy rules. Contact officials for verification.`;
       }
+      refreshCaptcha("verify");
     };
 
     window.renderDocument = (type) => {
@@ -858,7 +1122,7 @@
         viewer.innerHTML = buildReceipt(r) + `<div class="no-print" style="margin-top:14px;"><button class="btn-navy" onclick="window.print()">Print PDF</button></div>`;
       } else if (type === "certificate") {
         viewer.innerHTML = docHeader(org, "Certificate of Official Registration / Membership", r.wingType) + `
-          <p style="text-align:center;font-size:1.08rem;">This certifies that <strong>${r.fullName}</strong> (ID: <strong>${r.memberId}</strong>) is an approved member of <strong>${org}</strong>.</p>
+          <p style="text-align:center;font-size:1.08rem;">This certifies that <strong>${r.fullName}</strong> (ID: <strong>${r.memberId}</strong>) from <strong>${r.district || ""}, ${r.state || ""}</strong> is an approved member of <strong>${org}</strong>.</p>
           <div style="text-align:center;margin:14px 0;"><img class="thumb" src="${r.photo}" /></div>
           <div class="sig-grid">
             <div class="sig-col"><img src="${r.sign}" style="height:34px;" /><br/>Holder Signature</div>
@@ -870,7 +1134,7 @@
         viewer.innerHTML = docHeader(org, "Official Identity Card", r.wingType) + `
           <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
             <img class="thumb" src="${r.photo}" />
-            <div><strong>Name:</strong> ${r.fullName}<br/><strong>ID:</strong> ${r.memberId}<br/><strong>Wing:</strong> ${r.wingType}<br/><strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</div>
+            <div><strong>Name:</strong> ${r.fullName}<br/><strong>ID:</strong> ${r.memberId}<br/><strong>Wing:</strong> ${r.wingType}<br/><strong>Blood Group:</strong> ${r.bloodGroup || "-"}<br/><strong>Location:</strong> ${r.district || ""}, ${r.state || ""}</div>
           </div>
           <div class="sig-grid">
             <div class="sig-col"><img src="${r.sign}" style="height:30px;" /><br/>Member Signature</div>
