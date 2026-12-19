@@ -37,7 +37,7 @@
     header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.97); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); box-shadow:0 2px 12px rgba(12,25,44,.04); }
     .header-inner { max-width:1240px; margin:0 auto; padding:11px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
     .brand { display:flex; align-items:center; gap:12px; cursor:pointer; }
-    .brand img { width:48px; height:48px; border-radius:50%; border:2px solid var(--gold); object-fit:contain; background:#fff; padding:2px; }
+    .brand img { width:48px; height:48px; border-radius:50%; border:2px solid var(--gold); object-fit:cover; background:#fff; padding:2px; }
     .brand-title { font-size:1.08rem; font-weight:800; color:var(--navy); margin:0; }
     .brand-sub { font-size:.74rem; color:var(--muted); margin:0; }
     nav { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
@@ -47,23 +47,25 @@
     .nav-btn.youth { background:#e6f4f5; color:var(--teal); border:1px solid #b7dfe2; }
     .nav-btn.youth.active { background:var(--teal); color:#fff; }
 
-    /* Top-right Profile Avatar & Dropdown */
     .profile-wrap { position:relative; margin-left:6px; }
     .avatar-btn { width:40px; height:40px; border-radius:50%; padding:0; overflow:hidden; border:2px solid var(--gold); background:var(--navy); color:#fff; font-weight:800; font-size:.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
     .avatar-btn img { width:100%; height:100%; object-fit:cover; }
-    .profile-menu { position:absolute; right:0; top:48px; width:260px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 16px 40px rgba(12,25,44,.16); padding:12px; z-index:200; }
+    .profile-menu { position:absolute; right:0; top:48px; width:265px; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 16px 40px rgba(12,25,44,.16); padding:12px; z-index:200; }
     .pm-head { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:8px; }
-    .pm-head img, .pm-init { width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; }
+    .pm-init { width:42px; height:42px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; border:2px solid var(--gold); }
     .pm-item { width:100%; justify-content:flex-start; background:transparent; color:var(--ink); padding:8px 10px; font-weight:600; font-size:.84rem; border-radius:8px; margin-bottom:2px; }
     .pm-item:hover { background:#f1f5f9; }
     .pm-item.danger { color:var(--err); }
 
     .wrap { max-width:1240px; margin:0 auto; padding:24px 20px 60px; }
-    .hero { border-radius:20px; background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 55%,var(--maroon) 100%); color:#fff; padding:48px 36px; box-shadow:var(--shadow); border:1px solid rgba(200,150,46,.45); }
+    .hero { border-radius:20px; background:linear-gradient(125deg,var(--navy) 0%,var(--navy-2) 55%,var(--maroon) 100%); color:#fff; padding:48px 36px; box-shadow:var(--shadow); border:1px solid rgba(200,150,46,.45); overflow:hidden; }
     .hero.youth { background:linear-gradient(125deg,#0b2239 0%,#114357 55%,var(--teal) 100%); }
     .hero-grid { display:grid; grid-template-columns:1.35fr .85fr; gap:28px; align-items:center; }
-    @media(max-width:900px){ .hero-grid { grid-template-columns:1fr; } }
+    @media(max-width:900px){ .hero-grid { grid-template-columns:1fr; } .hero { padding:32px 22px; } }
     .eyebrow { display:inline-block; background:rgba(200,150,46,.18); border:1px solid rgba(200,150,46,.55); color:var(--gold-soft); padding:4px 12px; border-radius:999px; font-size:.74rem; font-weight:700; text-transform:uppercase; }
+    .hero-card { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:24px; text-align:center; overflow:hidden; }
+    .hero-card img { width:112px; height:112px; max-width:100%; border-radius:50%; background:#fff; padding:4px; border:3px solid var(--gold); object-fit:cover; display:block; margin:0 auto 10px; }
+
     .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:0 2px 10px rgba(12,25,44,.03); }
     .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
     .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
@@ -90,6 +92,17 @@
     .gallery-item { position:relative; width:72px; height:72px; border-radius:8px; overflow:hidden; border:1.5px solid var(--gold); }
     .gallery-item img { width:100%; height:100%; object-fit:cover; }
     .gallery-del { position:absolute; top:2px; right:2px; background:rgba(180,35,24,.92); color:#fff; border-radius:50%; width:20px; height:20px; padding:0; font-size:.7rem; }
+
+    .ys-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 14px; }
+    .ys-tab { background:#e6f4f5; color:var(--teal); border:1px solid #b7dfe2; padding:8px 14px; border-radius:999px; font-weight:700; font-size:.82rem; }
+    .ys-tab.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+    .ys-badge { display:inline-block; background:#e6f4f5; color:var(--teal); font-size:.72rem; font-weight:800; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
+    .ys-gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    .ys-shot { border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#fff; cursor:pointer; }
+    .ys-shot img { width:100%; height:145px; object-fit:cover; display:block; }
+    .ys-shot-cap { padding:8px 10px; font-size:.78rem; font-weight:600; color:var(--navy); }
+    .ys-notice { border-left:4px solid var(--teal); padding:12px 14px; background:#f8fafc; border-radius:8px; margin-bottom:10px; }
+
     .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.74rem; font-weight:700; }
     .pill-ok { background:var(--ok-bg); color:var(--ok); }
     .pill-warn { background:var(--warn-bg); color:var(--warn); }
@@ -108,7 +121,7 @@
 
   <div class="topbar">
     <div><strong>HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370 | <a href="mailto:vijayasthambhfoundation@gmail.com">vijayasthambhfoundation@gmail.com</a> | +91 8638773876</div>
-    <div id="liveNotice">Section 8 Public Welfare & Education Organization</div>
+    <div id="liveNotice">Section 8 Public Welfare &amp; Education Organization</div>
   </div>
 
   <header>
@@ -121,7 +134,6 @@
         </div>
       </div>
 
-      <!-- FOUNDATION NAVIGATION (ZERO YUVA DASHBOARD/FEATURES HERE) -->
       <nav id="navFoundation">
         <button class="nav-btn active" data-nav="home" onclick="showPage('home')">Home</button>
         <button class="nav-btn" data-nav="verify" onclick="showPage('verify')">Verify ID</button>
@@ -131,7 +143,6 @@
         <button class="nav-btn youth" data-nav="youth" onclick="showPage('youth')">Yuva Sangh</button>
       </nav>
 
-      <!-- YUVA SANGH NAVIGATION (ALL YOUTH FEATURES ISOLATED INSIDE YUVA SANGH) -->
       <nav id="navYouth" class="hidden">
         <button class="nav-btn youth active" data-nav="youth" onclick="showPage('youth')">Yuva Home</button>
         <button class="nav-btn youth" onclick="openApply('YUVA_MEMBER')">Apply Yuva</button>
@@ -141,7 +152,6 @@
         <button class="nav-btn" onclick="showPage('home')">← Foundation</button>
       </nav>
 
-      <!-- TOP-RIGHT PROFILE AVATAR & PDF DROPDOWN -->
       <div id="profileWrap" class="profile-wrap hidden">
         <button class="avatar-btn" id="avatarBtn" onclick="toggleProfileMenu(event)"></button>
         <div id="profileMenu" class="profile-menu hidden">
@@ -194,21 +204,141 @@
       </div>
     </section>
 
-    <!-- YUVA SANGH PORTAL (ISOLATED HOME) -->
+    <!-- YUVA SANGH PORTAL -->
     <section id="page-youth" class="hidden">
       <div class="hero youth">
         <div class="hero-grid">
           <div>
-            <span class="eyebrow">Independent Youth Wing</span>
+            <span class="eyebrow">Independent Youth Wing • Kokrajhar &amp; Assam</span>
             <h1 style="margin:12px 0;">Vijayasthambh Yuva Sangh</h1>
-            <p style="color:#e2e8f0;margin:0;">Dedicated Youth Wing portal with its own Member Login, Official Login, Yuva Dashboard, and <code>VYS-</code> ID series.</p>
+            <p style="color:#e2e8f0;margin:0;max-width:650px;">
+              Empowering young citizens through civic leadership, skill development, sports, cultural forums,
+              and rapid grassroots relief under the <code>VYS-</code> membership registry.
+            </p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
-              <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Yuva Sangh</button>
+              <button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Yuva Membership</button>
               <button onclick="showPage('youth-member-login')">Yuva Member Login</button>
               <button class="btn-ghost" onclick="showPage('youth-official-login')">Yuva Official Login</button>
+              <button class="btn-navy" onclick="jumpYouthSec('ysDrives')">Upcoming Drives</button>
             </div>
           </div>
-          <div class="hero-card"><img src="./yuva-logo.png" alt="Yuva" /><h3 style="margin:8px 0 4px;">Youth Desk</h3><p style="margin:0;color:#e2e8f0;font-size:.86rem;">All youth wing operations run separately inside this portal.</p></div>
+          <div class="hero-card">
+            <img src="./yuva-logo.png" alt="Vijayasthambh Yuva Sangh Emblem" />
+            <h3 style="margin:6px 0 4px;">Youth Wing Command</h3>
+            <p style="margin:0;color:#e2e8f0;font-size:.84rem;">Separate Member Login, Official Login, Yuva Dashboard &amp; PDFs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:20px;">
+        <div class="card"><p class="stat-num" id="ysStatMembers">1,250+</p><p class="stat-lbl">Enrolled Youth Cadre</p></div>
+        <div class="card"><p class="stat-num">18</p><p class="stat-lbl">District &amp; Block Units</p></div>
+        <div class="card"><p class="stat-num">64</p><p class="stat-lbl">Camps, Drives &amp; Tournaments</p></div>
+        <div class="card"><p class="stat-num">24/7</p><p class="stat-lbl">Flood &amp; Civic Response Desk</p></div>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px;">
+        <div class="card">
+          <span class="ys-badge">Vision</span>
+          <h3 style="margin:8px 0 6px;">Youth-Led Nation Building</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem;">Build disciplined, socially conscious youth leaders who turn local challenges into community solutions.</p>
+        </div>
+        <div class="card">
+          <span class="ys-badge">Mission</span>
+          <h3 style="margin:8px 0 6px;">Action Over Apathy</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem;">Mobilize students and young professionals into verified relief squads, skill bootcamps, and civic campaigns.</p>
+        </div>
+        <div class="card">
+          <span class="ys-badge">Governance</span>
+          <h3 style="margin:8px 0 6px;">Transparent ID Registry</h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem;">Every approved youth member receives a verifiable <code>VYS-</code> ID, digital certificate, and ID card PDF.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:34px;">
+        <h2 style="margin:0 0 4px;color:var(--navy);">Core Youth Pillars &amp; Wings</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:.9rem;">Specialized cells designed for campus, rural, and district-level participation.</p>
+        <div class="grid-3">
+          <div class="card"><strong>🏛️ Civic &amp; Leadership Academy</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Mock parliaments, constitutional literacy, voter awareness, and public policy fellowships.</p></div>
+          <div class="card"><strong>💻 Skill, Career &amp; Startup Cell</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Digital literacy, resume labs, vocational bootcamps, and mentorship for first-gen graduates.</p></div>
+          <div class="card"><strong>⚽ Sports &amp; Fitness League</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Inter-block football, athletics, yoga marathons, and anti-substance wellness drives.</p></div>
+          <div class="card"><strong>🚨 Disaster &amp; Relief Squad</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">First-aid readiness, flood rescue coordination, blood donation camps, and ration distribution.</p></div>
+          <div class="card"><strong>🌿 Green Brigade &amp; Climate</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Riverbank plantation, plastic-free campus audits, and solar/water conservation projects.</p></div>
+          <div class="card"><strong>🎭 Arts, Culture &amp; Media</strong><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Debates, documentary storytelling, folk heritage preservation, and campus journalism.</p></div>
+        </div>
+      </div>
+
+      <div id="ysDrives" style="margin-top:34px;">
+        <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="margin:0;color:var(--navy);">Active Campaigns, Drives &amp; Fellowships</h2>
+            <p style="margin:2px 0 0;color:var(--muted);font-size:.9rem;">Filter by track and register your interest as a volunteer or participant.</p>
+          </div>
+          <div class="ys-tabs" style="margin:0;">
+            <button class="ys-tab active" onclick="filterYouthDrives('ALL',this)">All</button>
+            <button class="ys-tab" onclick="filterYouthDrives('RELIEF',this)">Relief</button>
+            <button class="ys-tab" onclick="filterYouthDrives('SKILLS',this)">Skills</button>
+            <button class="ys-tab" onclick="filterYouthDrives('SPORTS',this)">Sports</button>
+            <button class="ys-tab" onclick="filterYouthDrives('GREEN',this)">Green</button>
+          </div>
+        </div>
+        <div id="ysDriveGrid" class="grid-2" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:34px;">
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--teal);">📢 Official Circulars &amp; Bulletins</h3>
+          <div class="ys-notice"><strong>Jan 2027 Cohort Open:</strong> District Youth Coordinator applications open for Kokrajhar, Chirang, Baksa &amp; Udalguri.</div>
+          <div class="ys-notice"><strong>Blood Donation Drive:</strong> Voluntary donor registration active for all <code>VYS-</code> card holders.</div>
+          <div class="ys-notice" style="margin-bottom:0;"><strong>Code of Conduct:</strong> Non-partisan, inclusive, and strictly verified service across all campus &amp; block chapters.</div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--teal);">🗺️ Organizational Wing Hierarchy</h3>
+          <p style="margin:4px 0;font-size:.9rem;"><strong>State / Regional Youth Council:</strong> Policy, inter-district camps &amp; partnerships.</p>
+          <p style="margin:4px 0;font-size:.9rem;"><strong>District Yuva Samiti:</strong> Volunteer verification, tournaments &amp; relief dispatch.</p>
+          <p style="margin:4px 0;font-size:.9rem;"><strong>Block &amp; College Chapters:</strong> Weekly study circles, plantation &amp; awareness desks.</p>
+          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-teal btn-sm" onclick="openApply('YUVA_MEMBER')">Join a Local Chapter</button>
+            <button class="btn-ghost btn-sm" onclick="showPage('verify')">Verify VYS ID</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:34px;">
+        <h2 style="margin:0 0 12px;color:var(--navy);">Field Dispatch &amp; Youth Gallery</h2>
+        <div class="ys-gallery-grid">
+          <div class="ys-shot" onclick="openYouthDriveModal('Career & Digital Bootcamp','240+ students trained in basic computing, interview prep, and scholarship filing.')">
+            <img src="./yuva-logo.png" alt="Skill Bootcamp" />
+            <div class="ys-shot-cap">Skill &amp; Career Bootcamps</div>
+          </div>
+          <div class="ys-shot" onclick="openYouthDriveModal('Inter-Block Youth Cup','Football & athletics qualifiers uniting 16 block teams with health screening booths.')">
+            <img src="./yuva-logo.png" alt="Sports League" />
+            <div class="ys-shot-cap">District Sports &amp; Fitness</div>
+          </div>
+          <div class="ys-shot" onclick="openYouthDriveModal('Monsoon Relief Readiness','Emergency kit assembly, first-aid drills, and community helpline coordination.')">
+            <img src="./yuva-logo.png" alt="Relief Squad" />
+            <div class="ys-shot-cap">Relief &amp; First-Aid Squad</div>
+          </div>
+          <div class="ys-shot" onclick="openYouthDriveModal('Campus Green Audit','Sapling drives, clean-water mapping, and student sustainability fellowships.')">
+            <img src="./yuva-logo.png" alt="Green Brigade" />
+            <div class="ys-shot-cap">Green Brigade Drives</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:34px;">
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--navy);">Frequently Asked Questions</h3>
+          <details open style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;">Who can join Vijayasthambh Yuva Sangh?</summary><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Students, young professionals, and community volunteers committed to peaceful, non-partisan public service.</p></details>
+          <details style="margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;">How do I get my VYS ID Card &amp; Certificate?</summary><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">After applying and getting approved by a Yuva Official, log in via <strong>Yuva Member Login</strong> and open the top-right profile menu to download PDFs.</p></details>
+          <details><summary style="cursor:pointer;font-weight:700;">Is Yuva Sangh separate from Foundation Admin?</summary><p style="margin:6px 0 0;color:var(--muted);font-size:.88rem;">Yes. Its member login, official login, and Yuva Dashboard are isolated inside this portal.</p></details>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--navy);">Youth Wing Desk &amp; Support</h3>
+          <p style="margin:4px 0;font-size:.9rem;"><strong>Chapter HQ:</strong> Anthaibari, Kokrajhar, Assam - 783370</p>
+          <p style="margin:4px 0;font-size:.9rem;"><strong>Email:</strong> vijayasthambhfoundation@gmail.com</p>
+          <p style="margin:4px 0;font-size:.9rem;"><strong>Helpline:</strong> +91 8638773876</p>
+          <div style="margin-top:12px;"><button class="btn-ok" onclick="openApply('YUVA_MEMBER')">Apply Now</button></div>
         </div>
       </div>
     </section>
@@ -332,7 +462,7 @@
       <div style="margin-top:14px;display:flex;gap:8px;"><button class="btn-ok" onclick="submitSetPwd()">Save New Password</button><button class="btn-ghost" onclick="showPage('home')">Cancel</button></div>
     </section>
 
-    <!-- MEMBER DASHBOARD (WITH PDF DOWNLOADS) -->
+    <!-- MEMBER DASHBOARD -->
     <section id="page-member-dashboard" class="card hidden">
       <h2 style="margin-top:0;">My Member Dashboard</h2>
       <div id="memberInfoBox"></div>
@@ -343,7 +473,7 @@
       </div>
     </section>
 
-    <!-- YUVA DASHBOARD (ONLY INSIDE YUVA SANGH PORTAL) -->
+    <!-- YUVA DASHBOARD -->
     <section id="page-youth-dashboard" class="card hidden">
       <h2 style="margin-top:0;color:var(--teal);">Yuva Sangh Dashboard</h2>
       <div style="overflow-x:auto;"><table><thead><tr><th>Ack</th><th>Applicant</th><th>Status &amp; ID</th><th>Actions</th></tr></thead><tbody id="youthBody"></tbody></table></div>
@@ -390,6 +520,13 @@
     let currentSession = null, allApps = [];
     const buckets = { photos:[], signs:[], aadhaars:[], extras:[] };
 
+    const YS_DRIVES = [
+      { cat:"SKILLS", title:"Youth Employability & Digital Lab", date:"Monthly Cohort", loc:"Kokrajhar & Blocks", desc:"Hands-on training in spreadsheets, civic portals, scholarship applications, and career readiness." },
+      { cat:"RELIEF", title:"Volunteer First-Aid & Flood Desk", date:"Active Roster", loc:"BTAD / Assam", desc:"Rapid community response teams, blood donor registry, and essential kit distribution." },
+      { cat:"SPORTS", title:"Yuva Khel & Wellness League", date:"Seasonal", loc:"Block Stadiums", desc:"Football, athletics, yoga camps, and youth mental-health awareness sessions." },
+      { cat:"GREEN", title:"10,000 Saplings & Clean River Drive", date:"Pre-Monsoon / Autumn", loc:"Rural & Campus Units", desc:"Geo-tagged plantation drives with 6-month survival tracking by local youth chapters." }
+    ];
+
     function setLoading(s, t="Processing...") { document.getElementById("actionOverlayText").textContent = t; document.getElementById("actionOverlay").classList.toggle("show", s); }
     function toast(m, t="") { const d = document.createElement("div"); d.className = "toast " + t; d.textContent = m; document.getElementById("toastBox").appendChild(d); setTimeout(() => d.remove(), 4200); }
     function togglePwd(id, b) { const i = document.getElementById(id); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁" : "🙈"; }
@@ -423,6 +560,36 @@
       document.getElementById("hdrTitle").textContent = inYouth ? "Vijayasthambh Yuva Sangh" : "Vijayasthambh Foundation";
       document.getElementById("hdrSub").textContent = inYouth ? "Dedicated Youth Wing Portal" : "Empowering Communities • Building Futures";
       window.scrollTo({ top:0, behavior:"smooth" });
+    }
+
+    function jumpYouthSec(id) {
+      showPage("youth");
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior:"smooth" }), 60);
+    }
+
+    function filterYouthDrives(cat, btn) {
+      document.querySelectorAll("#ysDrives .ys-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const list = cat === "ALL" ? YS_DRIVES : YS_DRIVES.filter(d => d.cat === cat);
+      document.getElementById("ysDriveGrid").innerHTML = list.map(d => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="ys-badge">${d.cat}</span>
+            <small style="color:var(--muted);font-weight:700;">${d.date}</small>
+          </div>
+          <h3 style="margin:10px 0 4px;">${d.title}</h3>
+          <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem;">${d.desc}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <small style="color:var(--navy);font-weight:600;">📍 ${d.loc}</small>
+            <button class="btn-teal btn-sm" onclick="openYouthDriveModal('${d.title.replace(/'/g,"\\'")}','${d.desc.replace(/'/g,"\\'")}')">Join Drive</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openYouthDriveModal(title) {
+      toast(`${title}: Click "Apply Yuva Membership" to register for this track.`, "ok");
+      openApply("YUVA_MEMBER");
     }
 
     function updateProfileUI() {
@@ -624,6 +791,7 @@
       const res = await apiPost({ action:"verifyId", query:verifyInput.value.trim() });
       verifyResult.innerHTML = res.ok ? `<div class="pill pill-ok">VERIFIED</div> ${res.record.fullName} — ${res.record.status} (${res.record.memberId||res.record.ackNo})` : `<span class="pill pill-err">NOT FOUND</span>`;
     }
+    filterYouthDrives("ALL");
     (async function init() {
       try { const s = await apiPost({ action:"getSettings" }); if (s.signature?.url) { sigPreview.src = s.signature.url; sigPreview.style.display = "block"; } if (s.notice?.text) liveNotice.textContent = s.notice.text; } catch {}
     })();
